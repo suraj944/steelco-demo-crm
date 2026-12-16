@@ -260,6 +260,7 @@ nav a .ct{background:#3b82f6}nav a .ct.nw{background:#16a34a}
 .tag.bad{background:light-dark(#fee2e2,#3b1518);color:var(--bad)}.queue .tag.bad{background:#4a1a22;color:#fca5a5}
 .cnt.red{background:var(--bad)}
 .tag.nw{background:light-dark(#f3e8ff,#2e1f47);color:light-dark(#7c3aed,#c4b5fd)}.queue .tag.nw{background:#2e1f47;color:#c4b5fd}
+.sth{display:block;font-size:12.5px;font-weight:400;color:var(--mut);margin-top:4px}
 /* Collapsible sidebar */
 .mtg{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--ln);border-radius:9px;background:transparent;color:var(--ink);flex:none}
 .mtg:hover{background:var(--pn2)}
@@ -862,6 +863,7 @@ const splitQ=q=>{const m=String(q||'').split(' @ ');return[m[0],m.slice(1).join(
 const DEAL={};
 function dealD(eid){const e=E.find(x=>x.id===eid);if(!e)return;const c=cust(e.c),[qq,rr]=splitQ(e.qty),x=DEAL[eid]||{};
  openD(`Update deal · ${esc(eid)}`,`<form id="dlf"><input type="hidden" id="dl_e" value="${esc(eid)}"><p style="margin:0 0 12px;font-size:14px"><b>${esc(c.co)}</b> · ${esc(c.ct)} ${tierTag(c)}<br><span style="color:var(--mut)">Change what was agreed on the call. The enquiry, priority and Google Sheet update together.</span></p>
+ <label class="f">Stage<select id="dl_st">${STG.filter(t=>t!=='PO received'||e.st==='PO received').map(t=>`<option ${t===e.st?'selected':''}>${t}</option>`).join('')}</select><small class="sth">Move this case to another stage. Choose Lost if the customer dropped it. For a confirmed order use Save and mark deal done.</small></label>
  <label class="f">Material and specification<input id="dl_i" maxlength="300" required value="${esc(e.item)}"></label>
  <div class="row2"><label class="f">Quantity<input id="dl_q" maxlength="80" value="${esc(qq)}" placeholder="e.g. 4 MT"></label><label class="f">Agreed rate<input id="dl_r" maxlength="60" value="${esc(rr)}" placeholder="e.g. ₹1,850 per kg"></label></div>
  <div class="row2"><label class="f">Final deal value (₹ lakh)<input id="dl_v" type="number" min="0" step="0.1" value="${e.v||0}"></label><label class="f">Delivery in (days)<span class="dd"><input id="dl_dd" type="number" min="1" max="365" step="1" inputmode="numeric" value="${x.days||''}" placeholder="e.g. 10"><span id="dl_dt" class="ddt">${x.days?'by '+fd(day(+x.days)):''}</span></span></label></div>
@@ -1053,7 +1055,9 @@ document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target;
   dbSend({action:'update',sheet:'Enquiries',id:eid,patch:{requirement:item,quantity:e.qty,value_lakh:v},log:lg});
   log(`${eid} updated after call (was ${old})`);
   if(isDone){dbSend({action:'update',sheet:'Enquiries',id:eid,patch:{stage:'PO received'}});const first=bookPO(e,true);const dr=dealFromE(e);Object.assign(dr,{mode:x.mode,rec:x.adv,due:x.due,inv:x.inv,last:x.adv?`${ds(0)} · ${L(x.adv)} advance${x.mode?' · '+x.mode:''}`:''});saveDealRec(dr);render();confD(e,x,first)}
-  else{if(e.st==='New RFQ'||e.st==='Quoted'){e.st='Negotiation';dbSend({action:'update',sheet:'Enquiries',id:eid,patch:{stage:'Negotiation'}})}dlg.close();toast(`${eid} updated: ${e.qty}, ${L(v)}. Moved to Negotiation.`);render()}}
+  else{const ns=$('#dl_st').value||e.st,was=e.st;if(ns!==was){e.st=ns;dbSend({action:'update',sheet:'Enquiries',id:eid,patch:{stage:ns},log:`${eid} (${co}) stage changed: ${was} → ${ns}`});log(`${eid} stage: ${was} → ${ns}`);
+   if(ns==='Lost')for(const f of F.filter(f=>f.e===eid&&!f.done)){f.done=true;dbSend({action:'update',sheet:'FollowUps',id:f.id,patch:{status:'Done',note:(f.note||'')+' (closed: enquiry lost)'}})}}
+   dlg.close();toast(`${eid} updated: ${e.qty}, ${L(v)}.${ns!==was?` Stage: ${was} → ${ns}.`:''}`);render()}}
  else if(f.id==='ff'){const r={id:F.length+1,c:+$('#fc').value,e:null,t:$('#ft').value,due:+$('#fd').value,note:$('#fn').value,done:false};F.push(r);dbSend({action:'addFollowup',followup:{customer_id:r.c,company:cust(r.c).co,enquiry_id:'',channel:r.t,due_date:ds(r.due),note:r.note},log:`Reminder added for ${cust(r.c).co}`},true);dlg.close();toast('Reminder saved.');go('followups')}
 });
 try{const now0=Date.now();for(const d of JSON.parse(localStorage.getItem(CUSTKEY)||'[]')){if(!d||!d.co||C.some(x=>x.co.toLowerCase()===String(d.co).toLowerCase()))continue;const shift=Math.floor((now0-(d.at||now0))/864e5);newCust({co:String(d.co),ct:String(d.ct||''),ph:String(d.ph||''),em:String(d.em||''),city:String(d.city||''),cn:String(d.cn||''),ind:String(d.ind||''),own:String(d.own||'Rohan'),o:(d.o||[]).map(x=>[(+x[0]||1)+shift,String(x[1]),+x[2]||0])})}}catch(x){}
