@@ -265,7 +265,7 @@ nav a .ct{background:#3b82f6}nav a .ct.nw{background:#16a34a}
 nav a .nl{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav a .ct{flex:none;margin-left:0;font-size:11.5px;padding:0 7px;line-height:18px}
 @media(min-width:901px) and (max-width:1366px){.shell{grid-template-columns:212px minmax(0,1fr)}nav a{gap:9px}}
-.tag.gc{background:var(--redbg);color:var(--red);font-weight:600}
+.tag.gc{background:var(--redbg);color:var(--red);font-weight:600;width:fit-content;display:inline-block}
 tr.grp.open td{background:light-dark(#f8fafc,#16213a)}
 tr.gch td{background:light-dark(#f8fafc,#16213a);border-bottom-color:light-dark(#eef2f7,#1f2c48)}
 tr.gch td:first-child{box-shadow:inset 3px 0 0 var(--red)}
@@ -315,6 +315,8 @@ button.fsi{font:inherit;color:inherit;text-align:left;cursor:pointer}button.fsi:
 .rmk{font-size:13px;margin-top:6px;padding:6px 9px;border-radius:7px;background:light-dark(#fffbeb,#2a2410);border:1px solid light-dark(#fde68a,#4a3d12);color:var(--ink);overflow-wrap:anywhere}.rmk b{font-weight:600}
 .upd{font-size:12px;color:var(--mut);margin-top:4px}.upd::before{content:"↻ "}
 .gcr{padding:0 14px 12px;margin-top:-6px}
+@media(min-width:701px){main .tw{max-height:calc(100vh / .9 - 250px);min-height:280px;overflow:auto}main .tw thead th{position:sticky;top:0;z-index:2;background:light-dark(#f1f5f9,#16213a);box-shadow:inset 0 -1px 0 var(--ln)}}
+@media(min-width:701px) and (max-width:1023px){main .tw{max-height:calc(100vh - 230px)}}
 /* Collapsible sidebar */
 .mtg{display:grid;place-items:center;width:38px;height:38px;border:1px solid #24396a;border-radius:9px;background:transparent;color:#fff;flex:none}
 .mtg:hover{background:#1c2f57}
@@ -627,7 +629,7 @@ const reqBtns=eid=>`<button class="btn s k" data-a="racc" data-e="${eid}">Accept
 function reqCard(){const l=REQ();if(!l.length)return'';
  return`<div class="card rq"><div class="ch"><h2>New customer requests</h2><span class="tag ok">${l.length} waiting</span></div><p class="cp">These came in from the requirement form. Accept a request to add it to your follow-ups, or reject it if you cannot supply.</p>
  <ul class="ol sub">${l.map(f=>{const c=cust(f.c),e=E.find(x=>x.id===f.e),sb=subOf(f.e);return`<li><span><span class="tag ok">New request</span> <b>${esc(c.co)}</b>${sb?' · '+esc(sb.name):''} ${tierTag(c)}<br><small style="white-space:pre-line">${esc(sb?sb.item:(e&&e.item)||'')}</small><br><small style="color:var(--mut)">${esc(f.e)}${e&&e.v?' · est. '+L(e.v):''}${sb?` · ${esc(sb.when)}${sb.city?' · deliver to '+esc(sb.city):''} · ${esc(sb.t)}`:''}</small></span><span class="rqb">${reqBtns(f.e)}</span></li>`}).join('')}</ul></div>`}
-let fuv=(()=>{try{return localStorage.getItem('scrm-fuv')||'grid'}catch(x){return'grid'}})();
+let fuv=(()=>{try{return localStorage.getItem('scrm-fuv2')||'list'}catch(x){return'list'}})();
 const nowS=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`};
 const fmtUp=u=>{const m=String(u||'').match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/);if(!m)return'';const d=new Date(+m[1],+m[2]-1,+m[3],+(m[4]||0),+(m[5]||0));return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+(m[4]?', '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true}).toUpperCase():'')};
 const rmUp=f=>`${f.rm?`<div class="rmk"><b>Remark:</b> ${esc(f.rm)}</div>`:''}${f.up?`<div class="upd">Updated ${esc(fmtUp(f.up))}</div>`:''}`;
@@ -655,7 +657,7 @@ const IC={wa:'<svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/>
   const op0=FV0().filter(f=>!f.done),st=[['Overdue',op0.filter(f=>f.due<0).length,'bad','overdue'],['Due today',op0.filter(f=>f.due===0).length,'amb','today'],['Upcoming',op0.filter(f=>f.due>0).length,'','upcoming'],['Completed',dn,'ok','done']];
   body=`<div class="fst">${st.map(([n,v,k,fk])=>`<button class="fsi ${k} ${FUF.st===fk?'on':''}" data-a="fuf" data-f="st" data-k="${FUF.st===fk?'open':fk}"><b>${v}</b><span>${n}</span></button>`).join('')}</div>`+g.map(([n,l,cl])=>{const o=l.filter(f=>FUF.st==='done'||!f.done);return`<section class="gsec"><h2>${n} <span class="cnt ${cl&&o.length?'red':''}">${o.length}</span></h2>${o.length?`<div class="fgrid">${o.map(gc).join('')}</div>`:'<p class="sm">Nothing here.</p>'}</section>`}).join('')}
  else body=`<div class="fu">${g.map(([n,l,cl])=>`<section class="fl"><h2>${n} <span class="cnt ${cl&&l.filter(f=>!f.done).length?'red':''}">${l.filter(f=>!f.done).length}</span></h2>${l.map(card).join('')||'<p class="sm">Nothing here.</p>'}</section>`).join('')}</div>`;
- return`${flowBar('followups')}<div class="head"><div><h1>Follow-ups and reminders</h1><p>Every quote gets a follow-up automatically. Repeat buyers are marked in blue and listed first.</p></div><div class="act"><div class="seg" role="group" aria-label="View">${[['grid','Grid'],['board','Board'],['list','List'],['week','Week']].map(([k,n])=>`<button data-a="fuv" data-k="${k}" class="${fuv===k?'on':''}" aria-pressed="${fuv===k}">${n}</button>`).join('')}</div><button class="btn p" data-a="newfu">Add reminder</button></div></div>
+ return`${flowBar('followups')}<div class="head"><div><h1>Follow-ups and reminders</h1><p>Every quote gets a follow-up automatically. Repeat buyers are marked in blue and listed first.</p></div><div class="act"><div class="seg" role="group" aria-label="View">${[['list','List'],['grid','Grid'],['board','Board'],['week','Week']].map(([k,n])=>`<button data-a="fuv" data-k="${k}" class="${fuv===k?'on':''}" aria-pressed="${fuv===k}">${n}</button>`).join('')}</div><button class="btn p" data-a="newfu">Add reminder</button></div></div>
  ${reqCard()}
  <div class="fuf"><input type="search" id="fuq" placeholder="Search company, contact, RFQ or note" value="${esc(FUF.q)}" aria-label="Search follow-ups">
  <div class="seg" role="group" aria-label="Status">${[['open','Open'],['overdue','Overdue'],['today','Today'],['upcoming','Upcoming'],['done','Completed'],['all','All']].map(([k,n])=>`<button data-a="fuf" data-f="st" data-k="${k}" class="${FUF.st===k?'on':''}">${n}</button>`).join('')}</div>
@@ -1040,7 +1042,7 @@ document.addEventListener('click',ev=>{
  else if(a==='fil'){fil=b.dataset.k;render()}
  else if(a==='fuf'){FUF[b.dataset.f]=b.dataset.k;render()}
  else if(a==='fufclr'){Object.assign(FUF,{st:'open',ch:'all',bt:'all',q:''});render()}
- else if(a==='fuv'){fuv=b.dataset.k;try{localStorage.setItem('scrm-fuv',fuv)}catch(x){}render()}
+ else if(a==='fuv'){fuv=b.dataset.k;try{localStorage.setItem('scrm-fuv2',fuv)}catch(x){}render()}
  else if(a==='grp'){const id=+b.dataset.id;OPENG.has(id)?OPENG.delete(id):OPENG.add(id);render()}
  else if(a==='cf'){cf=b.dataset.k;render()}
  else if(a==='dbcon'){const u=$('#dburl').value.trim();if(!okDb(u)){toast('Paste the Web app URL from Apps Script. It starts with https://script.google.com/macros/s/ and ends in /exec.');return}DB=u;try{localStorage.setItem('scrm-db',u)}catch(x){}dbState='loading';dbForms=-1;render();dbLoad().then(()=>{if(dbState==='error')toast('Could not read the sheet. Check that access is set to Anyone and the URL ends in /exec.')})}
