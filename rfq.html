@@ -57,6 +57,18 @@ input[type=file]::file-selector-button{border:1px solid var(--ln);background:var
 @media(max-width:520px){.r2,.ck{grid-template-columns:1fr}}
 .sv{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:#f1f3f5;font-size:14px}.sv.ok{background:#e6f6ec;color:#11612f}.sv.bad2{background:#fdeeee;color:#9b1c1c}
 .tst{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:light-dark(#fff8e6,#2e2814);border:1px dashed light-dark(#e2b84a,#6b5a2a);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:14px}.tst .btn{min-height:40px;font-size:14px;padding:6px 14px}
+#snd{position:fixed;inset:0;z-index:20;background:light-dark(rgba(228,232,236,.92),rgba(19,22,25,.92));backdrop-filter:blur(3px);display:none;place-items:center;padding:20px}
+#snd.on{display:grid}
+#snd .sb{background:var(--pn);border:1px solid var(--ln);border-radius:16px;box-shadow:0 10px 40px rgba(16,24,40,.18);padding:28px 24px;width:min(380px,100%);text-align:center}
+#snd h2{font-size:20px;margin:14px 0 4px}#snd p{color:var(--mut);font-size:14px;margin:0 0 16px}
+.spin{width:44px;height:44px;margin:0 auto;border-radius:50%;border:4px solid light-dark(#f3d3d0,#3a1b19);border-top-color:var(--red);animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#snd ul{list-style:none;padding:0;margin:0;text-align:left;display:grid;gap:10px;font-size:15px;color:var(--mut)}
+#snd li{display:flex;gap:10px;align-items:center}#snd li::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--ln);flex:none;box-sizing:border-box}
+#snd li.on{color:var(--ink);font-weight:500}#snd li.on::before{border-color:var(--red);border-top-color:transparent;animation:sp .8s linear infinite}
+#snd li.ok{color:var(--ink)}#snd li.ok::before{background:#1fa855;border-color:#1fa855}
+#snd li.bad::before{background:#e8251a;border-color:#e8251a}
+@media(prefers-reduced-motion:reduce){.spin,#snd li.on::before{animation:none}}
 </style>
 </head>
 <body>
@@ -93,8 +105,8 @@ input[type=file]::file-selector-button{border:1px solid var(--ln);background:var
 </form>
 <section class="card done" id="ok" hidden>
  <div class="tick">✓</div>
- <h1 style="font-size:26px">Thank you, your requirement is ready</h1>
- <p style="color:var(--mut);margin:8px 0 0">Tap the button below to send it to our sales team on WhatsApp.</p>
+ <h1 style="font-size:26px" id="okh">Thank you, your requirement is ready</h1>
+ <p style="color:var(--mut);margin:8px 0 0" id="oks">Tap the button below to send it to our sales team on WhatsApp.</p>
  <p class="sv" id="sv" hidden></p>
  <div class="sum" id="sum"></div>
  <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
@@ -102,6 +114,11 @@ input[type=file]::file-selector-button{border:1px solid var(--ln);background:var
  <button class="btn" id="again" style="margin-top:6px">Fill another requirement</button>
 </section>
 </main>
+<div id="snd" role="status" aria-live="polite"><div class="sb">
+ <div class="spin" aria-hidden="true"></div>
+ <h2>Sending your requirement</h2><p>Please keep this page open. It takes a few seconds.</p>
+ <ul><li id="sn1">Checking your details</li><li id="sn2">Sending to Steelco sales team</li><li id="sn3">Preparing your WhatsApp message</li></ul>
+</div></div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -167,17 +184,28 @@ $('#f').addEventListener('submit',ev=>{ev.preventDefault();
  const file=$('#file').files[0];
  const d={id:Date.now(),name:n,co:c,ph:p,em:$('#e').value.trim(),city:$('#d').value.trim(),when:$('#w').value,certs,items,notes:$('#x').value.trim(),file:file?file.name:''};
  try{const a=JSON.parse(localStorage.getItem('scrm-rfq')||'[]');a.push(d);localStorage.setItem('scrm-rfq',JSON.stringify(a))}catch(x){}
- const sv=$('#sv');sv.hidden=!DB;sv.className='sv';
- if(DB){sv.textContent='Saving your requirement to Steelco…';
-  fetch(DB,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'form',form:{name:n,company:c,phone:p,email:d.em,city:d.city,when:d.when,certs,items,notes:d.notes+(d.file?' (drawing: '+d.file+')':'')}})})
-  .then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error);sv.className='sv ok';sv.textContent='Saved. Steelco sales team has received your requirement'+(j.result&&j.result.enquiry_id?' (ref '+j.result.enquiry_id+')':'')+'.';
-   try{const a=JSON.parse(localStorage.getItem('scrm-rfq')||'[]');const x=a.find(y=>y.id===d.id);if(x){x.db=true;localStorage.setItem('scrm-rfq',JSON.stringify(a))}}catch(x){}})
-  .catch(()=>{sv.className='sv bad2';sv.textContent='Could not save online. Please send it on WhatsApp below so we receive it.'})}
  const txt=`*Material requirement*\nName: ${n}\nCompany: ${c}\nWhatsApp: ${p}${d.em?'\nEmail: '+d.em:''}\n\n`+items.map((i,j)=>`${j+1}. ${i.g} ${i.f.toLowerCase()}${i.s?', '+i.s:''}: ${i.q} ${i.u}`).join('\n')+`\n\nDeliver to: ${d.city||'not given'}\nNeeded: ${d.when}\nCertificates: ${certs.join(', ')||'none'}${d.notes?'\nNotes: '+d.notes:''}${d.file?'\nDrawing: '+d.file+' (will send here)':''}`;
  $('#sum').textContent=txt.replace(/\*/g,'');
  $('#wa').href=`https://wa.me/${to}?text=${encodeURIComponent(txt)}`;
  $('#hint').textContent=d.file?'Please attach your drawing in the WhatsApp chat as well.':'';
- $('#f').hidden=true;$('#ok').hidden=false;scrollTo(0,0)});
+ const sv=$('#sv');sv.hidden=true;sv.className='sv';
+ const done=()=>{$('#snd').classList.remove('on');$('#f').hidden=true;$('#ok').hidden=false;scrollTo(0,0)};
+ const step=(k,st)=>{const e=$('#sn'+k);if(e)e.className=st};
+ $('#snd').classList.add('on');step(1,'on');step(2,'');step(3,'');const t0=Date.now();
+ const finish=(ok,msg)=>{step(1,'ok');step(2,ok?'ok':'bad');step(3,'on');setTimeout(()=>{step(3,'ok');
+   if(msg){sv.hidden=false;sv.className='sv '+(ok?'ok':'bad2');sv.textContent=msg}
+   $('#okh').textContent=ok&&DB?'Thank you, your requirement has been sent':'Thank you, your requirement is ready';
+   $('#oks').textContent=ok&&DB?'Our sales team will reply with price and delivery. You can also send it on WhatsApp for a faster reply.':'Tap the button below to send it to our sales team on WhatsApp.';
+   setTimeout(done,350)},Math.max(400,1200-(Date.now()-t0)))};
+ if(DB){setTimeout(()=>step(1,'ok')||step(2,'on'),500);
+  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),25000);
+  fetch(DB,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'form',form:{name:n,company:c,phone:p,email:d.em,city:d.city,when:d.when,certs,items,notes:d.notes+(d.file?' (drawing: '+d.file+')':'')}})})
+  .then(r=>r.json()).then(j=>{clearTimeout(tm);if(!j.ok)throw new Error(j.error);
+   try{const a=JSON.parse(localStorage.getItem('scrm-rfq')||'[]');const x=a.find(y=>y.id===d.id);if(x){x.db=true;localStorage.setItem('scrm-rfq',JSON.stringify(a))}}catch(x){}
+   finish(true,'Saved. Your reference number is '+(j.result&&j.result.enquiry_id||'confirmed')+'.')})
+  .catch(()=>{clearTimeout(tm);finish(false,'Could not save online. Please send it on WhatsApp below so we receive it.')})}
+ else{setTimeout(()=>{step(1,'ok');step(2,'on')},400);setTimeout(()=>finish(true,''),700)}
+});
 const TS=[
  {n:'Rajesh Mehta',c:'Mehta Engineering Works',cc:'91',p:'9820011122',e:'rajesh@mehtaeng.example',d:'Taloja MIDC, Navi Mumbai',w:'Within 2 weeks',ck:['EN 10204 3.1'],x:'Need heat-numbered material for a pressure vessel job.',it:[['Stainless steel','SS 316L','Plate','10mm, 1500 x 6000',4,'MT'],['Stainless steel','SS 316L','Round bar','40mm dia',500,'kg']]},
  {n:'Imran Qureshi',c:'Gulf Petrochem Fabricators LLC',cc:'971',p:'501234567',e:'imran@gulfpetrochem.example',d:'Jebel Ali, Dubai',w:'Urgent, this week',ck:['EN 10204 3.1','NACE MR0175'],x:'Sea freight to Jebel Ali. Please quote CIF.',it:[['Nickel alloys','Inconel 625','Seamless pipe','4" Sch 40',120,'metres'],['Stainless steel','Duplex 2205','Flanges','4" 150# WNRF',40,'nos']]},
