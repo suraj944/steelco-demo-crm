@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steelco CRM workflow</title>
+<meta name="claude:search" content="A flowchart of the Steelco demo CRM workflow, from a customer enquiry to a fully paid deal. It shows leads, accept or reject, follow-ups, deal update, deal done, confirmation and payment tracking, with the loops between them. Steel grey and red, like a process map or sales pipeline diagram, with short step notes in Hinglish below.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e4e8ec,#131619);--pn:light-dark(#fff,#1f2428);--pn2:light-dark(#eef1f3,#262c31);--ink:light-dark(#0b0c0d,#eef1f3);--mut:light-dark(#4b5561,#9aa5af);--ln:light-dark(#c3cbd2,#3a434a);--red:light-dark(#e8251a,#ff4d40);--redbg:light-dark(#fde4e2,#3a1b19);--ok:light-dark(#1d7a46,#4cc483);--okbg:light-dark(#dcf2e4,#17352a);--amb:light-dark(#9a5b00,#f0b24a);--ambbg:light-dark(#fff0d6,#3a2c12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:#0b0c0d;color:#eef1f3}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+header .w{display:flex;align-items:center;gap:14px;padding-block:16px;flex-wrap:wrap}
+.logo{width:34px;height:34px;border-radius:8px;background:#e8251a;display:grid;place-items:center;font:700 17px 'Inter Tight',sans-serif;color:#fff}
+header b{font:700 17px 'Inter Tight',sans-serif}
+header span{color:#9aa5af;font-size:14px}
+header nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+header a{color:#eef1f3;text-decoration:none;font-size:14px;border:1px solid #3a434a;border-radius:8px;padding:8px 12px}
+header a:hover,header a:focus-visible{border-color:#e8251a;outline:none}
+h1{font:700 clamp(30px,4.6vw,48px)/1.05 'Inter Tight',sans-serif;margin:34px 0 10px;letter-spacing:-.01em}
+.lede{color:var(--mut);max-width:62ch;margin:0 0 6px}
+.demo{font-size:13px;color:var(--mut);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start;padding-bottom:40px}
+@media(max-width:920px){.grid{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:18px}
+figcaption{font-size:14px;color:var(--mut);margin-top:10px}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;height:auto;color:var(--ink)}
+@media(max-width:560px){svg{min-width:480px}}
+.bx{fill:var(--pn2);stroke:var(--ln);stroke-width:1.5}
+.bx.red{fill:var(--redbg);stroke:var(--red)}
+.bx.ok{fill:var(--okbg);stroke:var(--ok)}
+.bx.lost{fill:var(--pn);stroke:var(--ln);stroke-dasharray:4 3}
+.dm{fill:var(--ambbg);stroke:var(--amb);stroke-width:1.5}
+.t{font:700 15px 'Inter Tight',sans-serif;fill:currentColor}
+.s{font:12px Inter,sans-serif;fill:var(--mut)}
+.n{font:700 12px Inter,sans-serif;fill:#fff}
+.nc{fill:#0b0c0d}.nc.red{fill:var(--red)}
+.ar{fill:none;stroke:currentColor;stroke-width:1.6}
+.ar.loop{stroke:var(--amb);stroke-dasharray:5 4}
+.ar.rep{stroke:var(--ok);stroke-dasharray:5 4}
+.ar.no{stroke:var(--mut)}
+.lb{font:600 12px Inter,sans-serif;fill:var(--mut)}
+.lb.y{fill:var(--ok)}.lb.a{fill:var(--amb)}.lb.g{fill:var(--ok)}
+.steps{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.steps li{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:14px 16px 14px 58px;position:relative}
+.steps li::before{content:attr(data-n);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:#0b0c0d;color:#fff;font:700 13px Inter,sans-serif;display:grid;place-items:center}
+.steps li.hot{border-color:var(--red)}
+.steps li.hot::before{background:var(--red)}
+.steps h3{font:700 16px 'Inter Tight',sans-serif;margin:3px 0 4px}
+.steps p{margin:0;font-size:15px;color:var(--mut)}
+.steps em{font-style:normal;font-weight:600;color:var(--ink)}
+.band{background:#0b0c0d;color:#eef1f3}
+.band .w{padding-block:30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:26px;align-items:center}
+@media(max-width:820px){.band .w{grid-template-columns:minmax(0,1fr)}}
+.band h2{font:700 26px/1.1 'Inter Tight',sans-serif;margin:0 0 6px}
+.band p{margin:0;color:#9aa5af}
+.stages{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stg{border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;background:#262c31;color:#eef1f3}
+.stg.w1{background:#e8251a;color:#fff}
+.stg.l{background:transparent;border:1px dashed #5b656e;color:#9aa5af}
+.arw{color:#5b656e}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tabs span{font-size:13px;border:1px solid #3a434a;border-radius:8px;padding:5px 10px;color:#c9d0d6}
+footer{padding:20px 0 34px;font-size:13px;color:var(--mut)}
+@media(prefers-reduced-motion:no-preference){figure,.steps li{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="logo">S</div><div><b>Steelco CRM</b> <span>Workflow</span></div>
+<nav><a href="https://suraj944.github.io/steelco-demo-crm/">Open CRM</a><a href="https://suraj944.github.io/steelco-demo-crm/rfq.html">Requirement form</a></nav></div></header>
+
+<main class="w">
+<h1>Enquiry se payment tak, ek hi flow</h1>
+<p class="lede">Har customer Leads se shuru hota hai, Follow-ups se guzarta hai aur Deals done mein payment ke saath khatam hota hai. Paisa poora aane ke baad wahi customer Previous buyer ban kar agli baar list mein upar aata hai.</p>
+<p class="demo">Demo concept for Steelco Metal &amp; Alloys. Sample data only.</p>
+
+<div class="grid">
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 600 1250" role="img" aria-label="Flowchart: customer enquiry goes to Leads, is accepted or rejected, moves through follow-ups and deal update, becomes a deal when the PO arrives, gets a confirmation, and is tracked in Deals done until fully paid; then the customer returns as a priority repeat buyer.">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+</defs>
+
+<!-- arrows: main spine -->
+<path class="ar" d="M300 76V114" marker-end="url(#ah)"/>
+<path class="ar" d="M300 178V206" marker-end="url(#ah)"/>
+<path class="ar" d="M300 292V330" marker-end="url(#ah)"/>
+<path class="ar" d="M300 394V432" marker-end="url(#ah)"/>
+<path class="ar" d="M300 496V534" marker-end="url(#ah)"/>
+<path class="ar" d="M300 598V626" marker-end="url(#ah)"/>
+<path class="ar" d="M300 712V750" marker-end="url(#ah)"/>
+<path class="ar" d="M300 814V852" marker-end="url(#ah)"/>
+<path class="ar" d="M300 916V954" marker-end="url(#ah)"/>
+<path class="ar" d="M300 1018V1046" marker-end="url(#ah)"/>
+<path class="ar" d="M300 1132V1170" marker-end="url(#ah)"/>
+
+<!-- branch labels -->
+<text class="lb y" x="312" y="316">Accept</text>
+<text class="lb y" x="312" y="736">Haan, PO aaya</text>
+<text class="lb y" x="312" y="1156">Haan</text>
+
+<!-- reject -->
+<path class="ar no" d="M210 250H142" marker-end="url(#ah)"/>
+<text class="lb" x="176" y="242" text-anchor="middle">Reject</text>
+<rect class="bx lost" x="50" y="226" width="90" height="48" rx="10"/>
+<text class="t" x="95" y="248" text-anchor="middle">Lost</text>
+<text class="s" x="95" y="264" text-anchor="middle">lead band</text>
+
+<!-- loop: mark done -> follow-ups -->
+<path class="ar loop" d="M440 465H530V363H442" marker-end="url(#ah)"/>
+<text class="lb a" x="552" y="414" text-anchor="middle" transform="rotate(90 552 414)">Next follow-up date</text>
+
+<!-- loop: PO nahi -> follow-ups -->
+<path class="ar loop" d="M210 670H70V363H158" marker-end="url(#ah)"/>
+<text class="lb a" x="140" y="662" text-anchor="middle">Abhi nahi</text>
+<text class="lb a" x="56" y="516" text-anchor="middle" transform="rotate(-90 56 516)">Aur follow-up</text>
+
+<!-- loop: payment pending -> deals done -->
+<path class="ar loop" d="M390 1090H530V987H442" marker-end="url(#ah)"/>
+<text class="lb a" x="460" y="1082" text-anchor="middle">Baaki hai</text>
+<text class="lb a" x="552" y="1038" text-anchor="middle" transform="rotate(90 552 1038)">Record payment</text>
+
+<!-- repeat buyer -->
+<path class="ar rep" d="M160 1200H30V147H158" marker-end="url(#ah)"/>
+<text class="lb g" x="18" y="900" text-anchor="middle" transform="rotate(-90 18 900)">Agla order: Previous buyer, priority upar</text>
+
+<!-- 1 start -->
+<rect class="bx" x="160" y="20" width="280" height="56" rx="28"/>
+<text class="t" x="300" y="44" text-anchor="middle">Customer enquiry</text>
+<text class="s" x="300" y="62" text-anchor="middle">Form · WhatsApp · Call · sirf naam</text>
+
+<!-- 2 leads -->
+<rect class="bx" x="160" y="116" width="280" height="62" rx="10"/>
+<circle class="nc" cx="182" cy="147" r="13"/><text class="n" x="182" y="151" text-anchor="middle">1</text>
+<text class="t" x="310" y="142" text-anchor="middle">Leads</text>
+<text class="s" x="310" y="160" text-anchor="middle">Priority score · New badge</text>
+
+<!-- accept diamond -->
+<path class="dm" d="M300 208L390 250L300 292L210 250Z"/>
+<text class="t" x="300" y="246" text-anchor="middle">Accept</text>
+<text class="s" x="300" y="262" text-anchor="middle">karna hai?</text>
+
+<!-- 3 follow-ups -->
+<rect class="bx" x="160" y="332" width="280" height="62" rx="10"/>
+<circle class="nc" cx="182" cy="363" r="13"/><text class="n" x="182" y="367" text-anchor="middle">2</text>
+<text class="t" x="310" y="358" text-anchor="middle">Follow-ups</text>
+<text class="s" x="310" y="376" text-anchor="middle">WhatsApp / Email se baat</text>
+
+<!-- 4 mark done -->
+<rect class="bx" x="160" y="434" width="280" height="62" rx="10"/>
+<circle class="nc" cx="182" cy="465" r="13"/><text class="n" x="182" y="469" text-anchor="middle">3</text>
+<text class="t" x="310" y="460" text-anchor="middle">Mark done</text>
+<text class="s" x="310" y="478" text-anchor="middle">Kya hua + agli date</text>
+
+<!-- 5 update deal -->
+<rect class="bx" x="160" y="536" width="280" height="62" rx="10"/>
+<circle class="nc" cx="182" cy="567" r="13"/><text class="n" x="182" y="571" text-anchor="middle">4</text>
+<text class="t" x="310" y="562" text-anchor="middle">Update deal</text>
+<text class="s" x="310" y="580" text-anchor="middle">Rate · qty · delivery · payment terms</text>
+
+<!-- PO diamond -->
+<path class="dm" d="M300 628L390 670L300 712L210 670Z"/>
+<text class="t" x="300" y="666" text-anchor="middle">PO aaya?</text>
+<text class="s" x="300" y="682" text-anchor="middle">Negotiation</text>
+
+<!-- 6 deal done -->
+<rect class="bx red" x="160" y="752" width="280" height="62" rx="10"/>
+<circle class="nc red" cx="182" cy="783" r="13"/><text class="n" x="182" y="787" text-anchor="middle">5</text>
+<text class="t" x="310" y="778" text-anchor="middle">Mark deal done</text>
+<text class="s" x="310" y="796" text-anchor="middle">Order book · customer Previous</text>
+
+<!-- confirmation -->
+<rect class="bx" x="160" y="854" width="280" height="62" rx="10"/>
+<text class="t" x="300" y="880" text-anchor="middle">Confirmation bhejo</text>
+<text class="s" x="300" y="898" text-anchor="middle">WhatsApp + Email, rate aur terms ke saath</text>
+
+<!-- 7 deals done tab -->
+<rect class="bx" x="160" y="956" width="280" height="62" rx="10"/>
+<circle class="nc" cx="182" cy="987" r="13"/><text class="n" x="182" y="991" text-anchor="middle">6</text>
+<text class="t" x="310" y="982" text-anchor="middle">Deals done</text>
+<text class="s" x="310" y="1000" text-anchor="middle">Received · outstanding · overdue</text>
+
+<!-- paid diamond -->
+<path class="dm" d="M300 1048L390 1090L300 1132L210 1090Z"/>
+<text class="t" x="300" y="1086" text-anchor="middle">Pura payment</text>
+<text class="s" x="300" y="1102" text-anchor="middle">aa gaya?</text>
+
+<!-- end -->
+<rect class="bx ok" x="160" y="1172" width="280" height="56" rx="28"/>
+<text class="t" x="300" y="1196" text-anchor="middle">Paid</text>
+<text class="s" x="300" y="1214" text-anchor="middle">Deal close, history Customers tab mein</text>
+</svg>
+</div>
+<figcaption>Solid line main raasta hai. Peeli dashed line wapas loop hai (agli follow-up, ya payment baaki). Hari dashed line dikhati hai ki paid customer agli enquiry pe Previous buyer ban kar upar aata hai.</figcaption>
+</figure>
+
+<ol class="steps">
+<li data-n="1"><h3>Leads</h3><p>Customer <em>requirement form</em>, WhatsApp, call ya sirf naam se enquiry bhejta hai. Lead apne aap Leads mein aati hai, priority score ke saath. Purane buyers upar, naye pe <em>New</em> badge.</p></li>
+<li data-n="2"><h3>Accept ya Reject</h3><p>Form se aayi request Follow-ups mein sabse upar dikhti hai. <em>Accept</em> se follow-up ban jaata hai, <em>Reject</em> se lead Lost.</p></li>
+<li data-n="3"><h3>Follow-up aur Mark done</h3><p>Card pe <em>WhatsApp</em> aur <em>Email</em> dono buttons (jo customer ne diya). Baat ke baad Mark done: kya hua, aur <em>next follow-up date</em>. Date badalni ho toh Change date.</p></li>
+<li data-n="4"><h3>Update deal</h3><p>Call pe rate badla? Material, quantity, <em>agreed rate</em>, value, <em>delivery days</em>, delivery terms aur payment terms bharo. Deal Negotiation mein chali jaati hai.</p></li>
+<li data-n="5" class="hot"><h3>Mark deal done</h3><p>PO aate hi <em>Save and mark deal done</em>. Order book hota hai, customer New se <em>Previous buyer</em> banta hai, aur confirmation WhatsApp aur email pe jaata hai.</p></li>
+<li data-n="6"><h3>Deals done aur payment</h3><p>Har deal ka total, received aur outstanding. Paisa aaye toh <em>Record payment</em>, jab tak status Paid na ho. Unpaid, Partly paid aur Overdue ka filter.</p></li>
+</ol>
+</div>
+</main>
+
+<section class="band"><div class="w">
+<div><h2>Har step Google Sheet mein</h2><p>CRM aur form dono ek hi Sheet mein save karte hain. CRM har 30 second mein Sheet se naya data le aata hai.</p></div>
+<div>
+<div class="stages"><span class="stg">New</span><span class="arw">→</span><span class="stg">Accepted</span><span class="arw">→</span><span class="stg">Negotiation</span><span class="arw">→</span><span class="stg w1">Won</span><span class="arw">→</span><span class="stg">Paid</span><span class="stg l">Lost</span></div>
+<div class="tabs"><span>Customers</span><span>Orders</span><span>Enquiries</span><span>FollowUps</span><span>FormSubmissions</span><span>Deals</span><span>Activity</span></div>
+</div>
+</div></section>
+
+<footer><div class="w">Steelco CRM · demo concept · sample data</div></footer>
+</body>
+</html>
