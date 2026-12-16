@@ -234,6 +234,7 @@ dialog::backdrop{background:rgba(10,12,14,.55)}
 .ol.sub li{align-items:flex-start}.ol.sub li>span{flex:1}.ol.sub small{font-size:13px}
 .qcm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:13px}.qcm>span{color:var(--mut);font-weight:600}.qcm .chip{cursor:pointer}
 .ol.sub li>span.rqb{flex:none}.rqb{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.card.rq{margin-bottom:16px;border-color:light-dark(#9fd8b4,#24573b)}
+.sum2{background:var(--pn2);border-radius:10px;padding:12px 14px;white-space:pre-wrap;font-size:14px;max-height:42vh;overflow:auto}.cfs{margin-top:10px;font-size:14px;padding:8px 12px;border-radius:8px;background:var(--pn2)}.cfs.ok{background:var(--okbg);color:var(--ok)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -522,7 +523,7 @@ function reqCard(){const l=REQ();if(!l.length)return'';
 function vFu(){
  const srt=l=>l.sort((a,b)=>(cust(b.c).o.length>0)-(cust(a.c).o.length>0)||a.due-b.due);
  const g=[['Overdue',srt(FV().filter(f=>f.due<0)),'red'],['Today',srt(FV().filter(f=>f.due===0)),''],['Upcoming',srt(FV().filter(f=>f.due>0)),'']];
- const card=f=>{const c=cust(f.c);return`<div class="task ${c.o.length?'rp':''} ${f.done?'dn':''}"><div class="t1">${icoT(f.t)}<b>${esc(c.co)}</b></div><div>${tierTag(c)}<span class="tag ${f.due<0?'rep':''}">${rel(f.due)} · ${fd(day(f.due))}</span>${f.e?`<span class="tag">${esc(f.e)}</span>`:''}</div><p>${esc(f.note)}</p>${f.done?'<p>Completed</p>':`<div class="ab"><button class="btn s k" data-a="done" data-id="${f.id}">Mark done</button><button class="btn s" data-a="snooze" data-id="${f.id}">Snooze 1 day</button>${f.t==='WhatsApp'?`<button class="btn s" data-a="chat" data-id="${c.id}">Open chat</button>`:f.t==='Email'?`<button class="btn s" data-a="mail" data-id="${c.id}" data-e="${f.e||''}">Write email</button>`:`<button class="btn s" data-a="logcall" data-id="${f.id}">Log call</button>`}</div>`}</div>`};
+ const card=f=>{const c=cust(f.c);return`<div class="task ${c.o.length?'rp':''} ${f.done?'dn':''}"><div class="t1">${icoT(f.t)}<b>${esc(c.co)}</b></div><div>${tierTag(c)}<span class="tag ${f.due<0?'rep':''}">${rel(f.due)} · ${fd(day(f.due))}</span>${f.e?`<span class="tag">${esc(f.e)}</span>`:''}</div><p>${esc(f.note)}</p>${f.done?'<p>Completed</p>':`<div class="ab">${f.e&&E.some(x=>x.id===f.e&&x.item&&!['PO received','Lost'].includes(x.st))?`<button class="btn s" data-a="deal" data-e="${f.e}">Update deal</button>`:''}<button class="btn s k" data-a="done" data-id="${f.id}">Mark done</button><button class="btn s" data-a="snooze" data-id="${f.id}">Snooze 1 day</button>${f.t==='WhatsApp'?`<button class="btn s" data-a="chat" data-id="${c.id}">Open chat</button>`:f.t==='Email'?`<button class="btn s" data-a="mail" data-id="${c.id}" data-e="${f.e||''}">Write email</button>`:`<button class="btn s" data-a="logcall" data-id="${f.id}">Log call</button>`}</div>`}</div>`};
  return`<div class="head"><div><h1>Follow-ups and reminders</h1><p>Every quote gets a follow-up automatically. Repeat buyers are marked in red and listed first in each column.</p></div><div class="act"><button class="btn p" data-a="newfu">Add reminder</button></div></div>
  ${reqCard()}
  <div class="fu">${g.map(([n,l,cl])=>`<section class="fl"><h2>${n} <span class="cnt ${cl&&l.filter(f=>!f.done).length?'red':''}">${l.filter(f=>!f.done).length}</span></h2>${l.map(card).join('')||'<p class="sm">Nothing here.</p>'}</section>`).join('')}</div>`}
@@ -578,7 +579,7 @@ function custD(id){
  openD(esc(c.co),`<div style="margin-bottom:12px">${tierTag(c)}<span class="tag">${esc(c.ind)}</span><span class="tag">${esc(c.city)}${c.cn?', '+esc(c.cn):''}</span></div>
  <div class="row2" style="font-size:14px;margin-bottom:14px"><div><b>${esc(c.ct)}</b><br>${esc(c.ph)}<br>${esc(c.em)}</div><div>Account owner: ${esc(c.own)}<br>Lifetime value: <b>${L(ltv(c))}</b><br>Times bought: <b>${c.o.length}</b></div></div>
  ${pr.length?`<h3>Products bought</h3><div class="bars" style="margin:10px 0 16px">${pr.map(p=>`<div class="bar"><span>${esc(p.g)}<br><small style="color:var(--mut)">${catOf(p.g)}</small></span><span class="tr"><i class="f1" style="width:${p.n/mx*100}%"></i></span><span class="v">${p.n}× · ${L(p.v)}</span></div>`).join('')}</div>`:'<p style="font-size:14px;color:var(--mut)">New customer, no purchases yet. Once they buy, their next enquiries move ahead of new leads.</p>'}
- <h3>Enquiries</h3><ul class="ol">${en.map(e=>`<li><span class="pr ${pl(score(e).s)}">${pl(score(e).s)}</span><span>${reqOfE(e.id)?'<span class="tag ok">New request</span> ':''}${e.item?esc(e.item):'Requirement pending (only name received)'}<br><small style="color:var(--mut)">${esc(e.id)} · ${e.st}</small>${reqOfE(e.id)?`<span class="rqb" style="margin-top:8px">${reqBtns(e.id)}</span>`:''}</span><span>${e.v?L(e.v):'–'}</span></li>`).join('')||'<li>None</li>'}</ul>
+ <h3>Enquiries</h3><ul class="ol">${en.map(e=>`<li><span class="pr ${pl(score(e).s)}">${pl(score(e).s)}</span><span>${reqOfE(e.id)?'<span class="tag ok">New request</span> ':''}${e.item?esc(e.item):'Requirement pending (only name received)'}<br><small style="color:var(--mut)">${esc(e.id)} · ${e.st}</small>${reqOfE(e.id)?`<span class="rqb" style="margin-top:8px">${reqBtns(e.id)}</span>`:e.item&&!['PO received','Lost'].includes(e.st)?`<span class="rqb" style="margin-top:8px"><button class="btn s" data-a="deal" data-e="${e.id}">Update deal</button><button class="btn s k" data-a="deal" data-e="${e.id}">Deal done</button></span>`:''}</span><span>${e.v?L(e.v):'–'}</span></li>`).join('')||'<li>None</li>'}</ul>
  ${c.o.length?`<h3>Order history</h3><ul class="ol">${c.o.map(o=>`<li><span style="color:var(--mut);width:64px">${fd(day(-o[0]))}</span><span>${esc(o[1])}</span><span>${L(o[2])}</span></li>`).join('')}</ul>`:''}
  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" data-a="sendform" data-id="${id}">Send requirement form</button><button class="btn k" data-a="chat" data-id="${id}">WhatsApp</button><button class="btn" data-a="mail" data-id="${id}" data-e="${en.find(e=>e.item)?.id||''}">Send email</button><button class="btn" data-a="newfu" data-id="${id}">Add reminder</button></div>`)}
 
@@ -743,6 +744,42 @@ function vSheet(){
   <li>Copy the Web app URL (it ends in <code>/exec</code>) and paste it here:
    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><input id="dburl" style="flex:1 1 320px;min-height:40px" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(DB)}"><button class="btn p" data-a="dbcon">Connect sheet</button></div></li></ol>
   <p class="cp" style="margin-top:10px">Demo note: anyone who has the Web app URL can read and add rows, so use it only with demo data.</p></div>`}
+/* ---------- deal update after a call, deal done and confirmation ---------- */
+const bookPO=(e,quiet)=>{const c=cust(e.c),first=!c.o.length;e.st='PO received';
+ if(!c.o.some(o=>o[1].includes('('+e.id+')'))){const pr=`${(e.item||'Order')} (${e.id})`;c.o.push([1,pr,e.v||0]);c.o.sort((a,b)=>a[0]-b[0]);dbSend({action:'addCustomer',customer:cRow(c),orders:[{order_date:ds(0),product:pr,value_lakh:e.v||0}],log:`Order booked for ${c.co} from ${e.id}`},true)}
+ F.filter(f=>f.e===e.id&&!f.done).forEach(f=>{f.done=true;dbSend({action:'update',sheet:'FollowUps',id:f.id,patch:{status:'Done'}})});
+ if(!quiet)toast(first?`PO received. ${c.co} is now a previous buyer, so their next enquiries go to the top.`:`PO received. Order added to ${c.co}'s history (bought ${c.o.length}×).`);return first};
+const splitQ=q=>{const m=String(q||'').split(' @ ');return[m[0],m.slice(1).join(' @ ')]};
+const DEAL={};
+function dealD(eid){const e=E.find(x=>x.id===eid);if(!e)return;const c=cust(e.c),[qq,rr]=splitQ(e.qty),x=DEAL[eid]||{};
+ openD(`Update deal · ${esc(eid)}`,`<form id="dlf"><input type="hidden" id="dl_e" value="${esc(eid)}"><p style="margin:0 0 12px;font-size:14px"><b>${esc(c.co)}</b> · ${esc(c.ct)} ${tierTag(c)}<br><span style="color:var(--mut)">Change what was agreed on the call. The enquiry, priority and Google Sheet update together.</span></p>
+ <label class="f">Material and specification<input id="dl_i" maxlength="300" required value="${esc(e.item)}"></label>
+ <div class="row2"><label class="f">Quantity<input id="dl_q" maxlength="80" value="${esc(qq)}" placeholder="e.g. 4 MT"></label><label class="f">Agreed rate<input id="dl_r" maxlength="60" value="${esc(rr)}" placeholder="e.g. ₹1,850 per kg"></label></div>
+ <div class="row2"><label class="f">Final deal value (₹ lakh)<input id="dl_v" type="number" min="0" step="0.1" value="${e.v||0}"></label><label class="f">Delivery<input id="dl_d" maxlength="80" value="${esc(x.del||'')}" placeholder="e.g. 10 days, ex-works Mumbai"></label></div>
+ <label class="f">Payment terms<input id="dl_p" maxlength="100" value="${esc(x.pay||'')}" placeholder="e.g. 30% advance, balance before dispatch"></label>
+ <label class="f">Call note<input id="dl_n" maxlength="300" value="${esc(x.note||'')}" placeholder="What was agreed on the call"></label>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" value="save" style="flex:1 1 160px">Save changes</button><button class="btn p" value="done" style="flex:1 1 220px">Save and mark deal done</button></div></form>`)}
+const confMsg=(e,x)=>{const c=cust(e.c),[qq,rr]=splitQ(e.qty);return`Dear ${c.ct.split(' ')[0]},
+
+Thank you for your order. We confirm the following for ${c.co}:
+
+Order ref: ${e.id}
+Material: ${e.item}
+Quantity: ${qq||'as discussed'}${rr?`\nRate: ${rr}`:''}
+Order value: ${L(e.v||0)}${x.del?`\nDelivery: ${x.del}`:''}${x.pay?`\nPayment terms: ${x.pay}`:''}
+
+Material will be supplied with EN 10204 3.1 mill test certificates. We will share dispatch details and tracking on WhatsApp.
+
+Regards,
+Sales team, Steelco Metal & Alloys`};
+function confD(e,x,first){const c=cust(e.c),msg=confMsg(e,x),subj=`Order confirmation ${e.id} · Steelco Metal & Alloys`,ph=digits(c.ph),em=/@/.test(c.em)?c.em:'';
+ let ch=CH.find(y=>y.c===c.id);if(!ch){ch={c:c.id,u:0,m:[]};CH.unshift(ch)}ch.m.push([1,msg,now(),'live']);
+ openD('Deal done · send confirmation',`<p style="margin:0 0 10px;font-size:14px"><span class="tag ok">PO received</span> <b>${esc(c.co)}</b>${first?' is now a previous buyer.':': order added to their history.'}</p>
+ <div class="sum2">${esc(msg)}</div>
+ <div id="cf_st" class="cfs" ${live()&&em?'':'hidden'}>Sending the email automatically…</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${ph.length>=8?`<a class="btn k" style="flex:1 1 180px" target="_blank" rel="noopener" href="${esc(wa(ph,msg))}">Send on WhatsApp</a>`:''}${em?`<a class="btn" style="flex:1 1 180px" href="${esc(`mailto:${em}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`)}">Open in my email</a>`:''}</div>
+ <p class="cp" style="margin-top:10px">WhatsApp opens with this message ready for ${esc(c.ph)}, so you only press Send. Fully automatic WhatsApp sending needs the Business API on the Connections page.</p>`);
+ if(live()&&em)dbPost({action:'sendMail',to:em,subject:subj,body:msg,log:`Order confirmation ${e.id} emailed to ${c.co}`}).then(()=>{const s=$('#cf_st');if(s){s.className='cfs ok';s.textContent=`Email sent automatically to ${em}.`}}).catch(()=>{const s=$('#cf_st');if(s){s.className='cfs';s.textContent='Automatic email is not switched on in the sheet script yet, so use "Open in my email".'}})}
 function vConn(){
  const st=waOn()?(waMode==='api'?`Connected through ${esc(api.prov)} (Business API, demo setup)`:`Connected in quick mode to +${esc(waNum)}`):'Not connected yet';
  return`<div class="head"><div><h1>Connections</h1><p>Use a Google Sheet as the CRM database, and connect WhatsApp the easy way for the demo or through the Business API for full automation.</p></div></div>
@@ -810,6 +847,7 @@ document.addEventListener('click',ev=>{
  else if(a==='rrej'){const eid=b.dataset.e,fu=reqOfE(eid),e=E.find(x=>x.id===eid);if(!fu||!e)return;fu.done=true;e.st='Lost';const co=cust(e.c).co;
   dbSend({action:'update',sheet:'FollowUps',id:fu.id,patch:{status:'Done'}});dbSend({action:'update',sheet:'Enquiries',id:eid,patch:{stage:'Lost'},log:`Request ${eid} from ${co} rejected`},true);
   log(`Request ${eid} from ${co} rejected`);if(dlg.open)dlg.close();toast(`Request from ${co} rejected. ${eid} moved to Lost.`);render()}
+ else if(a==='deal'){dealD(b.dataset.e)}
  else if(a==='done'){const f=F.find(x=>x.id===id);f.done=true;log(`Follow-up done: ${cust(f.c).co}`);dbSend({action:'update',sheet:'FollowUps',id:f.id,patch:{status:'Done'},log:`Follow-up done: ${cust(f.c).co}`});toast('Marked done. Next step scheduled by the sequence.');render()}
  else if(a==='snooze'){const f=F.find(x=>x.id===id);f.due++;dbSend({action:'update',sheet:'FollowUps',id:f.id,patch:{due_date:ds(f.due)}});toast('Snoozed by one day.');render()}
  else if(a==='logcall'){const f=F.find(x=>x.id===id);f.done=true;log(`Call logged with ${cust(f.c).co}`);dbSend({action:'update',sheet:'FollowUps',id:f.id,patch:{status:'Done',note:f.note+' (call logged)'},log:`Call logged with ${cust(f.c).co}`});toast('Call logged and added to the customer timeline.');render()}
@@ -826,8 +864,7 @@ document.addEventListener('click',ev=>{
 });
 document.addEventListener('change',ev=>{const t=ev.target;
  if(t.id==='rf'){repFirst=t.checked;render();toast(repFirst?'Repeat buyers are back at the top.':'Sorted by score only.')}
- else if(t.classList.contains('st')&&!t.classList.contains('sel')){const e=E.find(x=>x.id===t.dataset.id);e.st=t.value;log(`${e.id} moved to ${t.value}`);dbSend({action:'update',sheet:'Enquiries',id:e.id,patch:{stage:t.value},log:`${e.id} (${cust(e.c).co}) moved to ${t.value}`});if(t.value==='PO received'){const c=cust(e.c),first=!c.o.length;if(!c.o.some(o=>o[1].includes('('+e.id+')'))){const pr=`${e.item||'Order'} (${e.id})`;c.o.push([1,pr,e.v||0]);c.o.sort((a,b)=>a[0]-b[0]);dbSend({action:'addCustomer',customer:cRow(c),orders:[{order_date:ds(0),product:pr,value_lakh:e.v||0}],log:`Order booked for ${c.co} from ${e.id}`},true)}
-  toast(first?`PO received. ${c.co} is now a previous buyer, so their next enquiries go to the top.`:`PO received. Order added to ${c.co}'s history (bought ${c.o.length}×).`)}render()}
+ else if(t.classList.contains('st')&&!t.classList.contains('sel')){const e=E.find(x=>x.id===t.dataset.id);e.st=t.value;log(`${e.id} moved to ${t.value}`);dbSend({action:'update',sheet:'Enquiries',id:e.id,patch:{stage:t.value},log:`${e.id} (${cust(e.c).co}) moved to ${t.value}`});if(t.value==='PO received')bookPO(e);render()}
  else if(t.dataset.a==='seqt'){const s=S.find(x=>x.id===t.dataset.id);s.on=t.checked;toast(`${s.name} ${s.on?'activated':'paused'}.`);render()}
  else if(t.dataset.a==='rule'){R[+t.dataset.i].on=t.checked;toast(`${R[+t.dataset.i].name} ${t.checked?'on':'off'}.`)}
  else if(t.classList.contains('ic')){t.closest('.it').querySelector('.ig').innerHTML=CAT[t.value].map(x=>`<option>${x}</option>`).join('')+'<option>Other or not sure</option>'}
@@ -870,6 +907,15 @@ document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target;
   if(e)dbSend({action:'update',sheet:'Enquiries',id:eid,patch:{next_followup:ds(d)}});
   dbSend({action:'update',sheet:'FollowUps',id:fu.id,patch:{status:'Accepted',due_date:ds(d),note},log:`Request ${eid} from ${co} accepted`},true);
   log(`Request ${eid} from ${co} accepted`);dlg.close();toast(`Request accepted. Follow-up for ${co} added ${rel(d).toLowerCase()}.`);go('followups')}
+ else if(f.id==='dlf'){const eid=$('#dl_e').value,e=E.find(x=>x.id===eid);if(!e)return;const isDone=(ev.submitter&&ev.submitter.value)==='done';
+  const item=$('#dl_i').value.trim()||e.item,qq=$('#dl_q').value.trim(),rr=$('#dl_r').value.trim(),v=Math.max(0,+$('#dl_v').value||0);
+  const x=DEAL[eid]={del:$('#dl_d').value.trim(),pay:$('#dl_p').value.trim(),note:$('#dl_n').value.trim()};
+  const old=`${e.qty} ${L(e.v||0)}`;e.item=item;e.qty=qq+(rr?' @ '+rr:'');e.v=v;const co=cust(e.c).co;
+  const lg=`Deal ${eid} (${co}) updated after call: ${e.qty}, ${L(v)}${x.del?', delivery '+x.del:''}${x.pay?', '+x.pay:''}${x.note?'. Note: '+x.note:''}`;
+  dbSend({action:'update',sheet:'Enquiries',id:eid,patch:{requirement:item,quantity:e.qty,value_lakh:v},log:lg});
+  log(`${eid} updated after call (was ${old})`);
+  if(isDone){dbSend({action:'update',sheet:'Enquiries',id:eid,patch:{stage:'PO received'}});const first=bookPO(e,true);render();confD(e,x,first)}
+  else{if(e.st==='New RFQ'||e.st==='Quoted'){e.st='Negotiation';dbSend({action:'update',sheet:'Enquiries',id:eid,patch:{stage:'Negotiation'}})}dlg.close();toast(`${eid} updated: ${e.qty}, ${L(v)}. Moved to Negotiation.`);render()}}
  else if(f.id==='ff'){const r={id:F.length+1,c:+$('#fc').value,e:null,t:$('#ft').value,due:+$('#fd').value,note:$('#fn').value,done:false};F.push(r);dbSend({action:'addFollowup',followup:{customer_id:r.c,company:cust(r.c).co,enquiry_id:'',channel:r.t,due_date:ds(r.due),note:r.note},log:`Reminder added for ${cust(r.c).co}`},true);dlg.close();toast('Reminder saved.');go('followups')}
 });
 try{const now0=Date.now();for(const d of JSON.parse(localStorage.getItem(CUSTKEY)||'[]')){if(!d||!d.co||C.some(x=>x.co.toLowerCase()===String(d.co).toLowerCase()))continue;const shift=Math.floor((now0-(d.at||now0))/864e5);newCust({co:String(d.co),ct:String(d.ct||''),ph:String(d.ph||''),em:String(d.em||''),city:String(d.city||''),cn:String(d.cn||''),ind:String(d.ind||''),own:String(d.own||'Rohan'),o:(d.o||[]).map(x=>[(+x[0]||1)+shift,String(x[1]),+x[2]||0])})}}catch(x){}

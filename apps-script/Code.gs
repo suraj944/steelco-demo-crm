@@ -27,6 +27,7 @@ function doPost(e) {
       case 'addFollowup': res.id = addFollowup(b.followup || {}); break;
       case 'update': updateRow(b.sheet, b.id, b.patch || {}); break;
       case 'form': res.result = handleForm(b.form || {}); break;
+      case 'sendMail': sendMail(b); break;
       case 'log': break;
       default: throw new Error('Unknown action');
     }
@@ -124,6 +125,15 @@ function addFollowup(f) {
   var id = nextNum('FollowUps', 'followup_id');
   append('FollowUps', { followup_id: id, customer_id: f.customer_id, company: clean(f.company, 100), enquiry_id: clean(f.enquiry_id, 20), channel: clean(f.channel, 20) || 'Call', due_date: f.due_date || today(), note: clean(f.note, 500), status: 'Open' });
   return id;
+}
+
+// Sends an order confirmation. Only to an email that is already saved for a customer,
+// so the web app cannot be used to mail anyone else.
+function sendMail(b) {
+  var to = clean(b.to, 100).toLowerCase();
+  var known = readTab('Customers').some(function (r) { return String(r.email).toLowerCase() === to; });
+  if (!to || !known) throw new Error('Email is not a saved customer email');
+  MailApp.sendEmail({ to: to, subject: clean(b.subject, 150), body: clean(b.body, 4000), name: 'Steelco Metal & Alloys (demo)' });
 }
 
 function handleForm(f) {
