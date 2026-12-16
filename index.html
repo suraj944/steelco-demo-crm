@@ -141,7 +141,11 @@ select.st{border:1px solid var(--ln);background:var(--pn);border-radius:6px;padd
 .step .bx b{display:block;font-size:12px;color:var(--mut);font-weight:600}
 .stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mut)}
 .stats b{display:block;font:600 20px "Inter Tight";color:var(--ink)}
-.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.ed>div:last-child{position:sticky;top:76px}
+.mf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px;font-size:13px;color:var(--mut)}
+#tb{min-height:260px;field-sizing:content;max-height:70vh}
+@media(max-width:1100px){.ed{grid-template-columns:minmax(0,1fr)}.ed>div:last-child{position:static}}
 label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:12px}
 label.f input,label.f select,label.f textarea{font-size:16px;font-weight:400;color:var(--ink);border:1px solid var(--ln);border-radius:8px;padding:9px 11px;background:var(--pn);min-height:44px}
 textarea{resize:vertical;min-height:180px;line-height:1.5}
@@ -467,9 +471,9 @@ function vMail(){
  const t=T[tk],c=cust(sc),e=E.find(x=>x.c===sc&&!['PO received','Lost'].includes(x.st));
  return`<div class="head"><div><h1>Email automation</h1><p>Sequences send the right follow-up at the right time and stop as soon as the customer replies or sends a PO.</p></div></div>
  <div class="seq">${S.map(s=>`<div class="card"><div class="ch"><h2>${esc(s.name)}</h2><label class="sw r"><input type="checkbox" data-a="seqt" data-id="${s.id}" ${s.on?'checked':''}>${s.on?'Active':'Paused'}</label></div><p class="sm" style="margin:0 0 10px;color:var(--mut);font-size:14px">Trigger: ${esc(s.trig)}</p><div class="steps">${s.steps.map(([d,ch,n])=>`<div class="step"><div class="dot">${icoT(ch)}Day ${d}</div><div class="bx"><b>${ch}</b>${esc(n)}</div></div>`).join('')}</div><div class="stats"><span><b>${s.en}</b>Enrolled</span><span><b>${s.op}%</b>Opened</span><span><b>${s.rp}%</b>Replied</span><span><b>${s.cv}%</b>Won</span></div></div>`).join('')}</div>
- <div class="card" style="margin-top:16px"><div class="ch"><h2>Template editor</h2><span class="r">Merge fields: {{contact}} {{company}} {{item}} {{qty}} {{quote_no}} {{last_item}} {{hold_date}} {{owner}}</span></div>
+ <div class="card" style="margin-top:16px"><div class="ch"><h2>Template editor</h2><span class="r">Edit on the left, the preview updates as you type</span></div>
  <div class="chips">${Object.entries(T).map(([k,v])=>`<button class="chip ${k===tk?'on':''}" data-a="tpl" data-k="${k}">${esc(v.name)}</button>`).join('')}</div>
- <div class="ed"><div><label class="f">Subject<input id="ts" value="${esc(t.subj)}"></label><label class="f">Body<textarea id="tb">${esc(t.body)}</textarea></label></div>
+ <div class="ed"><div><div class="mf"><span>Insert field:</span>${[['contact','Contact name'],['company','Company'],['item','Product'],['qty','Quantity'],['quote_no','Quote no.'],['last_item','Last product bought'],['hold_date','Hold date'],['owner','Sales person']].map(([k,n])=>`<button type="button" class="chip" data-a="mfield" data-k="${k}">${n}</button>`).join('')}</div><label class="f">Subject<input id="ts" value="${esc(t.subj)}"></label><label class="f">Body<textarea id="tb">${esc(t.body)}</textarea></label></div>
  <div><label class="f">Preview for<select id="pc">${C.map(x=>`<option value="${x.id}" ${x.id===sc?'selected':''}>${esc(x.co)}</option>`).join('')}</select></label>
  <div class="mail" id="pv">${mailPv(t,c,e)}</div>
  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn k" data-a="savetpl">Save template</button><button class="btn" data-a="testmail">Send test to me</button></div></div></div></div>`}
@@ -654,10 +658,12 @@ addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 const reply=(c,txt)=>{const ch=CH.find(x=>x.c===c);ch.m.push([1,txt,now(),'live']);render();
  setTimeout(()=>{ch.m.push([0,['Thanks, noted.','Okay, please send the MTC as well.','Great, will confirm by evening.'][ch.m.length%3],now()]);if(location.hash==='#whatsapp')render()},1600)};
 
+let lastF='tb';document.addEventListener('focusin',ev=>{if(ev.target.id==='ts'||ev.target.id==='tb')lastF=ev.target.id});
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=+b.dataset.id;
  if(b.tagName==='INPUT')return;
  if(a==='close')dlg.close();
+ else if(a==='mfield'){const el=$('#'+lastF)||$('#tb');const tok=`{{${b.dataset.k}}}`;const st=el.selectionStart??el.value.length,en=el.selectionEnd??st;el.value=el.value.slice(0,st)+tok+el.value.slice(en);el.focus();el.setSelectionRange(st+tok.length,st+tok.length);el.dispatchEvent(new Event('input',{bubbles:true}))}
  else if(a==='addc')addCD();
  else if(a==='impc')impD();
  else if(a==='ctype'){b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('#prevb').hidden=b.dataset.k!=='prev'}
