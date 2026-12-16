@@ -32,7 +32,7 @@ nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8
 nav a svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}
 nav a.on{background:var(--pn2);color:var(--ink);font-weight:600;box-shadow:inset 3px 0 0 var(--red)}
 nav a:hover{background:var(--pn2)}
-nav a .ct{margin-left:auto;background:var(--red);color:#fff;font-size:12px;border-radius:999px;padding:1px 8px}
+nav a .ct{margin-left:auto;background:var(--red);color:#fff;font-size:12px;border-radius:999px;padding:1px 8px}nav a .ct.nw{background:#1d7a46;white-space:nowrap}
 nav .note{margin-top:auto;font-size:13px;color:var(--mut);padding:12px}
 main{padding:clamp(16px,2.4vw,32px) clamp(16px,2.4vw,40px);width:100%}
 .head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
@@ -301,6 +301,12 @@ const C=[
  {id:26,co:'Jamnagar Refinery Services',ct:'Dhaval Trivedi',city:'Jamnagar',cn:'India',ind:'Refinery',own:'Meera',o:[[54,'Inconel 625 pipe 3"',27.7]]}
 ];
 const CCN={UAE:'971',India:'91',Oman:'968',Germany:'49',Nigeria:'234',Qatar:'974',USA:'1',Singapore:'65','Saudi Arabia':'966',Kuwait:'965',Egypt:'20',UK:'44',Kenya:'254',Netherlands:'31',Italy:'39','South Africa':'27'};
+const BASE=C.map(c=>c.co.toLowerCase());
+const CSEEN=(()=>{try{const a=JSON.parse(localStorage.getItem('scrm-cseen')||'null');return new Set(Array.isArray(a)?a:BASE)}catch(x){return new Set(BASE)}})();
+const shownNew=new Set();
+const unseen=()=>C.filter(c=>!CSEEN.has(c.co.toLowerCase()));
+const markSeen=()=>{unseen().forEach(c=>{shownNew.add(c.co.toLowerCase());CSEEN.add(c.co.toLowerCase())});try{localStorage.setItem('scrm-cseen',JSON.stringify([...CSEEN]))}catch(x){}};
+const isNewC=c=>shownNew.has(c.co.toLowerCase())||!CSEEN.has(c.co.toLowerCase());
 C.forEach((c,i)=>{c.ph=`+${CCN[c.cn]||'91'} 555 01${String(40+i).padStart(2,'0')}`;c.em=c.ct.split(' ')[0].toLowerCase()+'@'+c.co.split(' ')[0].toLowerCase().replace(/[^a-z]/g,'')+'.example';});
 const cust=id=>C.find(c=>c.id===id);
 const tier=c=>c.o.length?`${c.o.length>=5?'Key account, previous buyer':'Previous buyer'}, bought ${c.o.length}×`:'New customer';
@@ -454,7 +460,7 @@ const NAV=[
 ];
 const due=()=>F.filter(f=>!f.done&&f.due<=0).length;
 const GRP={dashboard:'Overview',enquiries:'Sales',email:'Automation',customers:'Accounts',connect:'Settings'};
-const renderNav=v=>{$('#nav').innerHTML=NAV.map(([k,n,p])=>`${GRP[k]?`<div class="grp">${GRP[k]}</div>`:''}<a href="#${k}" class="${k===v?'on':''}"><svg viewBox="0 0 24 24">${p}</svg>${n}${k==='followups'&&due()?`<span class="ct">${due()}</span>`:''}${k==='whatsapp'&&CH.some(x=>x.u)?`<span class="ct">${CH.reduce((a,x)=>a+x.u,0)}</span>`:''}</a>`).join('')+'<div class="note">Demo concept. Customers, figures and messages are sample data; nothing is actually sent.</div>'};
+const renderNav=v=>{$('#nav').innerHTML=NAV.map(([k,n,p])=>`${GRP[k]?`<div class="grp">${GRP[k]}</div>`:''}<a href="#${k}" class="${k===v?'on':''}"><svg viewBox="0 0 24 24">${p}</svg>${n}${k==='followups'&&due()?`<span class="ct">${due()}</span>`:''}${k==='customers'&&unseen().length?`<span class="ct nw" title="New customers">${unseen().length} new</span>`:''}${k==='whatsapp'&&CH.some(x=>x.u)?`<span class="ct">${CH.reduce((a,x)=>a+x.u,0)}</span>`:''}</a>`).join('')+'<div class="note">Demo concept. Customers, figures and messages are sample data; nothing is actually sent.</div>'};
 
 const qItem=e=>{const c=cust(e.c),sc=score(e);return`<button class="qi" data-a="cust" data-id="${c.id}"><span class="pr ${pl(sc.s)}">${pl(sc.s)}</span><span><span class="nm">${esc(c.co)}</span><br><span class="sub">${e.item?esc(e.item)+' · '+esc(e.qty):'Only name received, requirement pending'}</span>${c.o.length?`<br><span class="sub">${esc(prodLine(c,2))}</span>`:''}<br>${sc.r.map((r,i)=>`<span class="tag ${i===0&&c.o.length?'rep':''}">${esc(r)}</span>`).join('')}</span><span class="num">${e.v?L(e.v):'–'}</span></button>`};
 
@@ -543,11 +549,11 @@ function vWa(){
 let cf='all',pf='';
 function vCust(){
  const all=[...new Set(C.flatMap(c=>prods(c).map(p=>p.g)))].sort();
- const l=[...C].filter(c=>cf==='all'||(cf==='key'?c.o.length>=5:cf==='rep'?c.o.length>0:!c.o.length)).filter(c=>!pf||prods(c).some(p=>p.g===pf)).sort((a,b)=>ltv(b)-ltv(a));
+ const l=[...C].filter(c=>cf==='all'||(cf==='key'?c.o.length>=5:cf==='rep'?c.o.length>0:!c.o.length)).filter(c=>!pf||prods(c).some(p=>p.g===pf)).sort((a,b)=>(isNewC(b)-isNewC(a))||ltv(b)-ltv(a));
  return`<div class="head"><div><h1>Customers</h1><p>${C.filter(c=>c.o.length).length} of ${C.length} accounts are previous buyers and ${C.filter(c=>!c.o.length).length} are new. Each card shows how many times they bought and which Steelco products they buy.</p></div><div class="act"><button class="btn" data-a="impc">Import Excel / CSV</button><button class="btn p" data-a="addc">Add customer</button></div></div>
  <div class="tools"><div class="seg">${[['all','All'],['rep','Previous buyers'],['key','Key accounts'],['new','New customers']].map(([k,n])=>`<button data-a="cf" data-k="${k}" class="${cf===k?'on':''}">${n}</button>`).join('')}</div>
  <label class="sw">Bought product <select id="pf" class="st sel" style="min-height:40px"><option value="">Any product</option>${all.map(g=>`<option ${g===pf?'selected':''}>${esc(g)}</option>`).join('')}</select></label></div>
- <div class="cg">${l.map(c=>`<button class="cc" data-a="cust" data-id="${c.id}"><div class="t1"><span class="av ${c.o.length?'rp':''}">${ini(c.co)}</span><div><b>${esc(c.co)}</b><div style="font-size:13px;color:var(--mut)">${esc(c.city)}${c.cn?', '+esc(c.cn):''} · ${esc(c.ind)}</div></div></div><div>${tierTag(c)}<span class="tag">Owner ${esc(c.own)}</span>${c.added?'<span class="tag amb">Added by you</span>':''}</div><div class="ltv"><span><b>${c.o.length}×</b>Times bought</span><span><b>${c.o.length?L(ltv(c)):'–'}</b>Lifetime value</span><span><b>${c.o.length?c.o[0][0]+'d':'–'}</b>Since last order</span></div><div>${prods(c).length?prods(c).map(p=>`<span class="tag ${p.g===pf?'rep':''}">${esc(p.g)} ×${p.n}</span>`).join(''):'<span style="font-size:13px;color:var(--mut)">No purchases yet</span>'}</div></button>`).join('')||'<p>No customers match.</p>'}</div>`}
+ <div class="cg">${l.map(c=>`<button class="cc" data-a="cust" data-id="${c.id}"><div class="t1"><span class="av ${c.o.length?'rp':''}">${ini(c.co)}</span><div><b>${esc(c.co)}</b><div style="font-size:13px;color:var(--mut)">${esc(c.city)}${c.cn?', '+esc(c.cn):''} · ${esc(c.ind)}</div></div></div><div>${tierTag(c)}<span class="tag">Owner ${esc(c.own)}</span>${isNewC(c)?'<span class="tag ok">New arrival</span>':''}${c.added?'<span class="tag amb">Added by you</span>':''}</div><div class="ltv"><span><b>${c.o.length}×</b>Times bought</span><span><b>${c.o.length?L(ltv(c)):'–'}</b>Lifetime value</span><span><b>${c.o.length?c.o[0][0]+'d':'–'}</b>Since last order</span></div><div>${prods(c).length?prods(c).map(p=>`<span class="tag ${p.g===pf?'rep':''}">${esc(p.g)} ×${p.n}</span>`).join(''):'<span style="font-size:13px;color:var(--mut)">No purchases yet</span>'}</div></button>`).join('')||'<p>No customers match.</p>'}</div>`}
 
 function custD(id){
  const c=cust(id),en=E.filter(e=>e.c===id),pr=prods(c),mx=Math.max(1,...pr.map(p=>p.n));
@@ -701,7 +707,7 @@ const applyDb=j=>{
  subs.forEach(r=>{const c=C.find(x=>x.co.toLowerCase()===String(r.company||'').toLowerCase());if(!c)return;const at=String(r.submitted_at||''),o=off(at),t=o===0?at.slice(11,16)||'Today':o===-1?'Yesterday':fd(day(o));const f=FS.find(x=>x.c===c.id);if(f){f.st='Submitted';f.t=t}else FS.unshift({c:c.id,st:'Submitted',t})});
  return subs.length};
 const dbLoad=async first=>{if(!DB){dbState='off';dbPaint();return}
- try{const j=await dbGet();const n=applyDb(j);const was=dbState;dbState='live';dbErr='';dbAt=new Date();
+ try{const u0=new Set(unseen().map(c=>c.co));const j=await dbGet();const n=applyDb(j);const nc=unseen().filter(c=>!u0.has(c.co));if(dbAt&&nc.length)toast(nc.length===1?`New customer: ${nc[0].co}`:`${nc.length} new customers added`);const was=dbState;dbState='live';dbErr='';dbAt=new Date();
   if(dbForms>=0&&n>dbForms)toast(`${n-dbForms} new requirement form${n-dbForms>1?'s':''} received in Google Sheet.`);dbForms=n;
   if(was!=='live'&&first!==true)toast('Connected to Google Sheet. The CRM now shows and saves live data.')}
  catch(x){dbState='error';dbErr=x.message||String(x)}
@@ -742,7 +748,7 @@ function vConn(){
 const drawQR=()=>{const el=$('#qr');if(!el)return;el.innerHTML='';try{new QRCode(el,{text:flink(null),width:132,height:132,correctLevel:QRCode.CorrectLevel.M})}catch(x){el.textContent='QR unavailable offline'}};
 /* ---------- router ---------- */
 const V={dashboard:vDash,enquiries:vEnq,followups:vFu,email:vMail,whatsapp:vWa,form:vForm,connect:vConn,customers:vCust};
-function render(){dbPaint();const w=$('#wst');w.className='wst'+(waOn()?' on':'');w.textContent=waOn()?(waMode==='api'?'WhatsApp API connected':'WhatsApp connected'):'WhatsApp not connected';let v=location.hash.slice(1);if(!V[v])v='dashboard';renderNav(v);$('#view').innerHTML=`<div class="crumb">Sales CRM / ${NAV.find(x=>x[0]===v)[1]}</div>`+V[v]();if(v==='whatsapp'){const m=$('#msgs');m.scrollTop=m.scrollHeight}if(v==='form')drawQR();}
+function render(){dbPaint();const w=$('#wst');w.className='wst'+(waOn()?' on':'');w.textContent=waOn()?(waMode==='api'?'WhatsApp API connected':'WhatsApp connected'):'WhatsApp not connected';let v=location.hash.slice(1);if(!V[v])v='dashboard';renderNav(v);$('#view').innerHTML=`<div class="crumb">Sales CRM / ${NAV.find(x=>x[0]===v)[1]}</div>`+V[v]();if(v==='whatsapp'){const m=$('#msgs');m.scrollTop=m.scrollHeight}if(v==='form')drawQR();if(v==='customers'&&unseen().length){markSeen();renderNav(v)}}
 const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 
