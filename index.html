@@ -753,7 +753,7 @@ function vSheet(){
 /* ---------- finishing a follow-up and planning the next one ---------- */
 const hasPh=c=>digits(c.ph).length>=8&&!/^Not given/.test(c.ph);
 const hasEm=c=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(c.em||''));
-const contactBtns=(c,f)=>`${hasPh(c)?`<button class="btn s" data-a="chat" data-id="${c.id}" title="${esc(c.ph)}">WhatsApp</button>`:''}${hasEm(c)?`<button class="btn s" data-a="mail" data-id="${c.id}" data-e="${f.e||''}" title="${esc(c.em)}">Email</button>`:''}${hasPh(c)?`<button class="btn s" data-a="logcall" data-id="${f.id}">Log call</button>`:''}`;
+const contactBtns=(c,f)=>`${hasPh(c)?`<button class="btn s" data-a="chat" data-id="${c.id}" title="${esc(c.ph)}">WhatsApp</button>`:''}${hasEm(c)?`<button class="btn s" data-a="mail" data-id="${c.id}" data-e="${f.e||''}" title="${esc(c.em)}">Email</button>`:''}`;
 const qdChips=t=>`<div class="qdc">${[[0,'Today'],[1,'Tomorrow'],[3,'In 3 days'],[7,'Next week'],[14,'In 2 weeks']].map(([k,n])=>`<button type="button" class="chip" data-a="qd" data-t="${t}" data-k="${k}">${n}</button>`).join('')}</div>`;
 function doneD(id,isCall){const f=F.find(x=>x.id===id);if(!f)return;const c=cust(f.c),e=f.e?E.find(x=>x.id===f.e):null;
  openD(isCall?'Log call and plan next follow-up':'Mark follow-up done',`<form id="fdf"><input type="hidden" id="fd_id" value="${id}"><input type="hidden" id="fd_call" value="${isCall?1:0}">
