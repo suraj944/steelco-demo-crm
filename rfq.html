@@ -14,6 +14,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
 h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;line-height:1.15;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px light-dark(#e3e7eb,#30373d)}
 .top{background:#0b0c0d;color:#fff}
 .top .in{max-width:720px;margin:auto;padding:18px 16px 70px;display:flex;flex-direction:column;gap:14px}
 .brand{display:flex;gap:10px;align-items:center;font:600 17px "Inter Tight"}
@@ -68,7 +69,7 @@ input[type=file]::file-selector-button{border:1px solid var(--ln);background:var
  <section class="card"><h2><i>1</i>Your details</h2>
   <label class="f">Your name<input id="n" autocomplete="name" maxlength="60" required><span class="fe" id="n-e"></span></label>
   <label class="f">Company<input id="c" autocomplete="organization" maxlength="100" required><span class="fe" id="c-e"></span></label>
-  <div class="r2"><label class="f">WhatsApp number<span class="ph"><select id="cc" aria-label="Country code"></select><input id="p" type="tel" autocomplete="tel-national" inputmode="numeric" maxlength="14" placeholder="98200 00000" required></span><span class="fe" id="p-e"></span></label><label class="f"><span>Email <small>(optional)</small></span><input id="e" type="email" autocomplete="email" maxlength="100"><span class="fe" id="e-e"></span></label></div>
+  <div class="r2"><label class="f">WhatsApp number<span class="ph"><select id="cc" aria-label="Country code"></select><input id="p" type="tel" autocomplete="tel-national" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required></span><span class="fe" id="p-e"></span></label><label class="f"><span>Email <small>(optional)</small></span><input id="e" type="email" autocomplete="email" maxlength="100"><span class="fe" id="e-e"></span></label></div>
   
  </section>
  <section class="card"><h2><i>2</i>Products you need</h2>
@@ -121,10 +122,12 @@ const chk={
  e:v=>v&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)?'Enter a valid email, e.g. name@company.com':'',
  x:v=>v.length>500?'Please keep this under 500 characters.':''};
 const val=id=>{const el=$('#'+id);return setErr(el,chk[id](el.value.trim()))};
-$('#p').addEventListener('input',ev=>{const t=ev.target,d=t.value.replace(/\D/g,'');if(t.value!==d)t.value=d});
-$('#p').addEventListener('paste',ev=>{const t=(ev.clipboardData||{}).getData?.('text')||'';const d=t.replace(/\D/g,'');const m=CC.find(x=>t.trim().startsWith('+'+x[0]));if(m){ev.preventDefault();$('#cc').value=m[0];$('#p').value=d.slice(m[0].length)}});
+const plen=()=>{const cc=CC.find(x=>x[0]===$('#cc').value);return cc&&cc[2]?cc[2]:13};
+const setMax=()=>{const n=plen();$('#p').maxLength=n;$('#p').placeholder=`${n===13?'Mobile':n+'-digit mobile'} number`;if($('#p').value.length>n)$('#p').value=$('#p').value.slice(0,n)};
+$('#p').addEventListener('input',ev=>{const t=ev.target,d=t.value.replace(/\D/g,'').slice(0,plen());if(t.value!==d)t.value=d});
+$('#p').addEventListener('paste',ev=>{const t=(ev.clipboardData||{}).getData?.('text')||'';const d=t.replace(/\D/g,'');const m=CC.find(x=>t.trim().startsWith('+'+x[0]));if(m){ev.preventDefault();$('#cc').value=m[0];$('#p').value=d.slice(m[0].length).slice(0,plen())}else{ev.preventDefault();$('#p').value=d.slice(0,plen());val('p')}});
 for(const id of Object.keys(chk)){$('#'+id).addEventListener('blur',()=>val(id));$('#'+id).addEventListener('input',()=>{if($('#'+id).classList.contains('bad'))val(id)})}
-$('#cc').addEventListener('change',()=>{if($('#p').value)val('p')});
+$('#cc').addEventListener('change',()=>{setMax();if($('#p').value)val('p')});
 const valFile=()=>{const f=$('#file').files[0],el=$('#file');if(!f)return setErr(el,'');if(f.size>10*1024*1024)return setErr(el,'File is larger than 10 MB. Please send it on WhatsApp instead.');if(!/\.(pdf|jpe?g|png|xlsx?|csv|docx?)$/i.test(f.name))return setErr(el,'Please upload a PDF, image, Excel or Word file.');return setErr(el,'')};
 $('#file').addEventListener('change',valFile);
 const valQty=r=>{const q=r.querySelector('.iq'),v=+q.value;return setErr(q,!q.value||!(v>0)?'Enter a quantity above 0.':v>1e6?'That quantity looks too large.':'')};
@@ -142,6 +145,7 @@ $('#items').innerHTML=row(c0,g0||'Inconel 625');
 $('#ck').innerHTML=CERT.map((x,i)=>`<label><input type="checkbox" value="${x}" ${i===0?'checked':''}>${x}</label>`).join('');
 for(const [id,key] of [['n','n'],['c','c'],['e','e'],['d','d']])if(P.get(key))$('#'+id).value=P.get(key);
 if(P.get('p')){const raw=P.get('p').trim(),d=raw.replace(/\D/g,''),m=raw.startsWith('+')&&CC.find(x=>d.startsWith(x[0]));if(m){$('#cc').value=m[0];$('#p').value=d.slice(m[0].length)}else $('#p').value=d}
+setMax();
 $('#add').onclick=()=>$('#items').insertAdjacentHTML('beforeend',row('Stainless steel'));
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-rm]');if(b&&document.querySelectorAll('.it').length>1)b.closest('.it').remove()});
 document.addEventListener('change',ev=>{const t=ev.target;if(t.classList.contains('ic'))t.closest('.it').querySelector('.ig').innerHTML=CAT[t.value].map(x=>`<option>${x}</option>`).join('')+'<option>Other or not sure</option>'});
