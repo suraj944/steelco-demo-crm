@@ -242,6 +242,8 @@ dialog::backdrop{background:rgba(10,12,14,.55)}
 @media(max-width:700px){.fa{display:none}}
 .qdc{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 14px}.qdc .chip{min-height:30px;padding:3px 10px}
 .dd{display:flex;align-items:center;gap:10px}.dd input{flex:1 1 auto}.ddt{font-size:13px;color:var(--mut);font-weight:500;white-space:nowrap}
+
+@media(min-width:1024px){html{zoom:.9}nav{min-height:calc(100vh / .9 - 58px)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
