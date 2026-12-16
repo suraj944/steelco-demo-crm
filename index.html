@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steelco demo CRM</title>
+<meta name="claude:search" content="A clickable demo CRM concept for a stainless steel and nickel alloy stockist. Sales staff see a priority queue where previous buyers come first, with tags for new or previous customers, times bought and products bought. They track RFQ enquiries and reminders, run email sequences, send WhatsApp broadcasts and a requirement form. Steel-grey control-room look with a red accent, similar to HubSpot or Zoho CRM. All data is sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--pn:light-dark(#fff,#1f2428);--pn2:light-dark(#eef1f3,#262c31);--ink:light-dark(#0b0c0d,#eef1f3);--mut:light-dark(#4b5561,#9aa5af);--ln:light-dark(#c3cad1,#333a40);--red:light-dark(#e8251a,#ff4d40);--redbg:light-dark(#fde4e2,#3a1b19);--top:#0b0c0d;--ok:light-dark(#1d7a46,#4cc483);--okbg:light-dark(#dcf2e4,#17352a);--amb:light-dark(#9a5b00,#f0b24a);--ambbg:light-dark(#fff0d6,#3a2c12);--wa:light-dark(#d9f5df,#1d3b2a);--chat:light-dark(#ece5dd,#101417)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;margin:0;line-height:1.1}
+h1{font-size:clamp(26px,3.4vw,40px)}h2{font-size:19px}h3{font-size:16px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.top{background:var(--top);color:#fff;display:flex;align-items:center;gap:14px;padding:10px max(16px,2vw);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Inter Tight";font-weight:600;font-size:17px}
+.brand small{display:block;font:400 13px Inter;color:#aeb6bd}
+.demo{margin-left:auto;font-size:13px;color:#d5dbe0;border:1px solid #444b52;border-radius:999px;padding:4px 12px}
+.usr{width:36px;height:36px;border-radius:50%;background:#e8251a;display:grid;place-items:center;font-weight:600;font-size:14px}
+.shell{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:calc(100% - 60px)}
+nav{background:var(--pn);border-right:1px solid var(--ln);padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500;min-height:44px}
+nav a svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}
+nav a.on{background:var(--ink);color:var(--pn)}
+nav a .ct{margin-left:auto;background:var(--red);color:#fff;font-size:12px;border-radius:999px;padding:1px 8px}
+nav .note{margin-top:auto;font-size:13px;color:var(--mut);padding:12px}
+main{padding:clamp(16px,2.4vw,32px);max-width:1320px;width:100%}
+.head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.head p{margin:6px 0 0;color:var(--mut);max-width:70ch}
+.head .act{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--ln);background:var(--pn);border-radius:8px;padding:9px 14px;min-height:40px;font-weight:500}
+.btn:hover{border-color:var(--ink)}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.btn.k{background:var(--ink);border-color:var(--ink);color:var(--pn)}
+.btn.s{padding:5px 10px;min-height:34px;font-size:14px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:18px}
+.card>h2,.card>.ch{margin-bottom:12px}
+.ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ch h2{margin:0}.ch .r{margin-left:auto;font-size:13px;color:var(--mut)}
+.grid{display:grid;gap:16px}
+.dash{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px}
+.kpi{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font:600 28px/1.1 "Inter Tight";margin:4px 0}
+.kpi span{font-size:13px;color:var(--mut)}
+.kpi i{font-style:normal;font-size:13px;color:var(--ok)}
+.kpi.hot{background:var(--top);color:#fff;border-color:var(--top)}.kpi.hot span{color:#aeb6bd}.kpi.hot b{color:#ff5a4e}
+.queue{background:var(--top);color:#fff;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.queue h2{font-size:22px}.queue p{margin:0;color:#aeb6bd;font-size:14px}
+.qi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:#1b1e21;border-radius:10px;padding:12px;border:1px solid #2b3036;text-align:left;color:#fff;width:100%}
+.qi:hover{border-color:#e8251a}
+.qi .nm{font-weight:600}.qi .sub{font-size:13px;color:#aeb6bd}
+.pr{font:700 13px "Inter Tight";border-radius:6px;padding:4px 8px;white-space:nowrap}
+.P1{background:var(--red);color:#fff}.P2{background:#f0b24a;color:#1a1200}.P3{background:var(--pn2);color:var(--mut);border:1px solid var(--ln)}
+.queue .P3{background:#2b3036;color:#cfd5da;border:0}
+.tag{display:inline-block;font-size:12px;font-weight:500;border-radius:999px;padding:2px 9px;background:var(--pn2);color:var(--mut);white-space:nowrap;margin:2px 4px 2px 0}
+.tag.rep{background:var(--redbg);color:var(--red)}
+.tag.nw{background:light-dark(#e3e8ff,#1d2440);color:light-dark(#2a44c9,#93a6ff)}.queue .tag.nw{background:#1d2440;color:#93a6ff}
+.fcard{display:flex;flex-direction:column;gap:4px;margin-top:8px;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:10px;white-space:normal;font-size:13px}.fcard span{color:var(--mut)}
+.fv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:20px;align-items:start}
+.phone2{border:8px solid var(--top);border-radius:24px;background:var(--pn);overflow:hidden}.fhd{background:var(--top);color:#fff;display:flex;gap:10px;padding:12px 14px;align-items:center}.fhd small{display:block;color:#aeb6bd;font-size:13px}.rqf{padding:16px}
+.it{border:1px solid var(--ln);border-radius:10px;padding:12px 12px 0;margin-bottom:10px;background:var(--pn2)}
+fieldset.ck{border:1px solid var(--ln);border-radius:8px;margin:0 0 12px;padding:8px 12px;display:grid;gap:2px;font-size:14px}.ck label{display:flex;gap:8px;align-items:center;min-height:36px}.ck legend{font-size:13px;font-weight:600;color:var(--mut)}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.amb{background:var(--ambbg);color:var(--amb)}
+.queue .tag{background:#2b3036;color:#cfd5da}.queue .tag.rep{background:#4a1714;color:#ff8a80}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px}
+.bar .tr{height:20px;background:var(--pn2);border-radius:4px;display:flex;overflow:hidden}
+.bar .tr i{display:block;height:100%}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.f1{background:var(--red)}.f2{background:light-dark(#6b7782,#7f8b96)}.f3{background:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;height:180px;padding-top:10px}
+.col{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;color:var(--mut)}
+.col .stk{display:flex;flex-direction:column;justify-content:flex-end;flex:1}
+.col .stk i{display:block;border-radius:3px 3px 0 0}.col .stk i+i{border-radius:0}
+.col b{color:var(--ink);font-weight:600;font-size:13px}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mut);flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.feed{list-style:none;margin:0;padding:0;font-size:14px}.feed li{padding:8px 0;border-top:1px solid var(--ln);display:flex;gap:10px}.feed li:first-child{border-top:0}.feed time{color:var(--mut);flex:none;width:48px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tools input[type=search]{flex:1 1 220px;padding:9px 12px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);font-size:16px;min-height:42px}
+.seg{display:inline-flex;border:1px solid var(--ln);border-radius:8px;overflow:hidden;background:var(--pn)}
+.seg button{border:0;background:none;padding:8px 12px;min-height:40px;font-size:14px}.seg button.on{background:var(--ink);color:var(--pn)}
+.sw{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;cursor:pointer;min-height:40px}
+.sw input{appearance:none;width:40px;height:22px;border-radius:999px;background:var(--ln);position:relative;cursor:pointer;margin:0;flex:none}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.sw input:checked{background:var(--red)}.sw input:checked::after{left:21px}
+.tw{overflow-x:auto;background:var(--pn);border:1px solid var(--ln);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mut);font-size:13px;padding:10px 12px;border-bottom:1px solid var(--ln);white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid var(--ln);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--pn2)}
+td .co{font-weight:600}td .sm{font-size:13px;color:var(--mut)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+select.st{border:1px solid var(--ln);background:var(--pn);border-radius:6px;padding:4px 6px;font-size:14px}
+.fu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fl{display:flex;flex-direction:column;gap:10px}
+.fl>h2{display:flex;gap:8px;align-items:center}
+.cnt{font:600 13px Inter;background:var(--pn2);border-radius:999px;padding:1px 9px;color:var(--mut)}
+.cnt.red{background:var(--red);color:#fff}
+.task{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.task.rp{border-left:4px solid var(--red)}
+.task .t1{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.task .t1 b{font-weight:600}
+.task p{margin:0;font-size:14px;color:var(--mut)}
+.task .ab{display:flex;gap:6px;flex-wrap:wrap}
+.task.dn{opacity:.55}.task.dn b{text-decoration:line-through}
+.ico{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;background:var(--pn2);font-size:12px;font-weight:700;flex:none}
+.ico.wa{background:var(--okbg);color:var(--ok)}.ico.em{background:light-dark(#e3e8ff,#1d2440);color:light-dark(#2a44c9,#93a6ff)}.ico.ca{background:var(--ambbg);color:var(--amb)}
+.seq{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.steps{display:flex;gap:0;overflow-x:auto;padding:6px 0 4px}
+.step{flex:1 0 96px;position:relative;padding:0 8px 0 0}
+.step .dot{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);margin-bottom:6px}
+.step .dot::after{content:"";flex:1;height:2px;background:var(--ln)}
+.step:last-child .dot::after{display:none}
+.step .bx{background:var(--pn2);border-radius:8px;padding:8px 10px;font-size:13px;min-height:58px}
+.step .bx b{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mut)}
+.stats b{display:block;font:600 20px "Inter Tight";color:var(--ink)}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:12px}
+label.f input,label.f select,label.f textarea{font-size:16px;font-weight:400;color:var(--ink);border:1px solid var(--ln);border-radius:8px;padding:9px 11px;background:var(--pn);min-height:44px}
+textarea{resize:vertical;min-height:180px;line-height:1.5}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--ln);background:var(--pn2);border-radius:999px;padding:5px 11px;font-size:13px;min-height:34px}
+.chip.on{background:var(--ink);color:var(--pn);border-color:var(--ink)}
+.mail{border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+.mail .mh{background:var(--pn2);padding:12px 14px;font-size:14px;border-bottom:1px solid var(--ln)}
+.mail .mh div{color:var(--mut)}.mail .mh strong{display:block;font-size:16px;margin-top:4px}
+.mail .mb{padding:14px;white-space:pre-wrap;font-size:14px}
+.mail .sig{margin-top:12px;padding-top:10px;border-top:1px solid var(--ln);color:var(--mut);font-size:13px}
+.wa3{display:grid;grid-template-columns:270px minmax(0,1fr) 300px;gap:16px}
+.cl{background:var(--pn);border:1px solid var(--ln);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.cl button{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--ln);padding:11px 12px;min-height:60px}
+.cl button.on{background:var(--pn2)}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:14px;background:light-dark(#c3cad1,#3a4148)}
+.av.rp{background:var(--red);color:#fff}
+.cl .nm{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl .lm{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ub{background:var(--ok);color:#fff;font-size:12px;border-radius:999px;padding:1px 7px}
+.chatw{background:var(--pn);border:1px solid var(--ln);border-radius:12px;display:flex;flex-direction:column;overflow:hidden;min-height:520px}
+.chh{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--ln)}
+.chh .sm{font-size:13px;color:var(--mut)}
+.msgs{flex:1;background:var(--chat);padding:16px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;max-height:460px}
+.m{width:fit-content;max-width:78%;padding:8px 11px;border-radius:10px;font-size:14px;background:var(--pn);align-self:flex-start;box-shadow:0 1px 1px rgba(0,0,0,.08);white-space:pre-wrap}
+.m.me{align-self:flex-end;background:var(--wa)}
+.m small{display:block;text-align:right;font-size:12px;color:var(--mut);margin-top:2px}
+.m.sys{align-self:center;background:var(--ambbg);color:var(--amb);font-size:13px}
+.qr{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px 0}
+.cin{display:flex;gap:8px;padding:10px 12px}
+.cin input{flex:1;border:1px solid var(--ln);border-radius:999px;padding:9px 14px;font-size:16px;background:var(--pn);min-height:44px}
+.rule{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--ln);font-size:14px}
+.rule:first-of-type{border-top:0}
+.rule .sw{flex:none}.rule p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.wt{border:1px solid var(--ln);border-radius:10px;padding:12px;margin-bottom:10px}
+.wt .t1{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.wt p{margin:0;font-size:13px;color:var(--mut);white-space:pre-wrap}
+.bc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.phone{background:var(--chat);border-radius:14px;padding:16px;min-height:200px;display:flex;flex-direction:column;gap:8px;border:6px solid var(--top)}
+.phone{display:block}.phone .m{margin:0 0 10px auto;font-weight:400}.prog{height:10px;background:var(--pn2);border-radius:999px;overflow:hidden;margin:10px 0}.prog i{display:block;height:100%;background:var(--ok);width:0;transition:width .2s}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.cc{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:8px;width:100%}
+.cc:hover{border-color:var(--ink)}
+.cc .t1{display:flex;gap:10px;align-items:center}
+.cc .ltv{display:flex;gap:16px;font-size:13px;color:var(--mut)}.cc .ltv b{display:block;font:600 18px "Inter Tight";color:var(--ink)}
+dialog{border:0;border-radius:14px;padding:0;background:var(--pn);color:var(--ink);width:min(640px,calc(100% - 24px));max-height:calc(100% - 24px)}
+dialog::backdrop{background:rgba(10,12,14,.55)}
+.dh{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--ln);position:sticky;top:0;background:var(--pn);z-index:1}
+.dh .x{margin-left:auto;border:0;background:var(--pn2);border-radius:8px;width:40px;height:40px;font-size:20px}
+.db{padding:18px}
+.ol{list-style:none;margin:0 0 14px;padding:0;font-size:14px}.ol li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--ln)}.ol li span:last-child{margin-left:auto;font-variant-numeric:tabular-nums}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:9;width:min(460px,calc(100% - 32px))}
+#toast div{background:var(--top);color:#fff;border-radius:10px;padding:12px 16px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25);border-left:4px solid #e8251a}
+.foot{font-size:13px;color:var(--mut);margin-top:24px}
+@media(max-width:1100px){.wa3{grid-template-columns:240px minmax(0,1fr)}.wa3>.side{grid-column:1/-1}}
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--ln);padding:8px}nav a{flex:none}nav .note{display:none}.dash,.ed,.bc,.fu,.fv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.wa3{grid-template-columns:minmax(0,1fr)}.cl{max-height:260px;overflow-y:auto}.demo{display:none}.bar{grid-template-columns:84px minmax(0,1fr) 62px}.row2{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#e8251a"/><path d="M9 9h16v4h-6v8h6v4H9v-4h6v-8H9z" fill="#fff"/></svg>
+    <div>Steelco Metal &amp; Alloys<small>Sales CRM · demo concept</small></div>
+  </div>
+  <span class="demo">Concept for evaluation, all records are sample data</span>
+  <div class="usr" title="Sales desk">SD</div>
+</header>
+<div class="shell">
+  <nav id="nav" aria-label="Sections"></nav>
+  <main id="view"><h1>Loading CRM…</h1></main>
+</div>
+<dialog id="dlg"><div id="dlgc"></div></dialog>
+<div id="toast" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=new Date();today.setHours(0,0,0,0);
+const day=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return d};
+const fd=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+const rel=n=>n===0?'Today':n===1?'Tomorrow':n===-1?'1 day overdue':n<0?`${-n} days overdue`:`In ${n} days`;
+const L=v=>'₹'+(v>=100?(v/100).toFixed(2)+' Cr':v.toFixed(1)+' L');
+const ini=s=>s.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const now=()=>new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+
+/* ---------- sample data ---------- */
+const C=[
+ {id:1,co:'Gulf Petrochem Fabricators LLC',ct:'Imran Qureshi',city:'Dubai',cn:'UAE',ind:'Oil & Gas',own:'Meera',o:[[34,'Inconel 625 plate 10mm',28.4],[96,'Duplex 2205 seamless pipe 6"',41.2],[150,'Monel 400 round bar',12.8],[210,'Inconel 625 plate 6mm',22],[260,'Hastelloy C276 sheet',18.5],[330,'Duplex 2205 fittings',9.6],[400,'SS 316L plate',14.1]]},
+ {id:2,co:'Konkan Process Equipment Pvt Ltd',ct:'Sneha Kulkarni',city:'Pune',cn:'India',ind:'Process equipment',own:'Rohan',o:[[21,'SS 316L sheet 2B 3mm',8.4],[88,'904L sheet 2mm',11.6],[140,'SS 304 CR coil',16.2],[230,'Duplex 2205 plate',13.9],[300,'SS 316L sheet',7.1]]},
+ {id:3,co:'Deccan Pharma Engineering',ct:'Ravi Teja',city:'Hyderabad',cn:'India',ind:'Pharmaceutical',own:'Rohan',o:[[62,'SS 316L BA tube',6.2],[180,'SS 316L sheet BA',5.4],[290,'Hastelloy C22 sheet',9.8]]},
+ {id:4,co:'Al Noor Marine Services',ct:'Yusuf Al Balushi',city:'Muscat',cn:'Oman',ind:'Marine',own:'Meera',o:[[45,'Cu-Ni 90/10 pipe 4"',19.5],[120,'NAB round bar',7.8],[220,'Cu-Ni 70/30 tube',12.2],[350,'Cu-Ni 90/10 flanges',4.6]]},
+ {id:5,co:'Rhein Anlagenbau GmbH',ct:'Jonas Weber',city:'Hamburg',cn:'Germany',ind:'EPC contractor',own:'Aditya',o:[[110,'Incoloy 825 pipe 3"',24.8],[270,'Inconel 600 plate',17.3]]},
+ {id:6,co:'Shakti Fertilizer Projects',ct:'Nikhil Shah',city:'Vadodara',cn:'India',ind:'Fertilizer',own:'Rohan',o:[]},
+ {id:7,co:'Lagos Offshore Supplies Ltd',ct:'Chinedu Okafor',city:'Lagos',cn:'Nigeria',ind:'Oil & Gas',own:'Aditya',o:[]},
+ {id:8,co:'Coastline Shipyard Pvt Ltd',ct:'Anil Menon',city:'Kochi',cn:'India',ind:'Shipbuilding',own:'Meera',o:[[15,'Cu-Ni 90/10 pipe 6"',22.6],[75,'Super Duplex 2507 bar',15.4],[133,'NAB castings stock',8.2],[198,'Cu-Ni 90/10 pipe 3"',10.4],[256,'Titanium Gr.2 tube',18.9],[340,'SS 316L plate',6.7]]},
+ {id:9,co:'Doha Power Contracting WLL',ct:'Faisal Rahman',city:'Doha',cn:'Qatar',ind:'Power generation',own:'Aditya',o:[[190,'Inconel 718 round bar',21.5]]},
+ {id:10,co:'Ambica Valves & Controls',ct:'Hetal Patel',city:'Ahmedabad',cn:'India',ind:'Valve OEM',own:'Rohan',o:[[9,'Monel K500 bar',6.8],[40,'SS 316 bar 40mm',4.9],[82,'Duplex 2205 bar',7.3],[126,'Monel 400 bar',5.6],[170,'Inconel 625 bar',9.1],[215,'SS 316 bar',4.2],[265,'Super Duplex 2507 bar',8.8],[320,'Monel K500 bar',6.1]]},
+ {id:11,co:'Northbridge Energy Services',ct:'Mark Ellis',city:'Houston',cn:'USA',ind:'Oil & Gas',own:'Aditya',o:[]},
+ {id:12,co:'Saffron Chemicals Ltd',ct:'Prakash Rao',city:'Dahej',cn:'India',ind:'Petrochemical',own:'Meera',o:[]},
+ {id:13,co:'Lion City Marine Engineering',ct:'Wei Ming Tan',city:'Singapore',cn:'Singapore',ind:'Marine',own:'Meera',o:[[58,'Titanium Gr.5 bar',13.4],[240,'Cu-Ni 70/30 pipe',9.9]]},
+ {id:14,co:'Riyadh Industrial Piping Co',ct:'Abdullah Al Harbi',city:'Riyadh',cn:'Saudi Arabia',ind:'EPC contractor',own:'Aditya',o:[]},
+ {id:15,co:'Mehta Engineering Works',ct:'Rajesh Mehta',city:'Mumbai',cn:'India',ind:'Fabricator',own:'Rohan',o:[]},
+ {id:16,co:'Bharat Heat Exchangers',ct:'Sunil Joshi',city:'Nashik',cn:'India',ind:'Process equipment',own:'Rohan',o:[]}
+];
+C.forEach((c,i)=>{c.ph=`+${['971','91','91','968','49','91','234','91','974','91','1','91','65','966','91','91'][i]} 555 01${String(40+i).padStart(2,'0')}`;c.em=c.ct.split(' ')[0].toLowerCase()+'@'+c.co.split(' ')[0].toLowerCase().replace(/[^a-z]/g,'')+'.example';});
+const cust=id=>C.find(c=>c.id===id);
+const tier=c=>c.o.length?`${c.o.length>=5?'Key account, previous buyer':'Previous buyer'}, bought ${c.o.length}×`:'New customer';
+const CAT={'Stainless steel':['SS 304','SS 316L','SS 316','SS 310S','SS 321','904L','Duplex 2205','Super Duplex 2507'],'Nickel alloys':['Inconel 600','Inconel 625','Inconel 718','Monel 400','Monel K500','Hastelloy C276','Hastelloy C22','Incoloy 800','Incoloy 825'],'Special alloys':['Titanium Gr.2','Titanium Gr.5','Cu-Ni 90/10','Cu-Ni 70/30','NAB','Tantalum','Zirconium'],'Welding consumables':['ER NiCrMo-3','ERNiCu-7','ER2209','ER316L','ENiCrFe-3'],'Valves, pipes and fittings':['Butterfly valve','Ball valve','Pipe fittings','Flanges','MS gratings','Carbon steel']};
+const FORMS=['Plate','Sheet','Coil','Round bar','Seamless pipe','Welded pipe','Tube','Fittings','Flanges','Valves','Filler wire','Electrodes','Gratings'];
+const GR=Object.values(CAT).flat().sort((a,b)=>b.length-a.length);
+const grade=x=>GR.find(g=>x.includes(g))||(/valve/i.test(x)?'Butterfly valve':x.split(' ').slice(0,2).join(' '));
+const catOf=g=>Object.keys(CAT).find(k=>CAT[k].includes(g))||'Stainless steel';
+const prods=c=>{const m={};c.o.forEach(o=>{const g=grade(o[1]);m[g]=m[g]||{g,n:0,v:0,last:o[0]};m[g].n++;m[g].v+=o[2];m[g].last=Math.min(m[g].last,o[0])});return Object.values(m).sort((a,b)=>b.n-a.n||b.v-a.v)};
+const prodLine=(c,k=3)=>{const p=prods(c);return p.length?'Buys '+p.slice(0,k).map(x=>`${x.g} ×${x.n}`).join(', ')+(p.length>k?` +${p.length-k} more`:''):''};
+const ltv=c=>c.o.reduce((a,o)=>a+o[2],0);
+
+const STG=['New RFQ','Quoted','Negotiation','PO received','Lost'];
+const E=[
+ ['RFQ-2431',1,'Inconel 625 plate 12mm, ASTM B443','1.4 MT',38.5,'Quoted','WhatsApp',3,-1],
+ ['RFQ-2432',6,'SS 316L plate 12mm with EN 10204 3.1','8 MT',29.6,'New RFQ','Web RFQ',0,0],
+ ['RFQ-2433',8,'Cu-Ni 90/10 seamless pipe 8"','260 m',33.8,'Negotiation','Email',6,0],
+ ['RFQ-2434',7,'Duplex 2205 seamless pipe 4" Sch 40, NACE MR0175','300 m',24.1,'Quoted','Email',5,-2],
+ ['RFQ-2435',10,'Monel 400 round bar 50mm','800 kg',11.2,'New RFQ','WhatsApp',1,0],
+ ['RFQ-2436',11,'Inconel 718 bar 80mm, AMS 5662','650 kg',27.9,'Quoted','Email',4,1],
+ ['RFQ-2437',2,'904L sheet 2B 2mm','2.5 MT',14.6,'Quoted','Phone',2,1],
+ ['RFQ-2438',12,'Hastelloy C276 sheet 3mm','450 kg',16.3,'New RFQ','Web RFQ',0,1],
+ ['RFQ-2439',4,'Super Duplex 2507 flanges 6" #300','40 nos',9.4,'Negotiation','WhatsApp',7,-3],
+ ['RFQ-2440',14,'Incoloy 825 pipe 3" Sch 80','180 m',21.7,'Quoted','Email',8,-4],
+ ['RFQ-2441',13,'Titanium Gr.2 tube 25.4 x 1.65mm','600 m',12.9,'Quoted','Email',3,2],
+ ['RFQ-2442',3,'ER NiCrMo-3 filler wire 1.2mm','300 kg',4.8,'New RFQ','WhatsApp',1,0],
+ ['RFQ-2443',5,'Inconel 600 plate 8mm, PED','1.1 MT',26.4,'Negotiation','Email',9,2],
+ ['RFQ-2444',9,'Butterfly valves 8" SS316','24 nos',8.6,'Quoted','Phone',6,3],
+ ['RFQ-2428',1,'Duplex 2205 fittings, assorted','1 lot',6.9,'PO received','WhatsApp',12,5],
+ ['RFQ-2425',7,'SS 304 CR coil 1mm','15 MT',22.4,'Lost','Email',20,9],
+ ['RFQ-2445',2,'','',0,'New RFQ','Phone',0,0],
+ ['RFQ-2446',15,'','',0,'New RFQ','Phone',0,0],
+ ['RFQ-2447',16,'','',0,'New RFQ','WhatsApp',0,0]
+].map(([id,c,item,qty,v,st,src,age,fu])=>({id,c,item,qty,v,st,src,age,fu}));
+
+let F=[
+ [1,'RFQ-2431','WhatsApp',-1,'Chase approval on Inconel 625 quote, offer to hold heat-numbered stock for 7 days'],
+ [14,'RFQ-2440','Email',-4,'Second reminder on Incoloy 825 quote, price validity ends Friday'],
+ [4,'RFQ-2439','Call',-3,'Discuss flange delivery to Muscat port and TPI by BV'],
+ [7,'RFQ-2434','Email',-2,'Send revised Duplex quote with NACE certificate sample'],
+ [8,'RFQ-2433','Call',0,'Negotiate Cu-Ni price, they asked for 3% off on 260 m'],
+ [6,'RFQ-2432','Email',0,'Send quote for 316L plates with MTC format'],
+ [10,'RFQ-2435','WhatsApp',0,'Share Monel 400 bar stock photo and heat number'],
+ [3,'RFQ-2442','WhatsApp',0,'Confirm filler wire AWS class and spool size'],
+ [11,'RFQ-2436','Email',1,'Follow up Inconel 718 quote, confirm AMS 5662 compliance'],
+ [2,'RFQ-2437','Call',1,'Check 904L quote status with Sneha'],
+ [12,'RFQ-2438','Email',1,'Quote Hastelloy C276, ask about PMI requirement'],
+ [13,'RFQ-2441','Email',2,'Follow up titanium tube quote'],
+ [5,'RFQ-2443','Call',2,'PED documentation call with Jonas'],
+ [9,'RFQ-2444','WhatsApp',3,'Share butterfly valve datasheet'],
+ [1,null,'WhatsApp',5,'Reorder check: Duplex 2205 pipe last bought 3 months ago']
+].map(([c,e,t,due,note],i)=>({id:i+1,c,e,t,due,note,done:false}));
+
+const T={
+ quote:{name:'Quote sent',subj:'Quotation {{quote_no}} for {{item}}',body:'Dear {{contact}},\n\nThank you for your enquiry. Please find attached our quotation {{quote_no}} for {{item}} ({{qty}}).\n\nMaterial is ex-stock in Mumbai with original mill heat numbers. EN 10204 3.1 certificates will be supplied, and third-party inspection can be arranged on request.\n\nPrice validity: 7 days. Dispatch within the same week on PO.\n\nRegards,\n{{owner}}'},
+ remind:{name:'Day 2 reminder',subj:'Any questions on {{quote_no}}?',body:'Dear {{contact}},\n\nJust checking whether you had a chance to review our quotation {{quote_no}} for {{item}}.\n\nIf you need alternative grades, sizes or a revised delivery schedule, reply to this mail or WhatsApp us and we will revert the same day.\n\nRegards,\n{{owner}}'},
+ hold:{name:'Day 5 stock hold',subj:'Stock held for {{company}} until {{hold_date}}',body:'Dear {{contact}},\n\nWe have kept the {{item}} reserved for {{company}} until {{hold_date}}. After that date the material returns to open stock.\n\nShall we proceed? A PO or a short confirmation on WhatsApp is enough to lock the price.\n\nRegards,\n{{owner}}'},
+ reorder:{name:'Repeat buyer reorder',subj:'{{contact}}, time to restock {{last_item}}?',body:'Dear {{contact}},\n\nIt has been a while since {{company}} last ordered {{last_item}} from us. As a valued repeat customer you get priority allocation from our current stock and your previous pricing terms.\n\nReply with the quantity you need and we will send a quote within 2 hours.\n\nRegards,\n{{owner}}'},
+ dispatch:{name:'Dispatch and MTC',subj:'Dispatched: {{item}} with mill test certificates',body:'Dear {{contact}},\n\nYour material {{item}} has been dispatched today. The EN 10204 3.1 mill test certificates and packing list are attached.\n\nWe will share the tracking details on WhatsApp.\n\nRegards,\n{{owner}}'}
+};
+const S=[
+ {id:'s1',name:'New RFQ follow-up',trig:'When a quote is sent for any enquiry',on:true,en:46,op:62,rp:24,cv:18,steps:[[0,'Email','Quote sent'],[2,'Email','Day 2 reminder'],[3,'WhatsApp','Quote nudge'],[5,'Email','Day 5 stock hold'],[10,'Task','Sales call']]},
+ {id:'s2',name:'Repeat buyer reorder',trig:'60 days after delivery for customers with 1+ orders',on:true,en:19,op:74,rp:41,cv:33,steps:[[0,'Email','Repeat buyer reorder'],[3,'WhatsApp','Reorder reminder'],[7,'Task','Key account call']]},
+ {id:'s3',name:'Dispatch and feedback',trig:'When an order is marked dispatched',on:true,en:28,op:81,rp:19,cv:0,steps:[[0,'Email','Dispatch and MTC'],[0,'WhatsApp','Dispatch update'],[7,'Email','Feedback request'],[30,'Email','Repeat buyer reorder']]},
+ {id:'s4',name:'Dormant customer win-back',trig:'No order or enquiry for 180 days',on:false,en:0,op:0,rp:0,cv:0,steps:[[0,'Email','New stock arrivals'],[5,'WhatsApp','Win-back offer'],[12,'Task','Personal call']]}
+];
+const W=[
+ {k:'nudge',name:'quote_nudge',cat:'Utility',st:'Approved',body:'Hi {{1}}, this is {{2}} from Steelco Metal & Alloys. Your quotation {{3}} is ready and valid for 7 days. Reply YES to confirm or CALL for a callback.'},
+ {k:'reorder',name:'repeat_reorder',cat:'Marketing',st:'Approved',body:'Hi {{1}}, as one of our repeat customers you get first allocation on fresh {{2}} stock this week. Reply with quantity and we will send a quote within 2 hours.'},
+ {k:'dispatch',name:'dispatch_update',cat:'Utility',st:'Approved',body:'Hi {{1}}, your order {{2}} has been dispatched today. Vehicle/BL no: {{3}}. MTC copies have been emailed.'},
+ {k:'form',name:'requirement_form',cat:'Utility',st:'Approved',body:'Hi {{1}}, thank you for contacting Steelco Metal & Alloys. Please share grade, size, quantity and certificates in this 1-minute form and we will send a quote: {{2}}'},
+ {k:'stock',name:'new_stock_alert',cat:'Marketing',st:'Pending review',body:'New arrivals in Mumbai: Inconel 625, Duplex 2205 and Cu-Ni 90/10 in common sizes, with 3.1 certificates. Reply STOCK for the full list.'}
+];
+const AUD=[
+ {k:'rep',name:'Repeat and key-account buyers',f:c=>c.o.length>0},
+ {k:'me',name:'Middle East customers',f:c=>['UAE','Oman','Qatar','Saudi Arabia'].includes(c.cn)},
+ {k:'mar',name:'Marine and shipbuilding',f:c=>/Marine|Ship/.test(c.ind)},
+ {k:'new',name:'New leads, no order yet',f:c=>!c.o.length},
+ {k:'all',name:'All contacts',f:()=>true}
+];
+const CH=[
+ {c:1,u:2,m:[[0,'Hi Meera, received your quote for Inconel 625 12mm.','09:12'],[0,'Can you hold the stock till Thursday? Waiting for client approval.','09:13']]},
+ {c:10,u:1,m:[[1,'Hi Hetal, Monel 400 50mm bar is in stock, 1.1 MT available.','Yesterday'],[0,'Please send photo with heat number marking','10:02']]},
+ {c:8,u:0,m:[[0,'Can you do 3% better on Cu-Ni 8 inch? Competitor quoted lower.','Yesterday'],[1,'Let me check with management and revert by today noon.','Yesterday']]},
+ {c:3,u:1,m:[[0,'Need ER NiCrMo-3 1.2mm, 300 kg. 15 kg spools. Urgent.','11:20']]},
+ {c:7,u:0,m:[[1,'Hello Chinedu, sharing the revised Duplex 2205 quote with NACE MR0175 compliance.','Mon'],[0,'Thanks, will review with our technical team.','Mon']]},
+ {c:6,u:1,m:[[0,'Hello, we need SS 316L plates 12mm, 8 MT. Please quote with 3.1 MTC.','08:47']]},
+ {c:16,u:1,m:[[0,'Hi, Sunil here from Bharat Heat Exchangers. Need some material, please call.','10:41']]}
+];
+const R=[
+ {name:'Repeat buyer fast lane',d:'Message from a customer with past orders goes straight to their account manager and is tagged P1.',on:true},
+ {name:'Only a name? Send the requirement form',d:'When a new contact sends just a name or "need material", reply automatically with the requirement form link.',on:true},
+ {name:'After-hours auto-reply',d:'Between 7 pm and 9 am, reply that the sales desk will respond by 10 am and share the RFQ form link.',on:true},
+ {name:'Keyword "price" or "rate"',d:'Ask for grade, size, quantity and destination port, then create an enquiry automatically.',on:true},
+ {name:'Keyword "MTC"',d:'Reply that mill test certificates are emailed with every dispatch and offer to resend.',on:false}
+];
+const A=[
+ ['09:42','Coastline Shipyard opened quote RFQ-2433 for the 3rd time'],
+ ['09:30','Auto-sequence "New RFQ follow-up" sent Day 2 reminder to Northbridge Energy'],
+ ['09:13','WhatsApp from Gulf Petrochem Fabricators (key account) routed to Meera as P1'],
+ ['08:47','New WhatsApp enquiry from Shakti Fertilizer Projects created RFQ-2432'],
+ ['08:30','Reorder reminder sent to 4 repeat buyers due for restock']
+];
+const FS=[{c:12,st:'Submitted',t:'Yesterday'},{c:11,st:'Opened',t:'Mon'},{c:14,st:'Sent',t:'Mon'}];
+let formFor=0;
+const REV=[[38.2,12.1],[44.6,15.8],[41.0,19.4],[52.3,14.2],[49.8,21.6],[58.9,17.5]];
+
+/* ---------- priority ---------- */
+const score=e=>{const c=cust(e.c),n=c.o.length;let s=0;const r=[];
+ if(n){s+=40+Math.min(n,8)*4;r.push(`${n>=5?'Key account':'Previous buyer'} · bought ${n}×`)}
+ s+=Math.min(e.v/2,20);if(e.v>=25)r.push('High value');
+ if(e.fu<0){s+=12;r.push(rel(e.fu))}else if(e.fu===0){s+=8;r.push('Follow-up today')}
+ if(e.st==='Negotiation')s+=8;if(!e.item)r.push('Requirement pending');
+ return{s:Math.round(Math.min(s,99)),r}};
+const pl=s=>s>=60?'P1':s>=35?'P2':'P3';
+const open=()=>E.filter(e=>!['PO received','Lost'].includes(e.st));
+let repFirst=true;
+const ranked=list=>[...list].sort((a,b)=>{if(repFirst){const d=(cust(b.c).o.length>0)-(cust(a.c).o.length>0);if(d)return d}return score(b).s-score(a).s});
+
+/* ---------- ui helpers ---------- */
+const toast=m=>{const d=document.createElement('div');d.textContent=m;$('#toast').append(d);setTimeout(()=>d.remove(),3600)};
+const log=m=>{A.unshift([now(),m]);if(A.length>8)A.pop()};
+const dlg=$('#dlg');
+const openD=(title,html)=>{$('#dlgc').innerHTML=`<div class="dh"><h2>${title}</h2><button class="x" data-a="close" aria-label="Close">×</button></div><div class="db">${html}</div>`;if(!dlg.open)dlg.showModal()};
+const icoT=t=>t==='WhatsApp'?'<span class="ico wa">WA</span>':t==='Email'?'<span class="ico em">@</span>':t==='Task'?'<span class="ico">✓</span>':'<span class="ico ca">☎</span>';
+const tierTag=c=>{const n=c.o.length;return n?`<span class="tag rep">Previous buyer · bought ${n}×</span>${n>=5?'<span class="tag rep">Key account</span>':''}`:'<span class="tag nw">New customer</span>'};
+const fill=(txt,c,e)=>{const last=c.o[0];const v={contact:c.ct.split(' ')[0],company:c.co,item:e?e.item:(last?last[1]:'your material'),qty:e?e.qty:'',quote_no:e?e.id.replace('RFQ','QT'):'QT-2450',owner:c.own+', Steelco Metal & Alloys',last_item:last?last[1]:'stainless and nickel alloys',hold_date:fd(day(5))};return txt.replace(/\{\{(\w+)\}\}/g,(m,k)=>v[k]??m)};
+
+/* ---------- views ---------- */
+const NAV=[
+ ['dashboard','Dashboard','<path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/>'],
+ ['enquiries','Priority queue','<path d="M3 6h18M3 12h12M3 18h7"/>'],
+ ['followups','Follow-ups','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
+ ['email','Email automation','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'],
+ ['whatsapp','WhatsApp Business','<path d="M4 20l1.5-4A8 8 0 1 1 9 19.5z"/>'],
+ ['form','Requirement form','<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'],
+ ['customers','Customers','<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-5.6"/>']
+];
+const due=()=>F.filter(f=>!f.done&&f.due<=0).length;
+const renderNav=v=>{$('#nav').innerHTML=NAV.map(([k,n,p])=>`<a href="#${k}" class="${k===v?'on':''}"><svg viewBox="0 0 24 24">${p}</svg>${n}${k==='followups'&&due()?`<span class="ct">${due()}</span>`:''}${k==='whatsapp'&&CH.some(x=>x.u)?`<span class="ct">${CH.reduce((a,x)=>a+x.u,0)}</span>`:''}</a>`).join('')+'<div class="note">Demo concept. Customers, figures and messages are sample data; nothing is actually sent.</div>'};
+
+const qItem=e=>{const c=cust(e.c),sc=score(e);return`<button class="qi" data-a="cust" data-id="${c.id}"><span class="pr ${pl(sc.s)}">${pl(sc.s)}</span><span><span class="nm">${esc(c.co)}</span><br><span class="sub">${e.item?esc(e.item)+' · '+esc(e.qty):'Only name received, requirement pending'}</span>${c.o.length?`<br><span class="sub">${esc(prodLine(c,2))}</span>`:''}<br>${sc.r.map((r,i)=>`<span class="tag ${i===0&&c.o.length?'rep':''}">${esc(r)}</span>`).join('')}</span><span class="num">${e.v?L(e.v):'–'}</span></button>`};
+
+function vDash(){
+ const op=open(),pv=op.reduce((a,e)=>a+e.v,0),rv=op.filter(e=>cust(e.c).o.length).reduce((a,e)=>a+e.v,0);
+ const st=STG.slice(0,4).map(s=>[s,E.filter(e=>e.st===s)]);const mx=Math.max(...st.map(x=>x[1].reduce((a,e)=>a+e.v,0)));
+ const mo=REV.map((r,i)=>{const d=new Date(today.getFullYear(),today.getMonth()-5+i,1);return[d.toLocaleDateString('en-IN',{month:'short'}),...r]});const rmx=Math.max(...REV.map(r=>r[0]+r[1]));
+ const top=ranked(op).slice(0,6);
+ return`<div class="head"><div><h1>Previous buyers are ${Math.round(rv/pv*100)}% of the open pipeline</h1><p>Good morning. ${E.filter(e=>!e.item).length} enquiries have only a customer name so far, so send them the requirement form. ${due()} follow-ups are due or overdue, and ${op.filter(e=>cust(e.c).o.length).length} open enquiries come from customers who have bought before, so they sit at the top of today's queue.</p></div><div class="act"><button class="btn p" data-a="newenq">New enquiry</button></div></div>
+ <div class="grid dash">
+  <section class="queue"><h2>Today's priority queue</h2><p>Repeat and key-account buyers first, then value and overdue follow-ups.</p>${top.map(qItem).join('')}<a href="#enquiries" class="btn" style="text-align:center;text-decoration:none;color:#fff;background:#1b1e21;border-color:#2b3036">Open full queue</a></section>
+  <div class="grid" style="align-content:start">
+   <div class="kpis">
+    <div class="kpi hot"><span>Open pipeline</span><b>${L(pv)}</b><span>${op.length} enquiries</span></div>
+    <div class="kpi"><span>Follow-ups due</span><b style="color:var(--red)">${due()}</b><span>${F.filter(f=>!f.done&&f.due<0).length} overdue</span></div>
+    <div class="kpi"><span>Email open rate</span><b>62%</b><i>+6 pts vs last month</i></div>
+    <div class="kpi"><span>WhatsApp read rate</span><b>91%</b><i>Avg reply 38 min</i></div>
+   </div>
+   <div class="card"><div class="ch"><h2>Pipeline by stage</h2><span class="r">Value of enquiries</span></div><div class="bars">${st.map(([s,l])=>{const v=l.reduce((a,e)=>a+e.v,0);return`<div class="bar"><span>${s}</span><span class="tr"><i class="${s==='PO received'?'f3':'f1'}" style="width:${v/mx*100}%"></i></span><span class="v">${L(v)}</span></div>`}).join('')}</div></div>
+   <div class="card"><div class="ch"><h2>Monthly orders: repeat buyers carry the business</h2></div><div class="legend"><span><i class="f1"></i>Repeat buyers</span><span><i class="f2"></i>New customers</span></div><div class="cols">${mo.map(([m,r,n])=>`<div class="col"><b>${L(r+n)}</b><div class="stk"><i class="f2" style="height:${n/rmx*100}%"></i><i class="f1" style="height:${r/rmx*100}%"></i></div>${m}</div>`).join('')}</div></div>
+  </div>
+ </div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:16px">
+  <div class="card"><h2>Automation this week</h2><div class="bars">${[['Emails sent',148,'f3'],['WhatsApp sent',212,'f1'],['Replies received',71,'f2'],['Enquiries auto-created',9,'f2']].map(([n,v,c])=>`<div class="bar"><span>${n}</span><span class="tr"><i class="${c}" style="width:${v/212*100}%"></i></span><span class="v">${v}</span></div>`).join('')}</div></div>
+  <div class="card"><h2>Recent activity</h2><ul class="feed">${A.slice(0,6).map(([t,m])=>`<li><time>${esc(t)}</time><span>${esc(m)}</span></li>`).join('')}</ul></div>
+ </div>
+ <p class="foot">All companies, people and figures on this page are sample data for the demo.</p>`}
+
+let fil='all',q='';
+function vEnq(){
+ let l=E.filter(e=>fil==='all'?true:fil==='rep'?cust(e.c).o.length:fil==='new'?!cust(e.c).o.length:fil==='pend'?!e.item:e.st===fil);
+ if(q)l=l.filter(e=>(e.id+cust(e.c).co+e.item).toLowerCase().includes(q.toLowerCase()));
+ l=ranked(l);
+ return`<div class="head"><div><h1>Priority queue</h1><p>Every enquiry gets a priority score. Previous buyers (customers who already bought) are lifted to the top, then high-value and overdue items follow.</p></div><div class="act"><button class="btn p" data-a="newenq">New enquiry</button></div></div>
+ <div class="tools"><input type="search" id="q" placeholder="Search company, grade or RFQ no." value="${esc(q)}" aria-label="Search enquiries">
+ <div class="seg" role="group" aria-label="Filter">${[['all','All'],['rep','Previous buyers'],['new','New customers'],['pend','Requirement pending'],['Negotiation','Negotiation']].map(([k,n])=>`<button data-a="fil" data-k="${k}" class="${fil===k?'on':''}">${n}</button>`).join('')}</div>
+ <label class="sw"><input type="checkbox" id="rf" ${repFirst?'checked':''}>Previous buyers first</label></div>
+ <div class="tw"><table class="stack"><thead><tr><th>Priority</th><th>Customer</th><th>Requirement</th><th class="num">Value</th><th>Stage</th><th>Source</th><th>Next follow-up</th></tr></thead><tbody>
+ ${l.map(e=>{const c=cust(e.c),sc=score(e);return`<tr data-a="cust" data-id="${c.id}"><td><span class="pr ${pl(sc.s)}">${pl(sc.s)} · ${sc.s}</span></td><td><div class="co">${esc(c.co)}</div><div class="sm">${esc(c.city)}, ${esc(c.cn)}</div>${tierTag(c)}${c.o.length?`<div class="sm">${esc(prodLine(c))}</div>`:''}</td><td>${e.item?`${esc(e.item)}<div class="sm">${esc(e.id)} · ${esc(e.qty)}</div>`:`<span class="tag amb">Requirement pending</span><div class="sm">${esc(e.id)} · only name received</div>${c.o.length?`<div class="sm">Likely needs ${esc(prods(c)[0].g)} (bought ${prods(c)[0].n}×)</div>`:''}${(FS.find(f=>f.c===c.id)||{}).st==='Sent'?'<div class="sm">Form sent, waiting for reply</div>':`<button class="btn s" data-a="sendform" data-id="${c.id}" style="margin-top:6px">Send form on WhatsApp</button>`}`}</td><td class="num">${e.v?L(e.v):'–'}</td><td><select class="st" data-id="${e.id}" aria-label="Stage">${STG.map(s=>`<option ${s===e.st?'selected':''}>${s}</option>`).join('')}</select></td><td>${esc(e.src)}</td><td>${['PO received','Lost'].includes(e.st)?'<span class="sm">Closed</span>':`<span class="tag ${e.fu<0?'rep':e.fu===0?'amb':''}">${rel(e.fu)}</span>`}</td></tr>`}).join('')||'<tr><td colspan="7">No enquiries match.</td></tr>'}
+ </tbody></table></div><p class="foot">Score: previous buyer +40, plus 4 per past order, value up to +20, overdue follow-up +12, in negotiation +8. Sample data.</p>`}
+
+function vFu(){
+ const srt=l=>l.sort((a,b)=>(cust(b.c).o.length>0)-(cust(a.c).o.length>0)||a.due-b.due);
+ const g=[['Overdue',srt(F.filter(f=>f.due<0)),'red'],['Today',srt(F.filter(f=>f.due===0)),''],['Upcoming',srt(F.filter(f=>f.due>0)),'']];
+ const card=f=>{const c=cust(f.c);return`<div class="task ${c.o.length?'rp':''} ${f.done?'dn':''}"><div class="t1">${icoT(f.t)}<b>${esc(c.co)}</b></div><div>${tierTag(c)}<span class="tag ${f.due<0?'rep':''}">${rel(f.due)} · ${fd(day(f.due))}</span>${f.e?`<span class="tag">${esc(f.e)}</span>`:''}</div><p>${esc(f.note)}</p>${f.done?'<p>Completed</p>':`<div class="ab"><button class="btn s k" data-a="done" data-id="${f.id}">Mark done</button><button class="btn s" data-a="snooze" data-id="${f.id}">Snooze 1 day</button>${f.t==='WhatsApp'?`<button class="btn s" data-a="chat" data-id="${c.id}">Open chat</button>`:f.t==='Email'?`<button class="btn s" data-a="mail" data-id="${c.id}" data-e="${f.e||''}">Write email</button>`:`<button class="btn s" data-a="logcall" data-id="${f.id}">Log call</button>`}</div>`}</div>`};
+ return`<div class="head"><div><h1>Follow-ups and reminders</h1><p>Every quote gets a follow-up automatically. Repeat buyers are marked in red and listed first in each column.</p></div><div class="act"><button class="btn p" data-a="newfu">Add reminder</button></div></div>
+ <div class="fu">${g.map(([n,l,cl])=>`<section class="fl"><h2>${n} <span class="cnt ${cl&&l.filter(f=>!f.done).length?'red':''}">${l.filter(f=>!f.done).length}</span></h2>${l.map(card).join('')||'<p class="sm">Nothing here.</p>'}</section>`).join('')}</div>`}
+
+let tk='reorder',sc=1;
+function vMail(){
+ const t=T[tk],c=cust(sc),e=E.find(x=>x.c===sc&&!['PO received','Lost'].includes(x.st));
+ return`<div class="head"><div><h1>Email automation</h1><p>Sequences send the right follow-up at the right time and stop as soon as the customer replies or sends a PO.</p></div></div>
+ <div class="seq">${S.map(s=>`<div class="card"><div class="ch"><h2>${esc(s.name)}</h2><label class="sw r"><input type="checkbox" data-a="seqt" data-id="${s.id}" ${s.on?'checked':''}>${s.on?'Active':'Paused'}</label></div><p class="sm" style="margin:0 0 10px;color:var(--mut);font-size:14px">Trigger: ${esc(s.trig)}</p><div class="steps">${s.steps.map(([d,ch,n])=>`<div class="step"><div class="dot">${icoT(ch)}Day ${d}</div><div class="bx"><b>${ch}</b>${esc(n)}</div></div>`).join('')}</div><div class="stats"><span><b>${s.en}</b>Enrolled</span><span><b>${s.op}%</b>Opened</span><span><b>${s.rp}%</b>Replied</span><span><b>${s.cv}%</b>Won</span></div></div>`).join('')}</div>
+ <div class="card" style="margin-top:16px"><div class="ch"><h2>Template editor</h2><span class="r">Merge fields: {{contact}} {{company}} {{item}} {{qty}} {{quote_no}} {{last_item}} {{hold_date}} {{owner}}</span></div>
+ <div class="chips">${Object.entries(T).map(([k,v])=>`<button class="chip ${k===tk?'on':''}" data-a="tpl" data-k="${k}">${esc(v.name)}</button>`).join('')}</div>
+ <div class="ed"><div><label class="f">Subject<input id="ts" value="${esc(t.subj)}"></label><label class="f">Body<textarea id="tb">${esc(t.body)}</textarea></label></div>
+ <div><label class="f">Preview for<select id="pc">${C.map(x=>`<option value="${x.id}" ${x.id===sc?'selected':''}>${esc(x.co)}</option>`).join('')}</select></label>
+ <div class="mail" id="pv">${mailPv(t,c,e)}</div>
+ <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn k" data-a="savetpl">Save template</button><button class="btn" data-a="testmail">Send test to me</button></div></div></div></div>`}
+const mailPv=(t,c,e)=>`<div class="mh"><div>To: ${esc(c.ct)} &lt;${esc(c.em)}&gt;</div><strong>${esc(fill(t.subj,c,e))}</strong></div><div class="mb">${esc(fill(t.body,c,e))}<div class="sig">Steelco Metal &amp; Alloys, Mumbai · sample signature</div></div>`;
+
+let chat=1,aud='rep',wt='reorder',sent=null;
+function vWa(){
+ const ch=CH.find(x=>x.c===chat)||CH[0],c=cust(ch.c);const rc=C.filter(AUD.find(a=>a.k===aud).f);const tpl=W.find(w=>w.k===wt);
+ const bf=x=>fill(x.replace('{{1}}','{{contact}}').replace('{{2}}',wt==='reorder'?'Inconel and Duplex':wt==='form'?'steelco.example/rfq':'{{owner}}').replace('{{3}}','QT-2450'),rc[0]||c,null);
+ return`<div class="head"><div><h1>WhatsApp Business</h1><p>Shared team inbox, approved message templates, broadcasts and auto-replies. Messages from repeat buyers jump to the top and go to their account manager.</p></div></div>
+ <div class="wa3">
+  <div class="cl" role="list">${[...CH].sort((a,b)=>(cust(b.c).o.length>0)-(cust(a.c).o.length>0)||b.u-a.u).map(x=>{const k=cust(x.c);return`<button class="${x.c===ch.c?'on':''}" data-a="chat" data-id="${k.id}"><span class="av ${k.o.length?'rp':''}">${ini(k.co)}</span><span><div class="nm">${esc(k.co)}</div><div class="lm">${esc(x.m[x.m.length-1][1])}</div></span>${x.u?`<span class="ub">${x.u}</span>`:''}</button>`}).join('')}</div>
+  <div class="chatw"><div class="chh"><span class="av ${c.o.length?'rp':''}">${ini(c.co)}</span><div><b>${esc(c.ct)}</b> · ${esc(c.co)}<div class="sm">${esc(c.ph)} · ${tier(c)} · owner ${esc(c.own)}</div></div></div>
+   <div class="msgs" id="msgs">${c.o.length?'<div class="m sys">Previous buyer ('+c.o.length+' orders): routed to '+esc(c.own)+' as P1</div>':'<div class="m sys">New customer</div>'}${ch.m.map(([me,t,tm,k])=>`<div class="m ${me?'me':''}">${esc(t)}${k==='form'?`<span class="fcard"><b>Material requirement form</b><span>steelco.example/rfq · 1 minute</span><button class="btn s" data-a="openform" data-id="${c.id}">Open as customer</button></span>`:''}<small>${esc(tm)}${me?' ✓✓':''}</small></div>`).join('')}</div>
+   <div class="qr"><button class="chip on" data-a="sendform" data-id="${c.id}">Send requirement form</button>${['Stock available, sending quote','Sharing MTC and heat number','Holding stock for 7 days','Will call you in 10 min'].map(r=>`<button class="chip" data-a="qr">${r}</button>`).join('')}</div>
+   <form class="cin" id="cf"><input id="ci" placeholder="Type a reply" aria-label="Reply" autocomplete="off"><button class="btn p">Send</button></form></div>
+  <div class="side card"><h2>Auto-replies and routing</h2>${R.map((r,i)=>`<div class="rule"><label class="sw"><input type="checkbox" data-a="rule" data-i="${i}" ${r.on?'checked':''} aria-label="${esc(r.name)}"></label><div><b>${esc(r.name)}</b><p>${esc(r.d)}</p></div></div>`).join('')}</div>
+ </div>
+ <div class="bc">
+  <div class="card"><h2>Broadcast campaign</h2><p style="color:var(--mut);font-size:14px;margin:6px 0 12px">Send an approved template to a saved audience. Customers who opted out are skipped.</p>
+   <label class="f">Audience<select id="au">${AUD.map(a=>`<option value="${a.k}" ${a.k===aud?'selected':''}>${a.name} (${C.filter(a.f).length})</option>`).join('')}</select></label>
+   <label class="f">Template<select id="wt">${W.map(w=>`<option value="${w.k}" ${w.k===wt?'selected':''} ${w.st!=='Approved'?'disabled':''}>${w.name} · ${w.cat}${w.st!=='Approved'?' (pending review)':''}</option>`).join('')}</select></label>
+   <div class="row2"><label class="f">Send<select id="wh"><option>Now</option><option>Tomorrow 10:00</option><option>Monday 10:00</option></select></label><label class="f">Recipients<input value="${rc.length} contacts" readonly></label></div>
+   <button class="btn p" data-a="bcast" style="width:100%">Send broadcast to ${rc.length} contacts</button>
+   <div id="bres">${sent?`<div class="prog"><i style="width:100%"></i></div><div class="stats"><span><b>${sent.n}</b>Sent</span><span><b>${sent.n}</b>Delivered</span><span><b>${Math.max(1,Math.round(sent.n*.86))}</b>Read</span><span><b>${Math.max(1,Math.round(sent.n*.29))}</b>Replied</span></div>`:''}</div></div>
+  <div class="card"><h2>Preview and templates</h2><div class="phone" style="margin:12px 0"><div class="m me">${esc(bf(tpl.body))}<small>${now()} ✓✓</small></div><div class="chips" style="margin:0">${tpl.cat==='Utility'?'':'<span class="chip">Reply with quantity</span><span class="chip">Stop promotions</span>'}</div></div>
+   ${W.map(w=>`<div class="wt"><div class="t1"><b>${w.name}</b><span class="tag">${w.cat}</span><span class="tag ${w.st==='Approved'?'ok':'amb'}">${w.st}</span></div><p>${esc(w.body)}</p></div>`).join('')}</div>
+ </div><p class="foot">Sample conversations. In the live build these connect to the WhatsApp Business Platform; in this demo nothing is sent.</p>`}
+
+let cf='all',pf='';
+function vCust(){
+ const all=[...new Set(C.flatMap(c=>prods(c).map(p=>p.g)))].sort();
+ const l=[...C].filter(c=>cf==='all'||(cf==='key'?c.o.length>=5:cf==='rep'?c.o.length>0:!c.o.length)).filter(c=>!pf||prods(c).some(p=>p.g===pf)).sort((a,b)=>ltv(b)-ltv(a));
+ return`<div class="head"><div><h1>Customers</h1><p>${C.filter(c=>c.o.length).length} of ${C.length} accounts are previous buyers. Each card shows how many times they bought and which Steelco products they buy.</p></div></div>
+ <div class="tools"><div class="seg">${[['all','All'],['rep','Previous buyers'],['key','Key accounts'],['new','New customers']].map(([k,n])=>`<button data-a="cf" data-k="${k}" class="${cf===k?'on':''}">${n}</button>`).join('')}</div>
+ <label class="sw">Bought product <select id="pf" class="st sel" style="min-height:40px"><option value="">Any product</option>${all.map(g=>`<option ${g===pf?'selected':''}>${esc(g)}</option>`).join('')}</select></label></div>
+ <div class="cg">${l.map(c=>`<button class="cc" data-a="cust" data-id="${c.id}"><div class="t1"><span class="av ${c.o.length?'rp':''}">${ini(c.co)}</span><div><b>${esc(c.co)}</b><div style="font-size:13px;color:var(--mut)">${esc(c.city)}${c.cn?', '+esc(c.cn):''} · ${esc(c.ind)}</div></div></div><div>${tierTag(c)}<span class="tag">Owner ${esc(c.own)}</span></div><div class="ltv"><span><b>${c.o.length}×</b>Times bought</span><span><b>${c.o.length?L(ltv(c)):'–'}</b>Lifetime value</span><span><b>${c.o.length?c.o[0][0]+'d':'–'}</b>Since last order</span></div><div>${prods(c).length?prods(c).map(p=>`<span class="tag ${p.g===pf?'rep':''}">${esc(p.g)} ×${p.n}</span>`).join(''):'<span style="font-size:13px;color:var(--mut)">No purchases yet</span>'}</div></button>`).join('')||'<p>No customers match.</p>'}</div>`}
+
+function custD(id){
+ const c=cust(id),en=E.filter(e=>e.c===id),pr=prods(c),mx=Math.max(1,...pr.map(p=>p.n));
+ openD(esc(c.co),`<div style="margin-bottom:12px">${tierTag(c)}<span class="tag">${esc(c.ind)}</span><span class="tag">${esc(c.city)}${c.cn?', '+esc(c.cn):''}</span></div>
+ <div class="row2" style="font-size:14px;margin-bottom:14px"><div><b>${esc(c.ct)}</b><br>${esc(c.ph)}<br>${esc(c.em)}</div><div>Account owner: ${esc(c.own)}<br>Lifetime value: <b>${L(ltv(c))}</b><br>Times bought: <b>${c.o.length}</b></div></div>
+ ${pr.length?`<h3>Products bought</h3><div class="bars" style="margin:10px 0 16px">${pr.map(p=>`<div class="bar"><span>${esc(p.g)}<br><small style="color:var(--mut)">${catOf(p.g)}</small></span><span class="tr"><i class="f1" style="width:${p.n/mx*100}%"></i></span><span class="v">${p.n}× · ${L(p.v)}</span></div>`).join('')}</div>`:'<p style="font-size:14px;color:var(--mut)">New customer, no purchases yet. Once they buy, their next enquiries move ahead of new leads.</p>'}
+ <h3>Open enquiries</h3><ul class="ol">${en.map(e=>`<li><span class="pr ${pl(score(e).s)}">${pl(score(e).s)}</span><span>${e.item?esc(e.item):'Requirement pending (only name received)'}<br><small style="color:var(--mut)">${esc(e.id)} · ${e.st}</small></span><span>${e.v?L(e.v):'–'}</span></li>`).join('')||'<li>None</li>'}</ul>
+ ${c.o.length?`<h3>Order history</h3><ul class="ol">${c.o.map(o=>`<li><span style="color:var(--mut);width:64px">${fd(day(-o[0]))}</span><span>${esc(o[1])}</span><span>${L(o[2])}</span></li>`).join('')}</ul>`:''}
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" data-a="sendform" data-id="${id}">Send requirement form</button><button class="btn k" data-a="chat" data-id="${id}">WhatsApp</button><button class="btn" data-a="mail" data-id="${id}" data-e="${en.find(e=>e.item)?.id||''}">Send email</button><button class="btn" data-a="newfu" data-id="${id}">Add reminder</button></div>`)}
+
+/* ---------- requirement form ---------- */
+const itemRow=(cat=Object.keys(CAT)[0],g)=>`<div class="it"><div class="row2"><label class="f">Product type<select class="ic">${Object.keys(CAT).map(k=>`<option ${k===cat?'selected':''}>${k}</option>`).join('')}</select></label><label class="f">Grade<select class="ig">${CAT[cat].map(x=>`<option ${x===g?'selected':''}>${x}</option>`).join('')}<option>Other or not sure</option></select></label></div><div class="row2"><label class="f">Form<select class="iff">${FORMS.map(x=>`<option>${x}</option>`).join('')}</select></label><label class="f">Size or specification<input class="is" placeholder="e.g. 10mm thick, 6&quot; Sch 40"></label></div><div class="row2"><label class="f">Quantity<input class="iq" type="number" min="0" step="any" value="1"></label><label class="f">Unit<select class="iu"><option>MT</option><option>kg</option><option>metres</option><option>nos</option></select></label></div></div>`;
+const sendForm=cid=>{const c=cust(cid);let ch=CH.find(x=>x.c===cid);if(!ch){ch={c:cid,u:0,m:[]};CH.unshift(ch)}
+ ch.m.push([1,`Hi ${c.ct.split(' ')[0]}, thank you for contacting Steelco Metal & Alloys. Please share your requirement (grade, size, quantity, certificates) in this 1-minute form and our team will send a quote.`,now(),'form']);
+ const f=FS.find(x=>x.c===cid);if(f){f.st='Sent';f.t=now()}else FS.unshift({c:cid,st:'Sent',t:now()});
+ log(`Requirement form sent to ${c.co} on WhatsApp`);toast(`Requirement form sent to ${c.ct} on WhatsApp (demo, nothing is actually sent).`)};
+function vForm(){
+ const c=formFor?cust(formFor):null,p=c&&prods(c)[0];const pend=E.filter(e=>!e.item).map(e=>cust(e.c));
+ const stc={Sent:'',Opened:'amb',Submitted:'ok'};
+ return`<div class="head"><div><h1>Requirement form on WhatsApp</h1><p>Many enquiries arrive with only a customer name. Send this form on WhatsApp: the customer picks the Steelco product, grade, size and quantity, and their answers land straight in the priority queue as a scored enquiry.</p></div></div>
+ <div class="fv"><div class="grid" style="align-content:start">
+  <div class="card"><h2>How it works</h2><div class="steps" style="margin-top:10px">${[['WA','Customer sends a name or "need material"'],['WA','CRM replies with the form link'],['✓','Customer fills grade, size, quantity'],['P1','Enquiry created, scored and assigned']].map(([i,t],k)=>`<div class="step"><div class="dot"><span class="ico ${i==='WA'?'wa':''}">${i}</span>Step ${k+1}</div><div class="bx">${t}</div></div>`).join('')}</div>
+   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:14px">Form link: <code>steelco.example/rfq</code><button class="btn s" data-a="copylink">Copy link</button></div></div>
+  <div class="card"><h2>Send the form</h2><p style="font-size:14px;color:var(--mut);margin:6px 0 10px">${pend.length} enquiries have only a name. Pick one and send.</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="sfc" class="st sel" style="min-height:44px;flex:1 1 200px;font-size:16px">${C.map(x=>`<option value="${x.id}" ${x===pend[0]?'selected':''}>${esc(x.co)}${pend.includes(x)?' · requirement pending':''}</option>`).join('')}</select><button class="btn p" data-a="sendsel">Send on WhatsApp</button></div></div>
+  <div class="card"><h2>Forms sent</h2><div class="tw" style="border:0"><table><thead><tr><th>Customer</th><th>Status</th><th>When</th><th></th></tr></thead><tbody>${FS.map(f=>{const k=cust(f.c);return`<tr><td><b>${esc(k.co)}</b><div>${tierTag(k)}</div></td><td><span class="tag ${stc[f.st]}">${f.st}</span></td><td>${esc(f.t)}</td><td>${f.st==='Submitted'?'<a class="btn s" href="#enquiries">View</a>':`<button class="btn s" data-a="openform" data-id="${k.id}">Fill as customer</button>`}</td></tr>`}).join('')}</tbody></table></div></div>
+ </div>
+ <div><div class="ch" style="margin-bottom:10px"><b>Customer view</b><label class="sw r" style="margin-left:auto">Filling as <select id="ffor" class="st sel" style="min-height:40px">${['<option value="0">A new customer</option>',...C.map(x=>`<option value="${x.id}" ${x.id===formFor?'selected':''}>${esc(x.co)}</option>`)].join('')}</select></label></div>
+ <div class="phone2"><div class="fhd"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#e8251a"/><path d="M9 9h16v4h-6v8h6v4H9v-4h6v-8H9z" fill="#fff"/></svg><div><b>Steelco Metal &amp; Alloys</b><small>Material requirement form · takes 1 minute</small></div></div>
+ <form id="rq" class="rqf">
+  <label class="f">Your name<input id="rn" required value="${c?esc(c.ct):''}" placeholder="Full name"></label>
+  <label class="f">Company<input id="rc" required value="${c?esc(c.co):''}" placeholder="Company name"></label>
+  <div class="row2"><label class="f">WhatsApp number<input id="rp" value="${c?esc(c.ph):''}" inputmode="tel"></label><label class="f">Email<input id="re" type="email" value="${c?esc(c.em):''}"></label></div>
+  <h3 style="margin:4px 0 10px">What do you need?</h3>
+  ${p?`<p style="font-size:13px;color:var(--mut);margin:0 0 8px">Pre-filled from your last order: ${esc(p.g)}</p>`:''}
+  <div id="items">${itemRow(p?catOf(p.g):'Nickel alloys',p?p.g:'Inconel 625')}</div>
+  <button type="button" class="btn s" data-a="additem" style="margin-bottom:12px">Add another product</button>
+  <label class="f">Delivery city or port<input id="rd" value="${c?esc(c.city):''}" placeholder="e.g. Jebel Ali, Dubai"></label>
+  <fieldset class="ck"><legend>Certificates and inspection</legend>${['EN 10204 3.1 mill test certificate','EN 10204 3.2','NACE MR0175','PED','Third-party inspection (BV, DNV, LRS, SGS)','PMI test'].map((x,i)=>`<label><input type="checkbox" name="cert" value="${x}" ${i===0?'checked':''}>${x}</label>`).join('')}</fieldset>
+  <div class="row2"><label class="f">Needed by<select id="rw"><option>Urgent, this week</option><option selected>Within 2 weeks</option><option>Within a month</option><option>Only checking price</option></select></label><label class="f">Drawing or BOM (optional)<input type="file" id="rfile"></label></div>
+  <label class="f">Anything else<textarea id="rx" style="min-height:80px" placeholder="Tolerances, packing, mill preference"></textarea></label>
+  <button class="btn p" style="width:100%;min-height:48px">Send requirement to Steelco</button>
+ </form></div></div></div>`}
+
+function mailD(id,eid){
+ const c=cust(id),e=E.find(x=>x.id===eid);const k=c.o.length&&!e?'reorder':e&&e.st==='New RFQ'?'quote':'remind';
+ openD('Email '+esc(c.ct),`<label class="f">Template<select id="mt" data-id="${id}" data-e="${eid||''}">${Object.entries(T).map(([kk,v])=>`<option value="${kk}" ${kk===k?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label><div class="mail" id="mp">${mailPv(T[k],c,e)}</div><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn p" data-a="sendmail" data-id="${id}">Send now</button><button class="btn" data-a="enrol" data-id="${id}">Add to follow-up sequence</button></div>`)}
+
+function enqD(){
+ openD('New enquiry',`<form id="ef"><label class="f">Customer<select id="ec">${C.map(c=>`<option value="${c.id}">${esc(c.co)}${c.o.length?' · repeat buyer':''}</option>`).join('')}</select></label>
+ <label class="f">Requirement<input id="ei" required value="Duplex 2205 seamless pipe 6&quot; Sch 40"></label>
+ <div class="row2"><label class="f">Quantity<input id="eq" value="200 m"></label><label class="f">Est. value (₹ lakh)<input id="ev" type="number" min="0" step="0.1" value="18"></label></div>
+ <label class="f">Source<select id="es"><option>WhatsApp</option><option>Email</option><option>Web RFQ</option><option>Phone</option></select></label>
+ <button class="btn p">Create enquiry and start follow-up</button></form>`)}
+
+function fuD(cid){
+ openD('Add reminder',`<form id="ff"><label class="f">Customer<select id="fc">${C.map(c=>`<option value="${c.id}" ${c.id===cid?'selected':''}>${esc(c.co)}</option>`).join('')}</select></label>
+ <div class="row2"><label class="f">Channel<select id="ft"><option>Call</option><option>Email</option><option>WhatsApp</option></select></label><label class="f">Due<select id="fd"><option value="0">Today</option><option value="1" selected>Tomorrow</option><option value="3">In 3 days</option><option value="7">Next week</option></select></label></div>
+ <label class="f">Note<input id="fn" value="Check if quote needs revision"></label><button class="btn p">Save reminder</button></form>`)}
+
+/* ---------- router ---------- */
+const V={dashboard:vDash,enquiries:vEnq,followups:vFu,email:vMail,whatsapp:vWa,form:vForm,customers:vCust};
+function render(){let v=location.hash.slice(1);if(!V[v])v='dashboard';renderNav(v);$('#view').innerHTML=V[v]();if(v==='whatsapp'){const m=$('#msgs');m.scrollTop=m.scrollHeight}}
+const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+
+const reply=(c,txt)=>{const ch=CH.find(x=>x.c===c);ch.m.push([1,txt,now()]);render();
+ setTimeout(()=>{ch.m.push([0,['Thanks, noted.','Okay, please send the MTC as well.','Great, will confirm by evening.'][ch.m.length%3],now()]);if(location.hash==='#whatsapp')render()},1600)};
+
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=+b.dataset.id;
+ if(b.tagName==='INPUT')return;
+ if(a==='close')dlg.close();
+ else if(a==='sendform'){if(dlg.open)dlg.close();sendForm(id);render()}
+ else if(a==='sendsel'){sendForm(+$('#sfc').value);render()}
+ else if(a==='openform'){formFor=id;const f=FS.find(x=>x.c===id);if(f&&f.st==='Sent')f.st='Opened';go('form')}
+ else if(a==='additem')$('#items').insertAdjacentHTML('beforeend',itemRow());
+ else if(a==='copylink'){try{navigator.clipboard.writeText('https://steelco.example/rfq').then(()=>toast('Form link copied.'),()=>toast('Copy blocked here. The link is steelco.example/rfq'))}catch(x){toast('Copy blocked here. The link is steelco.example/rfq')}}
+ else if(a==='cust')custD(id);
+ else if(a==='newenq')enqD();
+ else if(a==='newfu')fuD(id||1);
+ else if(a==='fil'){fil=b.dataset.k;render()}
+ else if(a==='cf'){cf=b.dataset.k;render()}
+ else if(a==='done'){const f=F.find(x=>x.id===id);f.done=true;log(`Follow-up done: ${cust(f.c).co}`);toast('Marked done. Next step scheduled by the sequence.');render()}
+ else if(a==='snooze'){const f=F.find(x=>x.id===id);f.due++;toast('Snoozed by one day.');render()}
+ else if(a==='logcall'){const f=F.find(x=>x.id===id);f.done=true;log(`Call logged with ${cust(f.c).co}`);toast('Call logged and added to the customer timeline.');render()}
+ else if(a==='chat'){chat=id;const ch=CH.find(x=>x.c===id);if(!ch)CH.unshift({c:id,u:0,m:[]});else ch.u=0;if(dlg.open)dlg.close();go('whatsapp')}
+ else if(a==='mail')mailD(id,b.dataset.e);
+ else if(a==='sendmail'){dlg.close();log(`Email sent to ${cust(id).co}`);toast(`Email queued to ${cust(id).ct} (demo, nothing is actually sent).`)}
+ else if(a==='enrol'){dlg.close();S[0].en++;log(`${cust(id).co} enrolled in "New RFQ follow-up"`);toast('Enrolled in "New RFQ follow-up": Day 2, 3, 5 and 10 steps scheduled.')}
+ else if(a==='tpl'){tk=b.dataset.k;render()}
+ else if(a==='savetpl'){T[tk].subj=$('#ts').value;T[tk].body=$('#tb').value;toast('Template saved.')}
+ else if(a==='testmail')toast('Test email queued to your inbox (demo).');
+ else if(a==='qr')reply(chat,b.textContent);
+ else if(a==='bcast'){const n=C.filter(AUD.find(x=>x.k===aud).f).length;const when=$('#wh').value;if(when!=='Now'){toast(`Broadcast scheduled for ${when} to ${n} contacts.`);return}
+  b.disabled=true;$('#bres').innerHTML='<div class="prog"><i id="pg"></i></div><p id="pt" style="font-size:14px">Sending…</p>';let p=0;const t=setInterval(()=>{p+=20;$('#pg').style.width=p+'%';$('#pt').textContent=`Sent ${Math.round(n*p/100)} of ${n}`;if(p>=100){clearInterval(t);sent={n};log(`Broadcast "${wt}" sent to ${n} contacts`);toast(`Broadcast delivered to ${n} contacts (simulated).`);render()}},350)}
+});
+document.addEventListener('change',ev=>{const t=ev.target;
+ if(t.id==='rf'){repFirst=t.checked;render();toast(repFirst?'Repeat buyers are back at the top.':'Sorted by score only.')}
+ else if(t.classList.contains('st')&&!t.classList.contains('sel')){const e=E.find(x=>x.id===t.dataset.id);e.st=t.value;log(`${e.id} moved to ${e.value||t.value}`);if(t.value==='PO received')toast('PO received. Dispatch and feedback sequence will start on dispatch.');render()}
+ else if(t.dataset.a==='seqt'){const s=S.find(x=>x.id===t.dataset.id);s.on=t.checked;toast(`${s.name} ${s.on?'activated':'paused'}.`);render()}
+ else if(t.dataset.a==='rule'){R[+t.dataset.i].on=t.checked;toast(`${R[+t.dataset.i].name} ${t.checked?'on':'off'}.`)}
+ else if(t.classList.contains('ic')){t.closest('.it').querySelector('.ig').innerHTML=CAT[t.value].map(x=>`<option>${x}</option>`).join('')+'<option>Other or not sure</option>'}
+ else if(t.id==='ffor'){formFor=+t.value;render()}
+ else if(t.id==='pf'){pf=t.value;render()}
+ else if(t.id==='pc'){sc=+t.value;render()}
+ else if(t.id==='au'){aud=t.value;sent=null;render()}
+ else if(t.id==='wt'){wt=t.value;sent=null;render()}
+ else if(t.id==='mt'){const c=cust(+t.dataset.id),e=E.find(x=>x.id===t.dataset.e);$('#mp').innerHTML=mailPv(T[t.value],c,e)}
+});
+document.addEventListener('input',ev=>{const t=ev.target;
+ if(t.id==='q'){q=t.value;const p=t.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)}
+ else if(t.id==='ts'||t.id==='tb'){const c=cust(sc),e=E.find(x=>x.c===sc&&!['PO received','Lost'].includes(x.st));$('#pv').innerHTML=mailPv({subj:$('#ts').value,body:$('#tb').value},c,e)}
+});
+document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target;
+ if(f.id==='cf'){const v=$('#ci').value.trim();if(v)reply(chat,v)}
+ else if(f.id==='ef'){const c=+$('#ec').value,n=Math.max(...E.map(e=>+e.id.split('-')[1]))+1;const e={id:'RFQ-'+n,c,item:$('#ei').value,qty:$('#eq').value,v:+$('#ev').value||0,st:'New RFQ',src:$('#es').value,age:0,fu:0};E.push(e);F.push({id:F.length+1,c,e:e.id,t:'Email',due:0,note:'Send quotation for '+e.item,done:false});const sc2=score(e);log(`${e.id} created for ${cust(c).co}`);dlg.close();toast(cust(c).o.length?`Repeat buyer: ${e.id} placed as ${pl(sc2.s)} at the top of the queue.`:`${e.id} created as ${pl(sc2.s)}. Quote follow-up sequence started.`);go('enquiries')}
+ else if(f.id==='rq'){
+  const nm=$('#rn').value.trim(),co=$('#rc').value.trim();let c=C.find(x=>x.co.toLowerCase()===co.toLowerCase());
+  if(!c){c={id:Math.max(...C.map(x=>x.id))+1,co,ct:nm,city:$('#rd').value.trim(),cn:'',ind:'Not set',own:'Rohan',o:[],ph:$('#rp').value.trim()||'Not given',em:$('#re').value.trim()||'Not given'};C.push(c)}
+  const its=[...document.querySelectorAll('#items .it')].map(r=>({cat:r.querySelector('.ic').value,g:r.querySelector('.ig').value,f:r.querySelector('.iff').value,s:r.querySelector('.is').value.trim(),q:+r.querySelector('.iq').value||0,u:r.querySelector('.iu').value}));
+  const certs=[...document.querySelectorAll('[name=cert]:checked')].map(x=>x.value.split(' (')[0].replace(' mill test certificate',''));
+  const RT={'Stainless steel':3.2,'Nickel alloys':32,'Special alloys':22,'Welding consumables':14,'Valves, pipes and fittings':4};
+  const kg=(q,u)=>u==='MT'?q*1000:u==='kg'?q:u==='metres'?q*12:q*25;
+  const v=Math.round(its.reduce((a,i)=>a+kg(i.q,i.u)/1000*RT[i.cat],0)*10)/10;
+  const item=its.map(i=>`${i.g} ${i.f.toLowerCase()}${i.s?' '+i.s:''}`).join(' + ')+(certs.length?', '+certs.join(', '):'');
+  const qty=its.map(i=>`${i.q} ${i.u}`).join(' + ');
+  let e=E.find(x=>x.c===c.id&&!x.item);
+  if(e)Object.assign(e,{item,qty,v,fu:0});else{e={id:'RFQ-'+(Math.max(...E.map(x=>+x.id.split('-')[1]))+1),c:c.id,item,qty,v,st:'New RFQ',src:'WhatsApp form',age:0,fu:0};E.push(e)}
+  F.push({id:F.length+1,c:c.id,e:e.id,t:'Email',due:0,note:'Send quotation for '+item,done:false});
+  const fs=FS.find(x=>x.c===c.id);if(fs){fs.st='Submitted';fs.t=now()}else FS.unshift({c:c.id,st:'Submitted',t:now()});
+  let ch=CH.find(x=>x.c===c.id);if(!ch){ch={c:c.id,u:0,m:[]};CH.unshift(ch)}ch.m.push([0,`Form submitted: ${item} · ${qty} · ${$('#rw').value}${$('#rd').value?' · deliver to '+$('#rd').value:''}`,now()]);ch.u++;
+  log(`${c.co} submitted the requirement form: ${e.id}`);formFor=0;
+  toast(`Requirement received from ${c.co}. ${e.id} is ${pl(score(e).s)}${c.o.length?', previous buyer, so it goes to the top':', new customer'}.`);fil='all';go('enquiries')}
+ else if(f.id==='ff'){F.push({id:F.length+1,c:+$('#fc').value,e:null,t:$('#ft').value,due:+$('#fd').value,note:$('#fn').value,done:false});dlg.close();toast('Reminder saved.');go('followups')}
+});
+render();
+}
+</script>
+</body>
+</html>
