@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Steelco CRM workflow</title>
-<meta name="claude:search" content="A flowchart of the Steelco demo CRM workflow, from a customer enquiry to a fully paid deal. It shows leads, accept or reject, follow-ups, deal update, deal done, confirmation and payment tracking, with the loops between them. Steel grey and red, like a process map or sales pipeline diagram, with short step notes in Hinglish below.">
+<meta name="claude:search" content="A flowchart of the Steelco demo CRM workflow, from a customer enquiry to a fully paid deal. It shows leads, accept or reject, follow-ups, deal update, deal done, confirmation and payment tracking, with the loops between them. Steel grey and red, like a process map or sales pipeline diagram, with short step notes below.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -75,8 +75,8 @@ footer{padding:20px 0 34px;font-size:13px;color:var(--mut)}
 <nav><a href="https://suraj944.github.io/steelco-demo-crm/">Open CRM</a><a href="https://suraj944.github.io/steelco-demo-crm/rfq.html">Requirement form</a></nav></div></header>
 
 <main class="w">
-<h1>Enquiry se payment tak, ek hi flow</h1>
-<p class="lede">Har customer Leads se shuru hota hai, Follow-ups se guzarta hai aur Deals done mein payment ke saath khatam hota hai. Paisa poora aane ke baad wahi customer Previous buyer ban kar agli baar list mein upar aata hai.</p>
+<h1>From enquiry to payment, one flow</h1>
+<p class="lede">Every customer starts in Leads, moves through Follow-ups and ends in Deals done with payment tracking. Once fully paid, the same customer becomes a Previous buyer and comes to the top of the list on their next enquiry.</p>
 <p class="demo">Demo concept for Steelco Metal &amp; Alloys. Sample data only.</p>
 
 <div class="grid">
@@ -102,8 +102,8 @@ footer{padding:20px 0 34px;font-size:13px;color:var(--mut)}
 
 <!-- branch labels -->
 <text class="lb y" x="312" y="316">Accept</text>
-<text class="lb y" x="312" y="736">Haan, PO aaya</text>
-<text class="lb y" x="312" y="1156">Haan</text>
+<text class="lb y" x="312" y="736">Yes, PO received</text>
+<text class="lb y" x="312" y="1156">Yes</text>
 
 <!-- reject -->
 <path class="ar no" d="M210 250H142" marker-end="url(#ah)"/>
@@ -118,22 +118,22 @@ footer{padding:20px 0 34px;font-size:13px;color:var(--mut)}
 
 <!-- loop: PO nahi -> follow-ups -->
 <path class="ar loop" d="M210 670H70V363H158" marker-end="url(#ah)"/>
-<text class="lb a" x="140" y="662" text-anchor="middle">Abhi nahi</text>
-<text class="lb a" x="56" y="516" text-anchor="middle" transform="rotate(-90 56 516)">Aur follow-up</text>
+<text class="lb a" x="140" y="662" text-anchor="middle">Not yet</text>
+<text class="lb a" x="56" y="516" text-anchor="middle" transform="rotate(-90 56 516)">More follow-up</text>
 
 <!-- loop: payment pending -> deals done -->
 <path class="ar loop" d="M390 1090H530V987H442" marker-end="url(#ah)"/>
-<text class="lb a" x="460" y="1082" text-anchor="middle">Baaki hai</text>
+<text class="lb a" x="460" y="1082" text-anchor="middle">Balance due</text>
 <text class="lb a" x="552" y="1038" text-anchor="middle" transform="rotate(90 552 1038)">Record payment</text>
 
 <!-- repeat buyer -->
 <path class="ar rep" d="M160 1200H30V147H158" marker-end="url(#ah)"/>
-<text class="lb g" x="18" y="900" text-anchor="middle" transform="rotate(-90 18 900)">Agla order: Previous buyer, priority upar</text>
+<text class="lb g" x="18" y="900" text-anchor="middle" transform="rotate(-90 18 900)">Next order: Previous buyer, top priority</text>
 
 <!-- 1 start -->
 <rect class="bx" x="160" y="20" width="280" height="56" rx="28"/>
 <text class="t" x="300" y="44" text-anchor="middle">Customer enquiry</text>
-<text class="s" x="300" y="62" text-anchor="middle">Form · WhatsApp · Call · sirf naam</text>
+<text class="s" x="300" y="62" text-anchor="middle">Form · WhatsApp · Call · name only</text>
 
 <!-- 2 leads -->
 <rect class="bx" x="160" y="116" width="280" height="62" rx="10"/>
@@ -144,19 +144,19 @@ footer{padding:20px 0 34px;font-size:13px;color:var(--mut)}
 <!-- accept diamond -->
 <path class="dm" d="M300 208L390 250L300 292L210 250Z"/>
 <text class="t" x="300" y="246" text-anchor="middle">Accept</text>
-<text class="s" x="300" y="262" text-anchor="middle">karna hai?</text>
+<text class="s" x="300" y="262" text-anchor="middle">the request?</text>
 
 <!-- 3 follow-ups -->
 <rect class="bx" x="160" y="332" width="280" height="62" rx="10"/>
 <circle class="nc" cx="182" cy="363" r="13"/><text class="n" x="182" y="367" text-anchor="middle">2</text>
 <text class="t" x="310" y="358" text-anchor="middle">Follow-ups</text>
-<text class="s" x="310" y="376" text-anchor="middle">WhatsApp / Email se baat</text>
+<text class="s" x="310" y="376" text-anchor="middle">Talk on WhatsApp / Email</text>
 
 <!-- 4 mark done -->
 <rect class="bx" x="160" y="434" width="280" height="62" rx="10"/>
 <circle class="nc" cx="182" cy="465" r="13"/><text class="n" x="182" y="469" text-anchor="middle">3</text>
 <text class="t" x="310" y="460" text-anchor="middle">Mark done</text>
-<text class="s" x="310" y="478" text-anchor="middle">Kya hua + agli date</text>
+<text class="s" x="310" y="478" text-anchor="middle">Outcome + next date</text>
 
 <!-- 5 update deal -->
 <rect class="bx" x="160" y="536" width="280" height="62" rx="10"/>
@@ -166,19 +166,19 @@ footer{padding:20px 0 34px;font-size:13px;color:var(--mut)}
 
 <!-- PO diamond -->
 <path class="dm" d="M300 628L390 670L300 712L210 670Z"/>
-<text class="t" x="300" y="666" text-anchor="middle">PO aaya?</text>
+<text class="t" x="300" y="666" text-anchor="middle">PO received?</text>
 <text class="s" x="300" y="682" text-anchor="middle">Negotiation</text>
 
 <!-- 6 deal done -->
 <rect class="bx red" x="160" y="752" width="280" height="62" rx="10"/>
 <circle class="nc red" cx="182" cy="783" r="13"/><text class="n" x="182" y="787" text-anchor="middle">5</text>
 <text class="t" x="310" y="778" text-anchor="middle">Mark deal done</text>
-<text class="s" x="310" y="796" text-anchor="middle">Order book · customer Previous</text>
+<text class="s" x="310" y="796" text-anchor="middle">Order booked · customer Previous</text>
 
 <!-- confirmation -->
 <rect class="bx" x="160" y="854" width="280" height="62" rx="10"/>
-<text class="t" x="300" y="880" text-anchor="middle">Confirmation bhejo</text>
-<text class="s" x="300" y="898" text-anchor="middle">WhatsApp + Email, rate aur terms ke saath</text>
+<text class="t" x="300" y="880" text-anchor="middle">Send confirmation</text>
+<text class="s" x="300" y="898" text-anchor="middle">WhatsApp + Email, with rate and terms</text>
 
 <!-- 7 deals done tab -->
 <rect class="bx" x="160" y="956" width="280" height="62" rx="10"/>
@@ -188,31 +188,30 @@ footer{padding:20px 0 34px;font-size:13px;color:var(--mut)}
 
 <!-- paid diamond -->
 <path class="dm" d="M300 1048L390 1090L300 1132L210 1090Z"/>
-<text class="t" x="300" y="1086" text-anchor="middle">Pura payment</text>
-<text class="s" x="300" y="1102" text-anchor="middle">aa gaya?</text>
+<text class="t" x="300" y="1095" text-anchor="middle">Fully paid?</text>
 
 <!-- end -->
 <rect class="bx ok" x="160" y="1172" width="280" height="56" rx="28"/>
 <text class="t" x="300" y="1196" text-anchor="middle">Paid</text>
-<text class="s" x="300" y="1214" text-anchor="middle">Deal close, history Customers tab mein</text>
+<text class="s" x="300" y="1214" text-anchor="middle">Deal closed, history in Customers tab</text>
 </svg>
 </div>
-<figcaption>Solid line main raasta hai. Peeli dashed line wapas loop hai (agli follow-up, ya payment baaki). Hari dashed line dikhati hai ki paid customer agli enquiry pe Previous buyer ban kar upar aata hai.</figcaption>
+<figcaption>Solid lines are the main path. Yellow dashed lines loop back (another follow-up, or payment still due). The green dashed line shows a paid customer returning as a Previous buyer at the top of the list.</figcaption>
 </figure>
 
 <ol class="steps">
-<li data-n="1"><h3>Leads</h3><p>Customer <em>requirement form</em>, WhatsApp, call ya sirf naam se enquiry bhejta hai. Lead apne aap Leads mein aati hai, priority score ke saath. Purane buyers upar, naye pe <em>New</em> badge.</p></li>
-<li data-n="2"><h3>Accept ya Reject</h3><p>Form se aayi request Follow-ups mein sabse upar dikhti hai. <em>Accept</em> se follow-up ban jaata hai, <em>Reject</em> se lead Lost.</p></li>
-<li data-n="3"><h3>Follow-up aur Mark done</h3><p>Card pe <em>WhatsApp</em> aur <em>Email</em> dono buttons (jo customer ne diya). Baat ke baad Mark done: kya hua, aur <em>next follow-up date</em>. Date badalni ho toh Change date.</p></li>
-<li data-n="4"><h3>Update deal</h3><p>Call pe rate badla? Material, quantity, <em>agreed rate</em>, value, <em>delivery days</em>, delivery terms aur payment terms bharo. Deal Negotiation mein chali jaati hai.</p></li>
-<li data-n="5" class="hot"><h3>Mark deal done</h3><p>PO aate hi <em>Save and mark deal done</em>. Order book hota hai, customer New se <em>Previous buyer</em> banta hai, aur confirmation WhatsApp aur email pe jaata hai.</p></li>
-<li data-n="6"><h3>Deals done aur payment</h3><p>Har deal ka total, received aur outstanding. Paisa aaye toh <em>Record payment</em>, jab tak status Paid na ho. Unpaid, Partly paid aur Overdue ka filter.</p></li>
+<li data-n="1"><h3>Leads</h3><p>A customer enquires through the <em>requirement form</em>, WhatsApp, a call, or just a name. The lead lands in Leads automatically with a priority score. Repeat buyers sit on top; new ones get a <em>New</em> badge.</p></li>
+<li data-n="2"><h3>Accept or reject</h3><p>Requests from the form appear at the top of Follow-ups. <em>Accept</em> creates a follow-up; <em>Reject</em> moves the lead to Lost.</p></li>
+<li data-n="3"><h3>Follow-up and mark done</h3><p>Each card shows <em>WhatsApp</em> and <em>Email</em> buttons, for whichever the customer gave. After the conversation, Mark done records the outcome and the <em>next follow-up date</em>. Use Change date to reschedule.</p></li>
+<li data-n="4"><h3>Update deal</h3><p>Rate changed on the call? Enter material, quantity, <em>agreed rate</em>, value, <em>delivery days</em>, delivery terms and payment terms. The deal moves to Negotiation.</p></li>
+<li data-n="5" class="hot"><h3>Mark deal done</h3><p>When the PO arrives, click <em>Save and mark deal done</em>. The order is booked, the customer turns from New into a <em>Previous buyer</em>, and a confirmation goes out on WhatsApp and email.</p></li>
+<li data-n="6"><h3>Deals done and payments</h3><p>Each deal shows total, received and outstanding. Use <em>Record payment</em> as money comes in, until the status is Paid. Filter by Unpaid, Partly paid and Overdue.</p></li>
 </ol>
 </div>
 </main>
 
 <section class="band"><div class="w">
-<div><h2>Har step Google Sheet mein</h2><p>CRM aur form dono ek hi Sheet mein save karte hain. CRM har 30 second mein Sheet se naya data le aata hai.</p></div>
+<div><h2>Every step saved to Google Sheets</h2><p>The CRM and the form both write to one Google Sheet. The CRM pulls fresh data from it every 30 seconds.</p></div>
 <div>
 <div class="stages"><span class="stg">New</span><span class="arw">→</span><span class="stg">Accepted</span><span class="arw">→</span><span class="stg">Negotiation</span><span class="arw">→</span><span class="stg w1">Won</span><span class="arw">→</span><span class="stg">Paid</span><span class="stg l">Lost</span></div>
 <div class="tabs"><span>Customers</span><span>Orders</span><span>Enquiries</span><span>FollowUps</span><span>FormSubmissions</span><span>Deals</span><span>Activity</span></div>
