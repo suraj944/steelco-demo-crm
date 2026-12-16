@@ -265,6 +265,12 @@ nav a .ct{background:#3b82f6}nav a .ct.nw{background:#16a34a}
 nav a .nl{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav a .ct{flex:none;margin-left:0;font-size:11.5px;padding:0 7px;line-height:18px}
 @media(min-width:901px) and (max-width:1366px){.shell{grid-template-columns:212px minmax(0,1fr)}nav a{gap:9px}}
+.tag.gc{background:var(--redbg);color:var(--red);font-weight:600}
+tr.grp.open td{background:light-dark(#f8fafc,#16213a)}
+tr.gch td{background:light-dark(#f8fafc,#16213a);border-bottom-color:light-dark(#eef2f7,#1f2c48)}
+tr.gch td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+.gid{font-weight:600;color:var(--ink)!important}
+.gtg{margin-top:6px}
 /* Collapsible sidebar */
 .mtg{display:grid;place-items:center;width:38px;height:38px;border:1px solid #24396a;border-radius:9px;background:transparent;color:#fff;flex:none}
 .mtg:hover{background:#1c2f57}
@@ -552,6 +558,7 @@ function vDash(){
 let fil='all',q='';
 const custHay=c=>[c.co,c.ct,c.city,c.cn,c.ind,c.own,c.ph,String(c.ph).replace(/\D/g,''),c.em,prods(c).map(p=>p.g).join(' '),SUB.filter(x=>x.co.toLowerCase()===c.co.toLowerCase()).map(x=>x.name).join(' ')].join(' ').toLowerCase();
 const qMatch=(hay,qq)=>String(qq).toLowerCase().split(/\s+/).filter(Boolean).every(w=>hay.includes(w)||(/\d{4,}/.test(w)&&hay.replace(/\s/g,'').includes(w)));
+const OPENG=new Set();
 function vEnq(){
  let l=E.filter(e=>fil==='all'?true:fil==='rep'?cust(e.c).o.length:fil==='new'?!cust(e.c).o.length:fil==='pend'?!e.item:e.st===fil);
  const qc=q.trim()?C.filter(c=>qMatch(custHay(c),q)):[];
@@ -563,7 +570,13 @@ function vEnq(){
  <label class="sw"><input type="checkbox" id="rf" ${repFirst?'checked':''}>Previous buyers first</label></div>
  ${qc.length?`<div class="qcm"><span>Matching customers</span>${qc.slice(0,10).map(c=>`<button class="chip" data-a="cust" data-id="${c.id}"><b>${esc(c.co)}</b> · ${esc(c.ct)}${c.city?' · '+esc(c.city):''}</button>`).join('')}${qc.length>10?`<span>+${qc.length-10} more</span>`:''}</div>`:''}
  <div class="tw"><table class="stack enq"><thead><tr><th>Priority</th><th>Customer</th><th>Requirement</th><th class="num">Value</th><th>Stage</th><th>Source</th><th>Next follow-up</th></tr></thead><tbody>
- ${l.map(e=>{const c=cust(e.c),sc=score(e);return`<tr data-a="cust" data-id="${c.id}"><td><span class="pr ${pl(sc.s)}">${pl(sc.s)} · ${sc.s}</span></td><td><div class="co">${esc(c.co)}</div><div class="sm">${esc(c.city)}${c.cn?", "+esc(c.cn):""}</div>${tierTag(c)}${c.o.length?`<div class="sm">${esc(prodLine(c))}</div>`:''}</td><td>${reqOfE(e.id)?'<span class="tag ok">New request</span> ':''}${e.item?`${esc(e.item)}<div class="sm">${esc(e.id)} · ${esc(e.qty)}</div>`:`<span class="tag amb">Requirement pending</span><div class="sm">${esc(e.id)} · only name received</div>${c.o.length?`<div class="sm">Likely needs ${esc(prods(c)[0].g)} (bought ${prods(c)[0].n}×)</div>`:''}${(FS.find(f=>f.c===c.id)||{}).st==='Sent'?'<div class="sm">Form sent, waiting for reply</div>':`<button class="btn s" data-a="sendform" data-id="${c.id}" style="margin-top:6px">Send form on WhatsApp</button>`}`}</td><td class="num">${e.v?L(e.v):'–'}</td><td><select class="st" data-id="${e.id}" aria-label="Stage">${STG.map(s=>`<option ${s===e.st?'selected':''}>${s}</option>`).join('')}</select></td><td>${esc(e.src)}</td><td>${['PO received','Lost'].includes(e.st)?'<span class="sm">Closed</span>':`<span class="tag ${e.fu<0?'bad':e.fu===0?'amb':''}">${rel(e.fu)}</span>`}</td></tr>`}).join('')||(qc.length?'<tr><td colspan="7">No enquiries match. Open a matching customer above.</td></tr>':'<tr><td colspan="7">No enquiries match.</td></tr>')}
+ ${(()=>{const row=(e,ch)=>{const c=cust(e.c),sc=score(e);return`<tr data-a="cust" data-id="${c.id}" class="${ch?'gch':''}"><td><span class="pr ${pl(sc.s)}">${pl(sc.s)} · ${sc.s}</span></td><td>${ch?`<div class="sm gid">↳ ${esc(e.id)}</div>`:`<div class="co">${esc(c.co)}</div><div class="sm">${esc(c.city)}${c.cn?", "+esc(c.cn):""}</div>${tierTag(c)}${c.o.length?`<div class="sm">${esc(prodLine(c))}</div>`:''}`}</td><td>${reqOfE(e.id)?'<span class="tag ok">New request</span> ':''}${e.item?`${esc(e.item)}<div class="sm">${esc(e.id)} · ${esc(e.qty)}</div>`:`<span class="tag amb">Requirement pending</span><div class="sm">${esc(e.id)} · only name received</div>${c.o.length?`<div class="sm">Likely needs ${esc(prods(c)[0].g)} (bought ${prods(c)[0].n}×)</div>`:''}${(FS.find(f=>f.c===c.id)||{}).st==='Sent'?'<div class="sm">Form sent, waiting for reply</div>':`<button class="btn s" data-a="sendform" data-id="${c.id}" style="margin-top:6px">Send form on WhatsApp</button>`}`}</td><td class="num">${e.v?L(e.v):'–'}</td><td><select class="st" data-id="${e.id}" aria-label="Stage">${STG.map(s=>`<option ${s===e.st?'selected':''}>${s}</option>`).join('')}</select></td><td>${esc(e.src)}</td><td>${['PO received','Lost'].includes(e.st)?'<span class="sm">Closed</span>':`<span class="tag ${e.fu<0?'bad':e.fu===0?'amb':''}">${rel(e.fu)}</span>`}</td></tr>`};
+  const G=new Map();for(const e of l){if(!G.has(e.c))G.set(e.c,[]);G.get(e.c).push(e)}
+  return [...G.values()].map(g=>{if(g.length===1)return row(g[0],false);
+   const e0=g[0],c=cust(e0.c),sc=score(e0),open=OPENG.has(c.id)||!!q.trim(),tv=g.reduce((a,e)=>a+(e.v||0),0);
+   const live=g.filter(e=>!['PO received','Lost'].includes(e.st)),nf=live.length?Math.min(...live.map(e=>e.fu)):null;
+   const stc={};for(const e of g)stc[e.st]=(stc[e.st]||0)+1;
+   return`<tr data-a="cust" data-id="${c.id}" class="grp${open?' open':''}"><td><span class="pr ${pl(sc.s)}">${pl(sc.s)} · ${sc.s}</span></td><td><div class="co">${esc(c.co)}</div><div class="sm">${esc(c.city)}${c.cn?", "+esc(c.cn):""}</div>${tierTag(c)}${c.o.length?`<div class="sm">${esc(prodLine(c))}</div>`:''}</td><td><span class="tag gc">${g.length} enquiries</span><div class="sm">${g.slice(0,2).map(e=>esc(e.item||'Requirement pending')).join(' · ')}${g.length>2?` · +${g.length-2} more`:''}</div><button class="btn s gtg" data-a="grp" data-id="${c.id}" aria-expanded="${open}">${open?'Hide':'Show all '+g.length}</button></td><td class="num"><b>${L(tv)}</b><div class="sm">total</div></td><td><div class="sm">${Object.entries(stc).map(([k,n])=>`${n} ${esc(k)}`).join('<br>')}</div></td><td>${[...new Set(g.map(e=>e.src))].map(esc).join(', ')}</td><td>${nf===null?'<span class="sm">Closed</span>':`<span class="tag ${nf<0?'bad':nf===0?'amb':''}">${rel(nf)}</span>`}</td></tr>${open?g.map(e=>row(e,true)).join(''):''}`}).join('')})()||(qc.length?'<tr><td colspan="7">No enquiries match. Open a matching customer above.</td></tr>':'<tr><td colspan="7">No enquiries match.</td></tr>')}
  </tbody></table></div><p class="foot">Score: previous buyer +40, plus 4 per past order, value up to +20, overdue follow-up +12, in negotiation +8. Sample data.</p>`}
 
 const reqBtns=eid=>`<button class="btn s k" data-a="racc" data-e="${eid}">Accept</button><button class="btn s" data-a="rrej" data-e="${eid}">Reject</button>`;
@@ -953,6 +966,7 @@ document.addEventListener('click',ev=>{
  else if(a==='newenq')enqD();
  else if(a==='newfu')fuD(id||1);
  else if(a==='fil'){fil=b.dataset.k;render()}
+ else if(a==='grp'){const id=+b.dataset.id;OPENG.has(id)?OPENG.delete(id):OPENG.add(id);render()}
  else if(a==='cf'){cf=b.dataset.k;render()}
  else if(a==='dbcon'){const u=$('#dburl').value.trim();if(!okDb(u)){toast('Paste the Web app URL from Apps Script. It starts with https://script.google.com/macros/s/ and ends in /exec.');return}DB=u;try{localStorage.setItem('scrm-db',u)}catch(x){}dbState='loading';dbForms=-1;render();dbLoad().then(()=>{if(dbState==='error')toast('Could not read the sheet. Check that access is set to Anyone and the URL ends in /exec.')})}
  else if(a==='dbdis'){try{localStorage.removeItem('scrm-db')}catch(x){}toast('Google Sheet disconnected. Reload the page to go back to sample data.');DB=DEFAULT_DB;dbState=DB?'loading':'off';if(DB)dbLoad();else render()}
