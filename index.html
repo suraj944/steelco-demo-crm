@@ -239,6 +239,7 @@ dialog::backdrop{background:rgba(10,12,14,.55)}
 .pdx{border:1px solid var(--ln);border-radius:10px;padding:10px 12px;margin-bottom:14px}.pdx summary{cursor:pointer;font-weight:600;font-size:14px}.pdx[open] summary{margin-bottom:10px}
 @media(max-width:700px){.fa{display:none}}
 .qdc{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 14px}.qdc .chip{min-height:30px;padding:3px 10px}
+.dd{display:flex;align-items:center;gap:10px}.dd input{flex:1 1 auto}.ddt{font-size:13px;color:var(--mut);font-weight:500;white-space:nowrap}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -815,14 +816,17 @@ const bookPO=(e,quiet)=>{const c=cust(e.c),first=!c.o.length;e.st='PO received';
  if(!c.o.some(o=>o[1].includes('('+e.id+')'))){const pr=`${(e.item||'Order')} (${e.id})`;c.o.push([1,pr,e.v||0]);c.o.sort((a,b)=>a[0]-b[0]);dbSend({action:'addCustomer',customer:cRow(c),orders:[{order_date:ds(0),product:pr,value_lakh:e.v||0}],log:`Order booked for ${c.co} from ${e.id}`},true)}
  F.filter(f=>f.e===e.id&&!f.done).forEach(f=>{f.done=true;dbSend({action:'update',sheet:'FollowUps',id:f.id,patch:{status:'Done'}})});
  if(!quiet)toast(first?`PO received. ${c.co} is now a previous buyer, so their next enquiries go to the top.`:`PO received. Order added to ${c.co}'s history (bought ${c.o.length}×).`);return first};
+const DBASIS=['Ex-works Mumbai','Door delivery','FOR destination','FOB Nhava Sheva','CIF destination port'];
+const PTERMS=['30% advance, balance before dispatch','50% advance, balance before dispatch','100% advance','Against delivery','Credit 30 days','Credit 45 days','Credit 60 days','Letter of credit'];
 const splitQ=q=>{const m=String(q||'').split(' @ ');return[m[0],m.slice(1).join(' @ ')]};
 const DEAL={};
 function dealD(eid){const e=E.find(x=>x.id===eid);if(!e)return;const c=cust(e.c),[qq,rr]=splitQ(e.qty),x=DEAL[eid]||{};
  openD(`Update deal · ${esc(eid)}`,`<form id="dlf"><input type="hidden" id="dl_e" value="${esc(eid)}"><p style="margin:0 0 12px;font-size:14px"><b>${esc(c.co)}</b> · ${esc(c.ct)} ${tierTag(c)}<br><span style="color:var(--mut)">Change what was agreed on the call. The enquiry, priority and Google Sheet update together.</span></p>
  <label class="f">Material and specification<input id="dl_i" maxlength="300" required value="${esc(e.item)}"></label>
  <div class="row2"><label class="f">Quantity<input id="dl_q" maxlength="80" value="${esc(qq)}" placeholder="e.g. 4 MT"></label><label class="f">Agreed rate<input id="dl_r" maxlength="60" value="${esc(rr)}" placeholder="e.g. ₹1,850 per kg"></label></div>
- <div class="row2"><label class="f">Final deal value (₹ lakh)<input id="dl_v" type="number" min="0" step="0.1" value="${e.v||0}"></label><label class="f">Delivery<input id="dl_d" maxlength="80" value="${esc(x.del||'')}" placeholder="e.g. 10 days, ex-works Mumbai"></label></div>
- <label class="f">Payment terms<input id="dl_p" maxlength="100" value="${esc(x.pay||'')}" placeholder="e.g. 30% advance, balance before dispatch"></label>
+ <div class="row2"><label class="f">Final deal value (₹ lakh)<input id="dl_v" type="number" min="0" step="0.1" value="${e.v||0}"></label><label class="f">Delivery in (days)<span class="dd"><input id="dl_dd" type="number" min="1" max="365" step="1" inputmode="numeric" value="${x.days||''}" placeholder="e.g. 10"><span id="dl_dt" class="ddt">${x.days?'by '+fd(day(+x.days)):''}</span></span></label></div>
+ <div class="row2"><label class="f">Delivery terms<select id="dl_db">${DBASIS.map(b=>`<option ${b===(x.basis||DBASIS[0])?'selected':''}>${b}</option>`).join('')}</select></label>
+ <label class="f">Payment terms<select id="dl_p">${PTERMS.map(t=>`<option ${t===(x.pay||PTERMS[0])?'selected':''}>${t}</option>`).join('')}</select></label></div>
  <details class="pdx"><summary>Payment details (fill when closing the deal)</summary>
  <div class="row2"><label class="f">Payment mode<select id="dl_m"><option value="">Not decided</option>${PMODES.map(m=>`<option ${m===x.mode?'selected':''}>${m}</option>`).join('')}</select></label><label class="f">Advance received (₹ lakh)<input id="dl_a" type="number" min="0" step="0.01" value="${x.adv||0}"></label></div>
  <div class="row2"><label class="f">Balance due by<input id="dl_bd" type="date" value="${esc(x.due||'')}"></label><label class="f">Invoice no.<input id="dl_inv" maxlength="40" value="${esc(x.inv||'')}" placeholder="e.g. INV-2026-1201"></label></div></details>
@@ -959,6 +963,7 @@ document.addEventListener('input',ev=>{const t=ev.target;
  if(t.id==='q'){q=t.value;const p=t.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)}
  else if(t.id==='ts'||t.id==='tb'){const c=cust(sc),e=E.find(x=>x.c===sc&&!['PO received','Lost'].includes(x.st));$('#pv').innerHTML=mailPv({subj:$('#ts').value,body:$('#tb').value},c,e)}
 });
+document.addEventListener('input',ev=>{if(ev.target.id==='dl_dd'){const n=Math.round(+ev.target.value||0),t=$('#dl_dt');if(t)t.textContent=n>0?'by '+fd(day(n)):''}});
 document.addEventListener('change',ev=>{if(ev.target.id==='fd_none'){const n=$('#fd_next');if(n)n.hidden=ev.target.checked}});
 document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target;
  if(f.id==='cf'){const v=$('#ci').value.trim();if(v)reply(chat,v)}
@@ -1002,7 +1007,7 @@ document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target;
   log(`Request ${eid} from ${co} accepted`);dlg.close();toast(`Request accepted. Follow-up for ${co} added ${rel(d).toLowerCase()}.`);go('followups')}
  else if(f.id==='dlf'){const eid=$('#dl_e').value,e=E.find(x=>x.id===eid);if(!e)return;const isDone=(ev.submitter&&ev.submitter.value)==='done';
   const item=$('#dl_i').value.trim()||e.item,qq=$('#dl_q').value.trim(),rr=$('#dl_r').value.trim(),v=Math.max(0,+$('#dl_v').value||0);
-  const x=DEAL[eid]={del:$('#dl_d').value.trim(),pay:$('#dl_p').value.trim(),note:$('#dl_n').value.trim(),mode:$('#dl_m').value,adv:Math.max(0,+$('#dl_a').value||0),due:$('#dl_bd').value,inv:$('#dl_inv').value.trim()};
+  const _dd=Math.max(0,Math.round(+$('#dl_dd').value||0)),_db=$('#dl_db').value;const x=DEAL[eid]={days:_dd||'',basis:_db,del:_dd?`${_dd} days (by ${fd(day(_dd))}), ${_db}`:_db,pay:$('#dl_p').value,note:$('#dl_n').value.trim(),mode:$('#dl_m').value,adv:Math.max(0,+$('#dl_a').value||0),due:$('#dl_bd').value,inv:$('#dl_inv').value.trim()};
   const old=`${e.qty} ${L(e.v||0)}`;e.item=item;e.qty=qq+(rr?' @ '+rr:'');e.v=v;const co=cust(e.c).co;
   const lg=`Deal ${eid} (${co}) updated after call: ${e.qty}, ${L(v)}${x.del?', delivery '+x.del:''}${x.pay?', '+x.pay:''}${x.note?'. Note: '+x.note:''}`;
   dbSend({action:'update',sheet:'Enquiries',id:eid,patch:{requirement:item,quantity:e.qty,value_lakh:v},log:lg});
