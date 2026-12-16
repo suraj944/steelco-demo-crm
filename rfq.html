@@ -110,7 +110,7 @@ const CAT={'Stainless steel':['SS 304','SS 316L','SS 316','SS 310S','SS 321','90
 const FORMS=['Plate','Sheet','Coil','Round bar','Seamless pipe','Welded pipe','Tube','Fittings','Flanges','Valves','Filler wire','Electrodes','Gratings'];
 const CERT=['EN 10204 3.1','EN 10204 3.2','NACE MR0175','PED','Third-party inspection','PMI test'];
 const P=new URLSearchParams(location.search);
-const DEFAULT_DB='';
+const DEFAULT_DB='https://script.google.com/macros/s/AKfycbwKsfq8B3r0A6nKDDTQTJRLe0MO8HMQj_dauyc4DQzzyOE2hXCvIv3ZVdkBdA9phFgo/exec';
 const okDb=u=>/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(String(u||'').trim());
 const DB=(()=>{const q=P.get('db');if(okDb(q))return q.trim();try{const l=localStorage.getItem('scrm-db');if(okDb(l))return l}catch(x){}return DEFAULT_DB})();
 const to=(P.get('to')||'').replace(/\D/g,'');

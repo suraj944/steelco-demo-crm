@@ -640,7 +640,7 @@ const importReq=()=>{let n=0;try{const a=JSON.parse(localStorage.getItem('scrm-r
   for(const d of a){if(seen.includes(d.id)||!d.co||!Array.isArray(d.items))continue;if(live()&&d.db){seen.push(d.id);continue}const q=({name:String(d.name||''),co:String(d.co),ph:String(d.ph||''),em:String(d.em||''),city:String(d.city||''),when:String(d.when||''),certs:(d.certs||[]).map(String),items:d.items.map(i=>({cat:String(i.cat),g:String(i.g),f:String(i.f),s:String(i.s||''),q:+i.q||0,u:String(i.u)}))});addReq(q);SUB[0].nw=1;if(live())dbSend({action:'form',form:fRow(q)},true);seen.push(d.id);n++}
   localStorage.setItem('scrm-seen',JSON.stringify(seen))}catch(x){}return n};
 /* ---------- Google Sheet database ---------- */
-const DEFAULT_DB='';
+const DEFAULT_DB='https://script.google.com/macros/s/AKfycbwKsfq8B3r0A6nKDDTQTJRLe0MO8HMQj_dauyc4DQzzyOE2hXCvIv3ZVdkBdA9phFgo/exec';
 const SHEET_URL='https://docs.google.com/spreadsheets/d/1GoMnU036-1Se70-gRG-LXoYQjc1GzbV4IpCgLTCQeNU/edit';
 const okDb=u=>/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(String(u||'').trim());
 let DB=(()=>{try{const q=new URLSearchParams(location.search).get('db');if(okDb(q)){localStorage.setItem('scrm-db',q.trim());return q.trim()}const l=localStorage.getItem('scrm-db');return okDb(l)?l:DEFAULT_DB}catch(x){return DEFAULT_DB}})();
