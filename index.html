@@ -232,6 +232,7 @@ dialog::backdrop{background:rgba(10,12,14,.55)}
 @media(prefers-reduced-motion:reduce){.ldbar i,.ldl li.on::before{animation:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .ol.sub li{align-items:flex-start}.ol.sub li>span{flex:1}.ol.sub small{font-size:13px}
+.qcm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:13px}.qcm>span{color:var(--mut);font-weight:600}.qcm .chip{cursor:pointer}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -247,7 +248,7 @@ dialog::backdrop{background:rgba(10,12,14,.55)}
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#e8251a"/><path d="M9 9h16v4h-6v8h6v4H9v-4h6v-8H9z" fill="#fff"/></svg>
     <div>Steelco Metal &amp; Alloys<small>Sales CRM · demo concept</small></div>
   </div>
-  <input class="gs" id="gs" type="search" placeholder="Search customers, grades or RFQ numbers" aria-label="Search">
+  <input class="gs" id="gs" type="search" placeholder="Search name, company, phone, grade or RFQ" aria-label="Search">
   <a class="wst" id="wst" href="#connect"></a><a class="wst db" id="dbst" href="#connect"></a><span class="demo">Demo · sample data</span><span class="today" id="today"></span>
   <div class="usr" title="Sales desk">SD</div>
 </header>
@@ -490,16 +491,20 @@ function vDash(){
  <p class="foot">All companies, people and figures on this page are sample data for the demo.</p>`}
 
 let fil='all',q='';
+const custHay=c=>[c.co,c.ct,c.city,c.cn,c.ind,c.own,c.ph,String(c.ph).replace(/\D/g,''),c.em,prods(c).map(p=>p.g).join(' '),SUB.filter(x=>x.co.toLowerCase()===c.co.toLowerCase()).map(x=>x.name).join(' ')].join(' ').toLowerCase();
+const qMatch=(hay,qq)=>String(qq).toLowerCase().split(/\s+/).filter(Boolean).every(w=>hay.includes(w)||(/\d{4,}/.test(w)&&hay.replace(/\s/g,'').includes(w)));
 function vEnq(){
  let l=E.filter(e=>fil==='all'?true:fil==='rep'?cust(e.c).o.length:fil==='new'?!cust(e.c).o.length:fil==='pend'?!e.item:e.st===fil);
- if(q)l=l.filter(e=>(e.id+cust(e.c).co+e.item).toLowerCase().includes(q.toLowerCase()));
+ const qc=q.trim()?C.filter(c=>qMatch(custHay(c),q)):[];
+ if(q.trim())l=l.filter(e=>qMatch([e.id,e.item,e.qty,e.src,e.st,custHay(cust(e.c))].join(' ').toLowerCase(),q));
  l=ranked(l);
  return`<div class="head"><div><h1>Priority queue</h1><p>Every enquiry gets a priority score. Previous buyers (customers who already bought) are lifted to the top, then high-value and overdue items follow.</p></div><div class="act"><button class="btn p" data-a="newenq">New enquiry</button></div></div>
- <div class="tools"><input type="search" id="q" placeholder="Search company, grade or RFQ no." value="${esc(q)}" aria-label="Search enquiries">
+ <div class="tools"><input type="search" id="q" placeholder="Search name, company, phone, grade or RFQ no." value="${esc(q)}" aria-label="Search enquiries">
  <div class="seg" role="group" aria-label="Filter">${[['all','All'],['rep','Previous buyers'],['new','New customers'],['pend','Requirement pending'],['Negotiation','Negotiation']].map(([k,n])=>`<button data-a="fil" data-k="${k}" class="${fil===k?'on':''}">${n}</button>`).join('')}</div>
  <label class="sw"><input type="checkbox" id="rf" ${repFirst?'checked':''}>Previous buyers first</label></div>
+ ${qc.length?`<div class="qcm"><span>Matching customers</span>${qc.slice(0,10).map(c=>`<button class="chip" data-a="cust" data-id="${c.id}"><b>${esc(c.co)}</b> · ${esc(c.ct)}${c.city?' · '+esc(c.city):''}</button>`).join('')}${qc.length>10?`<span>+${qc.length-10} more</span>`:''}</div>`:''}
  <div class="tw"><table class="stack enq"><thead><tr><th>Priority</th><th>Customer</th><th>Requirement</th><th class="num">Value</th><th>Stage</th><th>Source</th><th>Next follow-up</th></tr></thead><tbody>
- ${l.map(e=>{const c=cust(e.c),sc=score(e);return`<tr data-a="cust" data-id="${c.id}"><td><span class="pr ${pl(sc.s)}">${pl(sc.s)} · ${sc.s}</span></td><td><div class="co">${esc(c.co)}</div><div class="sm">${esc(c.city)}${c.cn?", "+esc(c.cn):""}</div>${tierTag(c)}${c.o.length?`<div class="sm">${esc(prodLine(c))}</div>`:''}</td><td>${e.item?`${esc(e.item)}<div class="sm">${esc(e.id)} · ${esc(e.qty)}</div>`:`<span class="tag amb">Requirement pending</span><div class="sm">${esc(e.id)} · only name received</div>${c.o.length?`<div class="sm">Likely needs ${esc(prods(c)[0].g)} (bought ${prods(c)[0].n}×)</div>`:''}${(FS.find(f=>f.c===c.id)||{}).st==='Sent'?'<div class="sm">Form sent, waiting for reply</div>':`<button class="btn s" data-a="sendform" data-id="${c.id}" style="margin-top:6px">Send form on WhatsApp</button>`}`}</td><td class="num">${e.v?L(e.v):'–'}</td><td><select class="st" data-id="${e.id}" aria-label="Stage">${STG.map(s=>`<option ${s===e.st?'selected':''}>${s}</option>`).join('')}</select></td><td>${esc(e.src)}</td><td>${['PO received','Lost'].includes(e.st)?'<span class="sm">Closed</span>':`<span class="tag ${e.fu<0?'rep':e.fu===0?'amb':''}">${rel(e.fu)}</span>`}</td></tr>`}).join('')||'<tr><td colspan="7">No enquiries match.</td></tr>'}
+ ${l.map(e=>{const c=cust(e.c),sc=score(e);return`<tr data-a="cust" data-id="${c.id}"><td><span class="pr ${pl(sc.s)}">${pl(sc.s)} · ${sc.s}</span></td><td><div class="co">${esc(c.co)}</div><div class="sm">${esc(c.city)}${c.cn?", "+esc(c.cn):""}</div>${tierTag(c)}${c.o.length?`<div class="sm">${esc(prodLine(c))}</div>`:''}</td><td>${e.item?`${esc(e.item)}<div class="sm">${esc(e.id)} · ${esc(e.qty)}</div>`:`<span class="tag amb">Requirement pending</span><div class="sm">${esc(e.id)} · only name received</div>${c.o.length?`<div class="sm">Likely needs ${esc(prods(c)[0].g)} (bought ${prods(c)[0].n}×)</div>`:''}${(FS.find(f=>f.c===c.id)||{}).st==='Sent'?'<div class="sm">Form sent, waiting for reply</div>':`<button class="btn s" data-a="sendform" data-id="${c.id}" style="margin-top:6px">Send form on WhatsApp</button>`}`}</td><td class="num">${e.v?L(e.v):'–'}</td><td><select class="st" data-id="${e.id}" aria-label="Stage">${STG.map(s=>`<option ${s===e.st?'selected':''}>${s}</option>`).join('')}</select></td><td>${esc(e.src)}</td><td>${['PO received','Lost'].includes(e.st)?'<span class="sm">Closed</span>':`<span class="tag ${e.fu<0?'rep':e.fu===0?'amb':''}">${rel(e.fu)}</span>`}</td></tr>`}).join('')||(qc.length?'<tr><td colspan="7">No enquiries match. Open a matching customer above.</td></tr>':'<tr><td colspan="7">No enquiries match.</td></tr>')}
  </tbody></table></div><p class="foot">Score: previous buyer +40, plus 4 per past order, value up to +20, overdue follow-up +12, in negotiation +8. Sample data.</p>`}
 
 function vFu(){
