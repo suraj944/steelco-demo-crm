@@ -56,6 +56,7 @@ input[type=file]::file-selector-button{border:1px solid var(--ln);background:var
 .sumerr{background:light-dark(#fde4e2,#3a1b19);color:var(--red);border-radius:10px;padding:10px 14px;font-size:14px;font-weight:500;margin:0 0 12px}
 @media(max-width:520px){.r2,.ck{grid-template-columns:1fr}}
 .sv{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:#f1f3f5;font-size:14px}.sv.ok{background:#e6f6ec;color:#11612f}.sv.bad2{background:#fdeeee;color:#9b1c1c}
+.tst{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:light-dark(#fff8e6,#2e2814);border:1px dashed light-dark(#e2b84a,#6b5a2a);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:14px}.tst .btn{min-height:40px;font-size:14px;padding:6px 14px}
 </style>
 </head>
 <body>
@@ -67,6 +68,7 @@ input[type=file]::file-selector-button{border:1px solid var(--ln);background:var
 </div></header>
 <main>
 <form id="f" novalidate>
+ <div class="tst"><span>Demo: try the form with a ready-made customer requirement.</span><button type="button" class="btn" id="fillt">Fill test sample</button></div>
  <section class="card"><h2><i>1</i>Your details</h2>
   <label class="f">Your name<input id="n" autocomplete="name" maxlength="60" required><span class="fe" id="n-e"></span></label>
   <label class="f">Company<input id="c" autocomplete="organization" maxlength="100" required><span class="fe" id="c-e"></span></label>
@@ -176,6 +178,18 @@ $('#f').addEventListener('submit',ev=>{ev.preventDefault();
  $('#wa').href=`https://wa.me/${to}?text=${encodeURIComponent(txt)}`;
  $('#hint').textContent=d.file?'Please attach your drawing in the WhatsApp chat as well.':'';
  $('#f').hidden=true;$('#ok').hidden=false;scrollTo(0,0)});
+const TS=[
+ {n:'Rajesh Mehta',c:'Mehta Engineering Works',cc:'91',p:'9820011122',e:'rajesh@mehtaeng.example',d:'Taloja MIDC, Navi Mumbai',w:'Within 2 weeks',ck:['EN 10204 3.1'],x:'Need heat-numbered material for a pressure vessel job.',it:[['Stainless steel','SS 316L','Plate','10mm, 1500 x 6000',4,'MT'],['Stainless steel','SS 316L','Round bar','40mm dia',500,'kg']]},
+ {n:'Imran Qureshi',c:'Gulf Petrochem Fabricators LLC',cc:'971',p:'501234567',e:'imran@gulfpetrochem.example',d:'Jebel Ali, Dubai',w:'Urgent, this week',ck:['EN 10204 3.1','NACE MR0175'],x:'Sea freight to Jebel Ali. Please quote CIF.',it:[['Nickel alloys','Inconel 625','Seamless pipe','4" Sch 40',120,'metres'],['Stainless steel','Duplex 2205','Flanges','4" 150# WNRF',40,'nos']]},
+ {n:'Kavita Nair',c:'Southern Boiler Works',cc:'91',p:'9845012345',e:'kavita@southernboiler.example',d:'Chennai',w:'Within a month',ck:['EN 10204 3.1','Third-party inspection'],x:'First enquiry. Found you through the QR on your visiting card.',it:[['Nickel alloys','Incoloy 800','Tube','25.4 OD x 2mm',120,'metres'],['Welding consumables','ER NiCrMo-3','Filler wire','2.4mm',50,'kg']]}];
+let ti=0;
+$('#fillt').onclick=()=>{const t=TS[ti++%TS.length];
+ $('#n').value=t.n;$('#c').value=t.c;$('#cc').value=t.cc;setMax();$('#p').value=t.p;$('#e').value=t.e;$('#d').value=t.d;$('#w').value=t.w;$('#x').value=t.x;
+ document.querySelectorAll('#ck input').forEach(i=>i.checked=t.ck.includes(i.value));
+ $('#items').innerHTML=t.it.map(i=>row(i[0],i[1])).join('');
+ [...document.querySelectorAll('.it')].forEach((r,j)=>{const i=t.it[j];r.querySelector('.iff').value=i[2];r.querySelector('.is').value=i[3];r.querySelector('.iq').value=i[4];r.querySelector('.iu').value=i[5]});
+ document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));document.querySelectorAll('.fe').forEach(x=>x.textContent='');$('#sumerr').hidden=true;
+ $('#fillt').textContent='Fill another sample';};
 $('#again').onclick=()=>{$('#ok').hidden=true;$('#f').hidden=false;$('#items').innerHTML=row('Stainless steel');scrollTo(0,0)};
 }
 </script>

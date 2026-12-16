@@ -206,6 +206,7 @@ dialog::backdrop{background:rgba(10,12,14,.55)}
 @media(max-width:700px){.wa3{grid-template-columns:minmax(0,1fr)}.cl{max-height:260px;overflow-y:auto}.demo{display:none}.bar{grid-template-columns:84px minmax(0,1fr) 62px}.row2{grid-template-columns:1fr}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.ol.sub li{align-items:flex-start}.ol.sub li>span{flex:1}.ol.sub small{font-size:13px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -372,6 +373,11 @@ const A=[
  ['08:47','New WhatsApp enquiry from Shakti Fertilizer Projects created RFQ-2432'],
  ['08:30','Reorder reminder sent to 4 repeat buyers due for restock']
 ];
+const SAMPLE_FORMS=[
+ {name:'Rajesh Mehta',co:'Mehta Engineering Works',ph:'+91 9820011122',em:'rajesh@mehtaeng.example',city:'Taloja MIDC, Navi Mumbai',when:'Within 2 weeks',certs:['EN 10204 3.1'],items:[{cat:'Stainless steel',g:'SS 316L',f:'Plate',s:'10mm, 1500 x 6000',q:4,u:'MT'},{cat:'Stainless steel',g:'SS 316L',f:'Round bar',s:'40mm dia',q:500,u:'kg'}],notes:'Need heat-numbered material for a pressure vessel job.'},
+ {name:'Imran Qureshi',co:'Gulf Petrochem Fabricators LLC',ph:'+971 501234567',em:'imran@gulfpetrochem.example',city:'Jebel Ali, Dubai',when:'Urgent, this week',certs:['EN 10204 3.1','NACE MR0175'],items:[{cat:'Nickel alloys',g:'Inconel 625',f:'Seamless pipe',s:'4" Sch 40',q:120,u:'metres'},{cat:'Stainless steel',g:'Duplex 2205',f:'Flanges',s:'4" 150# WNRF',q:40,u:'nos'}],notes:'Sea freight to Jebel Ali. Please quote CIF.'},
+ {name:'Kavita Nair',co:'Southern Boiler Works',ph:'+91 9845012345',em:'kavita@southernboiler.example',city:'Chennai',when:'Within a month',certs:['EN 10204 3.1','Third-party inspection'],items:[{cat:'Nickel alloys',g:'Incoloy 800',f:'Tube',s:'25.4 OD x 2mm',q:120,u:'metres'},{cat:'Welding consumables',g:'ER NiCrMo-3',f:'Filler wire',s:'2.4mm',q:50,u:'kg'}],notes:'First enquiry. Found you through the QR on your visiting card.'}];
+const SUB=[];
 const FS=[{c:12,st:'Submitted',t:'Yesterday'},{c:11,st:'Opened',t:'Mon'},{c:14,st:'Sent',t:'Mon'}];
 let formFor=0;
 const FORM_URL='https://suraj944.github.io/steelco-demo-crm/rfq.html';
@@ -579,6 +585,7 @@ function vForm(){
    <div class="qrw"><div id="qr"></div><p>Scan to open the form, or print this QR on quotes, visiting cards and at the sales counter.</p></div><p style="font-size:13px;color:var(--mut);margin:10px 0 0">Links sent from a customer's chat are pre-filled with their name, company and last product.</p></div>
   <div class="card"><h2>Send the form</h2><p style="font-size:14px;color:var(--mut);margin:6px 0 10px">${pend.length} enquiries have only a name. Pick one and send.</p>
    <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="sfc" class="st sel" style="min-height:44px;flex:1 1 200px;font-size:16px">${C.map(x=>`<option value="${x.id}" ${x===pend[0]?'selected':''}>${esc(x.co)}${pend.includes(x)?' · requirement pending':''}</option>`).join('')}</select><button class="btn p" data-a="sendsel">Send on WhatsApp</button></div></div>
+  <div class="card"><div class="ch"><h2>Received from the form</h2><span class="tag ok">${SUB.length}</span></div>${SUB.length?`<ul class="ol sub">${SUB.map(x=>`<li><span><b>${esc(x.co)}</b> · ${esc(x.name)}<br><small style="white-space:pre-line">${esc(x.item)}</small><br><small style="color:var(--mut)">${esc(x.when)}${x.city?' · deliver to '+esc(x.city):''} · ${esc(x.t)}</small></span>${x.e?`<a class="btn s" href="#enquiries">${esc(x.e)}</a>`:''}</li>`).join('')}</ul>`:'<p style="font-size:14px;color:var(--mut);margin:8px 0 0">No submissions yet. Open the form link and press "Fill test sample" to try it.</p>'}</div>
   <div class="card"><h2>Forms sent</h2><div class="tw" style="border:0"><table><thead><tr><th>Customer</th><th>Status</th><th>When</th><th></th></tr></thead><tbody>${FS.map(f=>{const k=cust(f.c);return`<tr><td><b>${esc(k.co)}</b><div>${tierTag(k)}</div></td><td><span class="tag ${stc[f.st]}">${f.st}</span></td><td>${esc(f.t)}</td><td>${f.st==='Submitted'?'<a class="btn s" href="#enquiries">View</a>':`<button class="btn s" data-a="openform" data-id="${k.id}">Fill as customer</button>`}</td></tr>`}).join('')}</tbody></table></div></div>
  </div>
  <div><div class="ch" style="margin-bottom:10px"><b>Customer view</b><label class="sw r" style="margin-left:auto">Filling as <select id="ffor" class="st sel" style="min-height:40px">${['<option value="0">A new customer</option>',...C.map(x=>`<option value="${x.id}" ${x.id===formFor?'selected':''}>${esc(x.co)}</option>`)].join('')}</select></label></div>
@@ -627,6 +634,7 @@ const addReq=d=>{
   F.push({id:F.length+1,c:c.id,e:e.id,t:'Email',due:0,note:'Send quotation for '+item,done:false});
   const fs=FS.find(x=>x.c===c.id);if(fs){fs.st='Submitted';fs.t=now()}else FS.unshift({c:c.id,st:'Submitted',t:now()});
   let ch=CH.find(x=>x.c===c.id);if(!ch){ch={c:c.id,u:0,m:[]};CH.unshift(ch)}ch.m.push([0,`Form submitted: ${item} · ${qty} · ${d.when}${d.city?' · deliver to '+d.city:''}`,now()]);ch.u++;
+  SUB.unshift({co:c.co,name:d.name,item:d.items.map(i=>`${i.g} ${i.f.toLowerCase()}${i.s?' '+i.s:''}: ${i.q} ${i.u}`).join('\n'),when:d.when,city:d.city,t:now(),e:e.id});
   log(`${c.co} submitted the requirement form: ${e.id}`);return{c,e}};
 const importReq=()=>{let n=0;try{const a=JSON.parse(localStorage.getItem('scrm-rfq')||'[]'),seen=JSON.parse(localStorage.getItem('scrm-seen')||'[]');
   for(const d of a){if(seen.includes(d.id)||!d.co||!Array.isArray(d.items))continue;if(live()&&d.db){seen.push(d.id);continue}const q=({name:String(d.name||''),co:String(d.co),ph:String(d.ph||''),em:String(d.em||''),city:String(d.city||''),when:String(d.when||''),certs:(d.certs||[]).map(String),items:d.items.map(i=>({cat:String(i.cat),g:String(i.g),f:String(i.f),s:String(i.s||''),q:+i.q||0,u:String(i.u)}))});addReq(q);if(live())dbSend({action:'form',form:fRow(q)},true);seen.push(d.id);n++}
@@ -657,7 +665,8 @@ const applyDb=j=>{
  F=(j.FollowUps||[]).filter(r=>+r.followup_id&&ids.has(+r.customer_id)).map(r=>({id:+r.followup_id,c:+r.customer_id,e:r.enquiry_id?String(r.enquiry_id):null,t:String(r.channel||'Call'),due:off(r.due_date),note:String(r.note||''),done:String(r.status)==='Done'}));
  for(let i=CH.length-1;i>=0;i--)if(!ids.has(CH[i].c))CH.splice(i,1);
  for(let i=FS.length-1;i>=0;i--)if(!ids.has(FS[i].c))FS.splice(i,1);
- const subs=j.FormSubmissions||[];
+ const subs=j.FormSubmissions||[];SUB.length=0;
+ [...subs].reverse().forEach(r=>{const at=String(r.submitted_at||''),o=off(at);const en=E.find(e=>cust(e.c).co.toLowerCase()===String(r.company||'').toLowerCase()&&e.src==='WhatsApp form');SUB.push({co:String(r.company||''),name:String(r.name||''),item:String(r.products||'').split('; ').join('\n'),when:String(r.needed_by||''),city:String(r.delivery_to||''),t:o===0?'Today '+at.slice(11,16):o===-1?'Yesterday':fd(day(o)),e:en?en.id:''})});
  subs.forEach(r=>{const c=C.find(x=>x.co.toLowerCase()===String(r.company||'').toLowerCase());if(!c)return;const at=String(r.submitted_at||''),o=off(at),t=o===0?at.slice(11,16)||'Today':o===-1?'Yesterday':fd(day(o));const f=FS.find(x=>x.c===c.id);if(f){f.st='Submitted';f.t=t}else FS.unshift({c:c.id,st:'Submitted',t})});
  return subs.length};
 const dbLoad=async first=>{if(!DB){dbState='off';dbPaint();return}
@@ -797,7 +806,7 @@ document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target;
 try{const now0=Date.now();for(const d of JSON.parse(localStorage.getItem(CUSTKEY)||'[]')){if(!d||!d.co||C.some(x=>x.co.toLowerCase()===String(d.co).toLowerCase()))continue;const shift=Math.floor((now0-(d.at||now0))/864e5);newCust({co:String(d.co),ct:String(d.ct||''),ph:String(d.ph||''),em:String(d.em||''),city:String(d.city||''),cn:String(d.cn||''),ind:String(d.ind||''),own:String(d.own||'Rohan'),o:(d.o||[]).map(x=>[(+x[0]||1)+shift,String(x[1]),+x[2]||0])})}}catch(x){}
 $('#today').textContent=today.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 if(DB){render();dbLoad(true).then(()=>{const n=importReq();if(n){toast(`${n} new form submission${n>1?'s':''} added to the queue.`);render()}})}
-else{const n0=importReq();render();if(n0)toast(`${n0} new form submission${n0>1?'s':''} added to the queue.`)}
+else{for(const [i,f] of SAMPLE_FORMS.entries()){addReq(f);SUB[0].t=['Today 10:42','Today 09:15','Yesterday'][2-i]||'Today'}const n0=importReq();render();if(n0)toast(`${n0} new form submission${n0>1?'s':''} added to the queue.`)}
 addEventListener('focus',()=>{const n=importReq();if(n){toast(`${n} new form submission${n>1?'s':''} added to the queue.`);render()}});
 }
 </script>
