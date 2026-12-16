@@ -50,6 +50,23 @@ input:focus{outline:none;border-color:var(--ink)}
 .demo button span{color:var(--mut);font-size:13px}
 .note{font-size:12.5px;color:var(--mut);margin-top:14px}
 @media(prefers-reduced-motion:no-preference){.go{transition:background .15s}}
+#si{position:fixed;inset:0;z-index:50;background:#0b0c0d;color:#fff;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .3s}
+#si.on{opacity:1;pointer-events:auto}
+.sib{text-align:center;width:min(380px,86vw)}
+.sic{width:64px;height:64px;margin:0 auto;border-radius:50%;background:#1f2428;display:grid;place-items:center;position:relative}
+.sic::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px solid #e8251a;border-right-color:transparent;border-bottom-color:transparent;animation:sp 1s linear infinite}
+#si.done .sic{background:#1fa855}#si.done .sic::after{display:none}
+.sic svg{width:28px;height:28px}
+.sib h2{font:700 22px 'Inter Tight',sans-serif;margin:18px 0 4px;color:#fff}
+.sib p{color:#aeb6bd;margin:0 0 22px;font-size:14px}
+.sibar{height:4px;background:#24292e;border-radius:4px;overflow:hidden}.sibar i{display:block;height:100%;width:0;background:#e8251a;border-radius:4px;transition:width .5s ease}
+#si.done .sibar i{background:#1fa855}
+.sil{list-style:none;padding:0;margin:20px 0 0;text-align:left;font-size:14px;color:#8d969e;display:grid;gap:9px}
+.sil li{display:flex;gap:10px;align-items:center}.sil li::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid #3a4148;flex:none}
+.sil li.on{color:#fff}.sil li.on::before{border-color:#e8251a;border-top-color:transparent;animation:sp .8s linear infinite}
+.sil li.ok{color:#d5dbe0}.sil li.ok::before{background:#1fa855;border-color:#1fa855}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.sic::after,.sil li.on::before{animation:none}.sibar i,#si{transition:none}}
 </style>
 </head>
 <body>
@@ -75,6 +92,12 @@ input:focus{outline:none;border-color:var(--ink)}
   <p class="note">Only admin accounts listed in the Users tab of the CRM Google Sheet can sign in.</p>
  </form>
 </main>
+<div id="si" role="status" aria-live="polite"><div class="sib">
+ <div class="sic"><svg id="sii" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+ <h2 id="sih">Signing you in</h2><p id="sip">Steelco Sales CRM · secure admin access</p>
+ <div class="sibar"><i id="sib"></i></div>
+ <ul class="sil"><li id="si1">Checking email and password</li><li id="si2">Confirming admin access</li><li id="si3">Starting a secure session</li></ul>
+</div></div>
 <script>
 {
 const DEFAULT_DB='https://script.google.com/macros/s/AKfycbwKsfq8B3r0A6nKDDTQTJRLe0MO8HMQj_dauyc4DQzzyOE2hXCvIv3ZVdkBdA9phFgo/exec';
@@ -87,27 +110,44 @@ if(have&&have.token&&(!have.exp||have.exp>Date.now()))location.replace(next());
 const err=m=>{const e=$('#er');e.textContent=m;e.classList.add('on')};
 if(/expired=1/.test(location.search))err('Your session ended. Please sign in again.');
 $('#sh').addEventListener('click',()=>{const p=$('#pw'),s=p.type==='password';p.type=s?'text':'password';$('#sh').textContent=s?'Hide':'Show';$('#sh').setAttribute('aria-label',s?'Hide password':'Show password')});
+const st=(i,c)=>{const e=$('#si'+i);if(e)e.className=c};
+const bar=w=>{$('#sib').style.width=w+'%'};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const showSi=()=>{const o=$('#si');o.className='on';['1','2','3'].forEach(i=>st(i,''));st(1,'on');bar(12);$('#sih').textContent='Signing you in';$('#sip').textContent='Steelco Sales CRM · secure admin access';$('#sii').innerHTML='<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
+const hideSi=()=>{$('#si').className=''};
 $('#lf').addEventListener('submit',async e=>{
  e.preventDefault();
  const em=$('#em').value.trim().toLowerCase(),pw=$('#pw').value,rm=$('#rm').checked;
  if(!em||!pw){err('Enter your email and password.');return}
- const g=$('#go');g.disabled=true;g.textContent='Checking…';$('#er').classList.remove('on');
+ const g=$('#go');g.disabled=true;$('#er').classList.remove('on');
+ showSi();const t0=performance.now();
+ const slow=setTimeout(()=>bar(38),700);
  try{
   const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),25000);
   const r=await fetch(DB,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'login',email:em,password:pw,remember:rm})});
   clearTimeout(tm);
   const j=await r.json();
+  clearTimeout(slow);
   if(!j.ok){
    if(/unknown action/i.test(j.error||''))throw new Error('Sign-in is not switched on in the Google Sheet yet. Deploy the new Apps Script version, then try again.');
    throw new Error(j.error||'Sign-in failed.');
   }
+  await wait(Math.max(0,700-(performance.now()-t0)));
+  st(1,'ok');st(2,'on');bar(60);await wait(450);
+  st(2,'ok');st(3,'on');bar(85);
   const u=j.user,a=JSON.stringify({email:u.email,name:u.name,role:u.role,ini:u.ini,token:u.token,exp:u.exp});
   try{if(rm){localStorage.setItem('scrm-auth',a);sessionStorage.removeItem('scrm-auth')}else{localStorage.removeItem('scrm-auth');sessionStorage.setItem('scrm-auth',a)}}catch(x){}
-  g.textContent='Opening CRM…';
+  await wait(450);st(3,'ok');bar(100);
+  $('#si').className='on done';$('#sii').innerHTML='<path d="M5 12.5l4.5 4.5L19 7.5"/>';
+  $('#sih').textContent='Welcome, '+(u.name||'Admin');$('#sip').textContent='Opening your CRM…';
+  await wait(700);
   location.replace(next());
  }catch(x){
+  clearTimeout(slow);
+  await wait(Math.max(0,500-(performance.now()-t0)));
+  hideSi();
   err(x.name==='AbortError'||x instanceof TypeError?'Could not reach the Google Sheet. Check your internet and try again.':x.message);
-  g.disabled=false;g.textContent='Sign in';$('#pw').select();
+  g.disabled=false;$('#pw').select();
  }
 });
 }
