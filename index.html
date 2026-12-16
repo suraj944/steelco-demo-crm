@@ -805,7 +805,8 @@ document.addEventListener('click',ev=>{
 });
 document.addEventListener('change',ev=>{const t=ev.target;
  if(t.id==='rf'){repFirst=t.checked;render();toast(repFirst?'Repeat buyers are back at the top.':'Sorted by score only.')}
- else if(t.classList.contains('st')&&!t.classList.contains('sel')){const e=E.find(x=>x.id===t.dataset.id);e.st=t.value;log(`${e.id} moved to ${t.value}`);dbSend({action:'update',sheet:'Enquiries',id:e.id,patch:{stage:t.value},log:`${e.id} (${cust(e.c).co}) moved to ${t.value}`});if(t.value==='PO received')toast('PO received. Dispatch and feedback sequence will start on dispatch.');render()}
+ else if(t.classList.contains('st')&&!t.classList.contains('sel')){const e=E.find(x=>x.id===t.dataset.id);e.st=t.value;log(`${e.id} moved to ${t.value}`);dbSend({action:'update',sheet:'Enquiries',id:e.id,patch:{stage:t.value},log:`${e.id} (${cust(e.c).co}) moved to ${t.value}`});if(t.value==='PO received'){const c=cust(e.c),first=!c.o.length;if(!c.o.some(o=>o[1].includes('('+e.id+')'))){const pr=`${e.item||'Order'} (${e.id})`;c.o.push([1,pr,e.v||0]);c.o.sort((a,b)=>a[0]-b[0]);dbSend({action:'addCustomer',customer:cRow(c),orders:[{order_date:ds(0),product:pr,value_lakh:e.v||0}],log:`Order booked for ${c.co} from ${e.id}`},true)}
+  toast(first?`PO received. ${c.co} is now a previous buyer, so their next enquiries go to the top.`:`PO received. Order added to ${c.co}'s history (bought ${c.o.length}×).`)}render()}
  else if(t.dataset.a==='seqt'){const s=S.find(x=>x.id===t.dataset.id);s.on=t.checked;toast(`${s.name} ${s.on?'activated':'paused'}.`);render()}
  else if(t.dataset.a==='rule'){R[+t.dataset.i].on=t.checked;toast(`${R[+t.dataset.i].name} ${t.checked?'on':'off'}.`)}
  else if(t.classList.contains('ic')){t.closest('.it').querySelector('.ig').innerHTML=CAT[t.value].map(x=>`<option>${x}</option>`).join('')+'<option>Other or not sure</option>'}
