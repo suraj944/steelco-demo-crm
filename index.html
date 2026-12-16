@@ -244,13 +244,14 @@ dialog::backdrop{background:rgba(10,12,14,.55)}
 .dd{display:flex;align-items:center;gap:10px}.dd input{flex:1 1 auto}.ddt{font-size:13px;color:var(--mut);font-weight:500;white-space:nowrap}
 
 /* Navy corporate theme */
-.top{background:light-dark(#fff,#0b1426);color:var(--ink);border-bottom:1px solid var(--ln)}
-.gs{background:light-dark(#f1f5f9,#14213b);border-color:light-dark(#e2e8f0,#26344f);color:var(--ink)}.gs::placeholder{color:#64748b}
-.brand small,.today{color:var(--mut)}.demo{color:var(--mut);border-color:var(--ln)}.wst{color:var(--mut)}
+.top{background:#0f1f3d;color:#fff;border-bottom:1px solid #0f1f3d}
+.gs{background:#1c2f57;border-color:#24396a;color:#fff}.gs::placeholder{color:#a5b4d4}
+.brand small,.today{color:#a5b4d4}.demo{color:#c7d2fe;border-color:#24396a}.wst{color:#c7d2fe}
 .usr{background:#2563eb}.usr:focus-visible{outline-color:#2563eb}
-nav{background:var(--nv);border-color:var(--nv)}
-nav a{color:#c7d2fe}nav .grp,nav .note{color:#7c8db5}
-nav a.on,nav a:hover{background:var(--nv2);color:#fff;box-shadow:inset 3px 0 0 #60a5fa}nav a:hover{box-shadow:none}nav a.on:hover{box-shadow:inset 3px 0 0 #60a5fa}
+nav{background:var(--pn);border-color:var(--ln)}
+nav a{color:light-dark(#334155,#cbd5e1)}nav .grp,nav .note{color:light-dark(#94a3b8,#64748b)}
+nav a:hover{background:var(--pn2);color:var(--ink);box-shadow:none}
+nav a.on,nav a.on:hover{background:light-dark(#eff6ff,#172a4f);color:light-dark(#1d4ed8,#93c5fd);box-shadow:inset 3px 0 0 #2563eb}
 nav a .ct{background:#3b82f6}nav a .ct.nw{background:#16a34a}
 .kpi.hot b{color:#93c5fd}.kpi.hot span{color:#a5b4d4}
 .queue .qi{background:#172a4f;border-color:#24396a}.queue .tag,.queue .P3{background:#24396a}.queue .tag.rep{background:#1e3a8a;color:#bfdbfe}
@@ -262,15 +263,15 @@ nav a .ct{background:#3b82f6}nav a .ct.nw{background:#16a34a}
 .tag.nw{background:light-dark(#f3e8ff,#2e1f47);color:light-dark(#7c3aed,#c4b5fd)}.queue .tag.nw{background:#2e1f47;color:#c4b5fd}
 .sth{display:block;font-size:12.5px;font-weight:400;color:var(--mut);margin-top:4px}
 /* Collapsible sidebar */
-.mtg{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--ln);border-radius:9px;background:transparent;color:var(--ink);flex:none}
-.mtg:hover{background:var(--pn2)}
+.mtg{display:grid;place-items:center;width:38px;height:38px;border:1px solid #24396a;border-radius:9px;background:transparent;color:#fff;flex:none}
+.mtg:hover{background:#1c2f57}
 @media(max-width:900px){.mtg{display:none}}
 @media(min-width:901px){
 .shell{transition:grid-template-columns .2s ease}
 body.nc .shell{grid-template-columns:68px minmax(0,1fr)}
 body.nc nav{padding:12px 8px}
 body.nc nav .nl,body.nc nav .note{display:none}
-body.nc nav .grp{font-size:0;padding:0;height:1px;background:#24396a;margin:10px 8px}body.nc nav .grp:first-child{display:none}
+body.nc nav .grp{font-size:0;padding:0;height:1px;background:var(--ln);margin:10px 8px}body.nc nav .grp:first-child{display:none}
 body.nc nav a{justify-content:center;padding:10px 0;position:relative;gap:0}
 body.nc nav a .ct{position:absolute;top:2px;right:4px;margin:0;font-size:10px;padding:0 5px;line-height:16px}
 body.nc nav a .ct.nw{right:auto;left:4px}
