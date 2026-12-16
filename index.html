@@ -235,6 +235,9 @@ dialog::backdrop{background:rgba(10,12,14,.55)}
 .qcm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:13px}.qcm>span{color:var(--mut);font-weight:600}.qcm .chip{cursor:pointer}
 .ol.sub li>span.rqb{flex:none}.rqb{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.card.rq{margin-bottom:16px;border-color:light-dark(#9fd8b4,#24573b)}
 .sum2{background:var(--pn2);border-radius:10px;padding:12px 14px;white-space:pre-wrap;font-size:14px;max-height:42vh;overflow:auto}.cfs{margin-top:10px;font-size:14px;padding:8px 12px;border-radius:8px;background:var(--pn2)}.cfs.ok{background:var(--okbg);color:var(--ok)}
+.flow{display:flex;align-items:center;gap:8px;margin:0 0 14px;flex-wrap:wrap}.fs{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:8px 14px 8px 10px;flex:1 1 180px}.fs .fn{width:26px;height:26px;border-radius:50%;background:var(--pn2);display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}.fs b{display:block;font-size:14px}.fs small{color:var(--mut);font-size:12px}.fs.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}.fs.on .fn{background:var(--red);color:#fff}.fa{color:var(--mut)}
+.pdx{border:1px solid var(--ln);border-radius:10px;padding:10px 12px;margin-bottom:14px}.pdx summary{cursor:pointer;font-weight:600;font-size:14px}.pdx[open] summary{margin-bottom:10px}
+@media(max-width:700px){.fa{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -453,8 +456,9 @@ const fill=(txt,c,e)=>{const last=c.o[0];const v={contact:c.ct.split(' ')[0],com
 /* ---------- views ---------- */
 const NAV=[
  ['dashboard','Dashboard','<path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/>'],
- ['enquiries','Priority queue','<path d="M3 6h18M3 12h12M3 18h7"/>'],
+ ['enquiries','Leads','<path d="M3 6h18M3 12h12M3 18h7"/>'],
  ['followups','Follow-ups','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
+ ['deals','Deals done','<path d="M4 12l5 5L20 6"/><path d="M3 20h18"/>'],
  ['email','Email automation','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'],
  ['whatsapp','WhatsApp Business','<path d="M4 20l1.5-4A8 8 0 1 1 9 19.5z"/>'],
  ['form','Requirement form','<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'],
@@ -507,7 +511,7 @@ function vEnq(){
  const qc=q.trim()?C.filter(c=>qMatch(custHay(c),q)):[];
  if(q.trim())l=l.filter(e=>qMatch([e.id,e.item,e.qty,e.src,e.st,custHay(cust(e.c))].join(' ').toLowerCase(),q));
  l=ranked(l);
- return`<div class="head"><div><h1>Priority queue</h1><p>Every enquiry gets a priority score. Previous buyers (customers who already bought) are lifted to the top, then high-value and overdue items follow.</p></div><div class="act"><button class="btn p" data-a="newenq">New enquiry</button></div></div>
+ return`${flowBar('enquiries')}<div class="head"><div><h1>Leads</h1><p>Every enquiry gets a priority score. Previous buyers (customers who already bought) are lifted to the top, then high-value and overdue items follow.</p></div><div class="act"><button class="btn p" data-a="newenq">New enquiry</button></div></div>
  <div class="tools"><input type="search" id="q" placeholder="Search name, company, phone, grade or RFQ no." value="${esc(q)}" aria-label="Search enquiries">
  <div class="seg" role="group" aria-label="Filter">${[['all','All'],['rep','Previous buyers'],['new','New customers'],['pend','Requirement pending'],['Negotiation','Negotiation']].map(([k,n])=>`<button data-a="fil" data-k="${k}" class="${fil===k?'on':''}">${n}</button>`).join('')}</div>
  <label class="sw"><input type="checkbox" id="rf" ${repFirst?'checked':''}>Previous buyers first</label></div>
@@ -524,7 +528,7 @@ function vFu(){
  const srt=l=>l.sort((a,b)=>(cust(b.c).o.length>0)-(cust(a.c).o.length>0)||a.due-b.due);
  const g=[['Overdue',srt(FV().filter(f=>f.due<0)),'red'],['Today',srt(FV().filter(f=>f.due===0)),''],['Upcoming',srt(FV().filter(f=>f.due>0)),'']];
  const card=f=>{const c=cust(f.c);return`<div class="task ${c.o.length?'rp':''} ${f.done?'dn':''}"><div class="t1">${icoT(f.t)}<b>${esc(c.co)}</b></div><div>${tierTag(c)}<span class="tag ${f.due<0?'rep':''}">${rel(f.due)} · ${fd(day(f.due))}</span>${f.e?`<span class="tag">${esc(f.e)}</span>`:''}</div><p>${esc(f.note)}</p>${f.done?'<p>Completed</p>':`<div class="ab">${f.e&&E.some(x=>x.id===f.e&&x.item&&!['PO received','Lost'].includes(x.st))?`<button class="btn s" data-a="deal" data-e="${f.e}">Update deal</button>`:''}<button class="btn s k" data-a="done" data-id="${f.id}">Mark done</button><button class="btn s" data-a="snooze" data-id="${f.id}">Snooze 1 day</button>${f.t==='WhatsApp'?`<button class="btn s" data-a="chat" data-id="${c.id}">Open chat</button>`:f.t==='Email'?`<button class="btn s" data-a="mail" data-id="${c.id}" data-e="${f.e||''}">Write email</button>`:`<button class="btn s" data-a="logcall" data-id="${f.id}">Log call</button>`}</div>`}</div>`};
- return`<div class="head"><div><h1>Follow-ups and reminders</h1><p>Every quote gets a follow-up automatically. Repeat buyers are marked in red and listed first in each column.</p></div><div class="act"><button class="btn p" data-a="newfu">Add reminder</button></div></div>
+ return`${flowBar('followups')}<div class="head"><div><h1>Follow-ups and reminders</h1><p>Every quote gets a follow-up automatically. Repeat buyers are marked in red and listed first in each column.</p></div><div class="act"><button class="btn p" data-a="newfu">Add reminder</button></div></div>
  ${reqCard()}
  <div class="fu">${g.map(([n,l,cl])=>`<section class="fl"><h2>${n} <span class="cnt ${cl&&l.filter(f=>!f.done).length?'red':''}">${l.filter(f=>!f.done).length}</span></h2>${l.map(card).join('')||'<p class="sm">Nothing here.</p>'}</section>`).join('')}</div>`}
 
@@ -721,6 +725,7 @@ const applyDb=j=>{
  F=(j.FollowUps||[]).filter(r=>+r.followup_id&&ids.has(+r.customer_id)).map(r=>({id:+r.followup_id,c:+r.customer_id,e:r.enquiry_id?String(r.enquiry_id):null,t:String(r.channel||'Call'),due:off(r.due_date),note:String(r.note||''),done:String(r.status)==='Done',acc:String(r.status)==='Accepted'}));
  for(let i=CH.length-1;i>=0;i--)if(!ids.has(CH[i].c))CH.splice(i,1);
  for(let i=FS.length-1;i>=0;i--)if(!ids.has(FS[i].c))FS.splice(i,1);
+ dealsSheet=Array.isArray(j.Deals);for(const k in DL)delete DL[k];if(dealsSheet)j.Deals.filter(r=>r.enquiry_id).forEach(r=>{DL[String(r.enquiry_id)]=fromRow(r)});else loadLocalDeals();
  const subs=j.FormSubmissions||[];SUB.length=0;
  [...subs].reverse().forEach(r=>{const at=String(r.submitted_at||''),o=off(at);const _it=(()=>{try{return JSON.parse(r.items_json||'[]')}catch(x){return[]}})(),_rq=_it.map(i=>`${i.g} ${String(i.f).toLowerCase()}${i.s?' '+i.s:''}`).join(' + ')+(r.certificates?', '+r.certificates:''),_used=SUB.map(x=>x.e);const en=E.find(e=>e.item===_rq&&!_used.includes(e.id)&&cust(e.c).co.toLowerCase()===String(r.company||'').toLowerCase())||E.find(e=>!_used.includes(e.id)&&cust(e.c).co.toLowerCase()===String(r.company||'').toLowerCase()&&e.src==='WhatsApp form');SUB.push({co:String(r.company||''),name:String(r.name||''),item:String(r.products||'').split('; ').join('\n'),when:String(r.needed_by||''),city:String(r.delivery_to||''),t:o===0?'Today '+at.slice(11,16):o===-1?'Yesterday':fd(day(o)),e:en?en.id:''})});
  subs.forEach(r=>{const c=C.find(x=>x.co.toLowerCase()===String(r.company||'').toLowerCase());if(!c)return;const at=String(r.submitted_at||''),o=off(at),t=o===0?at.slice(11,16)||'Today':o===-1?'Yesterday':fd(day(o));const f=FS.find(x=>x.c===c.id);if(f){f.st='Submitted';f.t=t}else FS.unshift({c:c.id,st:'Submitted',t})});
@@ -744,6 +749,48 @@ function vSheet(){
   <li>Copy the Web app URL (it ends in <code>/exec</code>) and paste it here:
    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><input id="dburl" style="flex:1 1 320px;min-height:40px" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(DB)}"><button class="btn p" data-a="dbcon">Connect sheet</button></div></li></ol>
   <p class="cp" style="margin-top:10px">Demo note: anyone who has the Web app URL can read and add rows, so use it only with demo data.</p></div>`}
+/* ---------- deals done and payments ---------- */
+const DL={};let dealsSheet=false;
+const DKEY='scrm-deals';
+const PMODES=['Bank transfer (NEFT)','Bank transfer (RTGS)','UPI','Cheque','Letter of credit','Cash'];
+const fromRow=r=>({id:String(r.enquiry_id),c:+r.customer_id||0,co:String(r.company||''),mat:String(r.material||''),qty:String(r.quantity||''),rate:String(r.rate||''),val:+r.deal_value_lakh||0,del:String(r.delivery||''),terms:String(r.payment_terms||''),mode:String(r.payment_mode||''),rec:+r.received_lakh||0,due:String(r.due_date||'').slice(0,10),inv:String(r.invoice_no||''),closed:String(r.closed_on||'').slice(0,10),note:String(r.note||''),last:String(r.last_payment||'')});
+const toRow=d=>({enquiry_id:d.id,customer_id:d.c,company:d.co,material:d.mat,quantity:d.qty,rate:d.rate,deal_value_lakh:d.val,delivery:d.del,payment_terms:d.terms,payment_mode:d.mode,received_lakh:d.rec,payment_status:payStatus(d),due_date:d.due,invoice_no:d.inv,closed_on:d.closed,note:d.note,last_payment:d.last});
+const payStatus=d=>d.val>0&&d.rec>=d.val-0.001?'Paid':d.due&&off(d.due)<0?'Overdue':d.rec>0?'Partly paid':'Unpaid';
+const bal=d=>Math.max(0,Math.round((d.val-d.rec)*100)/100);
+const loadLocalDeals=()=>{try{for(const d of JSON.parse(localStorage.getItem(DKEY)||'[]'))if(d&&d.id&&!DL[d.id])DL[d.id]=d}catch(x){}};
+const saveDealRec=d=>{DL[d.id]=d;
+ if(live()&&dealsSheet)return dbSend({action:'saveDeal',deal:toRow(d),log:`Deal ${d.id} (${d.co}) ${payStatus(d).toLowerCase()}: received ${L(d.rec)} of ${L(d.val)}`});
+ try{const a=JSON.parse(localStorage.getItem(DKEY)||'[]').filter(x=>x.id!==d.id);a.push(d);localStorage.setItem(DKEY,JSON.stringify(a))}catch(x){}return Promise.resolve(null)};
+const dealFromE=e=>{const c=cust(e.c),[qq,rr]=splitQ(e.qty),x=DEAL[e.id]||{};return{id:e.id,c:c.id,co:c.co,mat:e.item,qty:qq,rate:rr,val:e.v||0,del:x.del||'',terms:x.pay||'',mode:'',rec:0,due:'',inv:'',closed:ds(0),note:x.note||'',last:''}};
+const flowBar=v=>{const st=[['enquiries','1','Leads',open().length+' open'],['followups','2','Follow-ups',(FV().filter(f=>!f.done).length)+' open'+(REQ().length?` · ${REQ().length} new`:'')],['deals','3','Deals done',dealList().length+' deals']];
+ return`<div class="flow">${st.map(([k,n,t,c],i)=>`${i?'<span class="fa" aria-hidden="true">→</span>':''}<a href="#${k}" class="fs ${k===v?'on':''}"><span class="fn">${n}</span><span><b>${t}</b><small>${c}</small></span></a>`).join('')}</div>`};
+const dealList=()=>{const l=Object.values(DL).filter(d=>E.some(e=>e.id===d.id)||d.co);E.filter(e=>e.st==='PO received'&&!DL[e.id]).forEach(e=>l.push({...dealFromE(e),missing:true}));return l.sort((a,b)=>(b.closed||'').localeCompare(a.closed||''))};
+let dfil='all';
+function vDeals(){const all=dealList(),l=all.filter(d=>dfil==='all'||(d.missing?dfil==='Unpaid':payStatus(d)===dfil));
+ const tv=all.reduce((a,d)=>a+d.val,0),tr=all.reduce((a,d)=>a+(d.missing?0:d.rec),0);
+ const pc={Paid:'ok',['Partly paid']:'amb',Unpaid:'',Overdue:'rep'};
+ return`${flowBar('deals')}<div class="head"><div><h1>Deals done</h1><p>Every confirmed order with its agreed rate, delivery and payment. Record each payment as it comes in, and the balance and status update in the Google Sheet.</p></div></div>
+ <div class="kpis" style="margin-bottom:14px"><div class="kpi"><span>Deals closed</span><b>${all.length}</b></div><div class="kpi"><span>Total deal value</span><b>${L(tv)}</b></div><div class="kpi"><span>Payment received</span><b style="color:var(--ok)">${L(tr)}</b></div><div class="kpi"><span>Outstanding</span><b style="color:var(--red)">${L(Math.max(0,tv-tr))}</b><span>${all.filter(d=>!d.missing&&payStatus(d)==='Overdue').length} overdue</span></div></div>
+ <div class="tools"><div class="seg" role="group" aria-label="Payment filter">${[['all','All'],['Unpaid','Unpaid'],['Partly paid','Partly paid'],['Overdue','Overdue'],['Paid','Paid']].map(([k,n])=>`<button data-a="dfil" data-k="${k}" class="${dfil===k?'on':''}">${n}</button>`).join('')}</div>${live()&&!dealsSheet?'<span class="tag amb">Saved in this browser. Update the sheet script to save deals in Google Sheet.</span>':''}</div>
+ <div class="tw"><table class="stack"><thead><tr><th>Customer</th><th>Order</th><th class="num">Value</th><th class="num">Received</th><th class="num">Balance</th><th>Payment</th><th></th></tr></thead><tbody>
+ ${l.map(d=>{const c=C.find(x=>x.id===d.c)||{co:d.co,o:[]},ps=d.missing?'':payStatus(d);return`<tr><td><div class="co">${esc(d.co)}</div>${c.id?tierTag(c):''}<div class="sm">Closed ${d.closed?fd(day(off(d.closed))):'–'}${d.inv?' · '+esc(d.inv):''}</div></td>
+ <td>${esc(d.mat)}<div class="sm">${esc(d.id)} · ${esc(d.qty)}${d.rate?' @ '+esc(d.rate):''}</div>${d.del?`<div class="sm">Delivery: ${esc(d.del)}</div>`:''}</td>
+ <td class="num">${L(d.val)}</td><td class="num">${d.missing?'–':L(d.rec)}</td><td class="num"><b>${d.missing?'–':L(bal(d))}</b></td>
+ <td>${d.missing?'<span class="tag amb">Payment details not added</span>':`<span class="tag ${pc[ps]}">${ps}</span>${d.terms?`<div class="sm">${esc(d.terms)}</div>`:''}${d.mode?`<div class="sm">${esc(d.mode)}</div>`:''}${ps!=='Paid'&&d.due?`<div class="sm">Due ${fd(day(off(d.due)))}</div>`:''}${d.last?`<div class="sm">Last: ${esc(d.last)}</div>`:''}`}</td>
+ <td><div class="rqb">${d.missing?`<button class="btn s p" data-a="payd" data-e="${esc(d.id)}">Add payment details</button>`:`${ps!=='Paid'?`<button class="btn s k" data-a="payr" data-e="${esc(d.id)}">Record payment</button>`:''}<button class="btn s" data-a="payd" data-e="${esc(d.id)}">Edit</button>${E.some(e=>e.id===d.id)?`<button class="btn s" data-a="conf" data-e="${esc(d.id)}">Confirmation</button>`:''}`}</div></td></tr>`}).join('')||'<tr><td colspan="7">No deals here yet. Close a deal from Leads or Follow-ups with "Deal done".</td></tr>'}
+ </tbody></table></div><p class="foot">Amounts in ₹ lakh. Sample data for the demo.</p>`}
+const payFields=d=>`<div class="row2"><label class="f">Payment terms<input id="pd_t" maxlength="100" value="${esc(d.terms)}" placeholder="e.g. 30% advance, balance before dispatch"></label><label class="f">Payment mode<select id="pd_m"><option value="">Not decided</option>${PMODES.map(m=>`<option ${m===d.mode?'selected':''}>${m}</option>`).join('')}</select></label></div>
+ <div class="row2"><label class="f">Received so far (₹ lakh)<input id="pd_r" type="number" min="0" step="0.01" value="${d.rec||0}"></label><label class="f">Balance due by<input id="pd_d" type="date" value="${esc(d.due)}"></label></div>
+ <div class="row2"><label class="f">Invoice no.<input id="pd_i" maxlength="40" value="${esc(d.inv)}" placeholder="e.g. INV-2026-1201"></label><label class="f">Deal value (₹ lakh)<input id="pd_v" type="number" min="0" step="0.01" value="${d.val||0}"></label></div>`;
+const readPay=d=>{d.terms=$('#pd_t').value.trim();d.mode=$('#pd_m').value;d.rec=Math.max(0,+$('#pd_r').value||0);d.due=$('#pd_d').value;d.inv=$('#pd_i').value.trim();d.val=Math.max(0,+$('#pd_v').value||0);return d};
+function payD(eid){const e=E.find(x=>x.id===eid),d={...(DL[eid]||(e?dealFromE(e):{}))};delete d.missing;
+ openD(`Payment details · ${esc(eid)}`,`<form id="pdf"><input type="hidden" id="pd_e" value="${esc(eid)}"><p style="margin:0 0 12px;font-size:14px"><b>${esc(d.co)}</b> · ${esc(d.mat)}<br><span style="color:var(--mut)">${esc(d.qty)}${d.rate?' @ '+esc(d.rate):''}</span></p>${payFields(d)}
+ <label class="f">Note<input id="pd_n" maxlength="300" value="${esc(d.note)}"></label><button class="btn p" style="width:100%">Save payment details</button></form>`)}
+function payR(eid){const d=DL[eid];if(!d)return;
+ openD(`Record payment · ${esc(eid)}`,`<form id="rpf"><input type="hidden" id="rp_e" value="${esc(eid)}"><p style="margin:0 0 12px;font-size:14px"><b>${esc(d.co)}</b><br>Deal value ${L(d.val)} · received ${L(d.rec)} · <b>balance ${L(bal(d))}</b></p>
+ <div class="row2"><label class="f">Amount received (₹ lakh)<input id="rp_a" type="number" min="0.01" step="0.01" required value="${bal(d)}"></label><label class="f">Date<input id="rp_d" type="date" value="${ds(0)}"></label></div>
+ <div class="row2"><label class="f">Mode<select id="rp_m">${PMODES.map(m=>`<option ${m===d.mode?'selected':''}>${m}</option>`).join('')}</select></label><label class="f">Reference (UTR, cheque no.)<input id="rp_r" maxlength="40"></label></div>
+ <button class="btn p" style="width:100%">Save payment</button></form>`)}
 /* ---------- deal update after a call, deal done and confirmation ---------- */
 const bookPO=(e,quiet)=>{const c=cust(e.c),first=!c.o.length;e.st='PO received';
  if(!c.o.some(o=>o[1].includes('('+e.id+')'))){const pr=`${(e.item||'Order')} (${e.id})`;c.o.push([1,pr,e.v||0]);c.o.sort((a,b)=>a[0]-b[0]);dbSend({action:'addCustomer',customer:cRow(c),orders:[{order_date:ds(0),product:pr,value_lakh:e.v||0}],log:`Order booked for ${c.co} from ${e.id}`},true)}
@@ -757,6 +804,9 @@ function dealD(eid){const e=E.find(x=>x.id===eid);if(!e)return;const c=cust(e.c)
  <div class="row2"><label class="f">Quantity<input id="dl_q" maxlength="80" value="${esc(qq)}" placeholder="e.g. 4 MT"></label><label class="f">Agreed rate<input id="dl_r" maxlength="60" value="${esc(rr)}" placeholder="e.g. ₹1,850 per kg"></label></div>
  <div class="row2"><label class="f">Final deal value (₹ lakh)<input id="dl_v" type="number" min="0" step="0.1" value="${e.v||0}"></label><label class="f">Delivery<input id="dl_d" maxlength="80" value="${esc(x.del||'')}" placeholder="e.g. 10 days, ex-works Mumbai"></label></div>
  <label class="f">Payment terms<input id="dl_p" maxlength="100" value="${esc(x.pay||'')}" placeholder="e.g. 30% advance, balance before dispatch"></label>
+ <details class="pdx"><summary>Payment details (fill when closing the deal)</summary>
+ <div class="row2"><label class="f">Payment mode<select id="dl_m"><option value="">Not decided</option>${PMODES.map(m=>`<option ${m===x.mode?'selected':''}>${m}</option>`).join('')}</select></label><label class="f">Advance received (₹ lakh)<input id="dl_a" type="number" min="0" step="0.01" value="${x.adv||0}"></label></div>
+ <div class="row2"><label class="f">Balance due by<input id="dl_bd" type="date" value="${esc(x.due||'')}"></label><label class="f">Invoice no.<input id="dl_inv" maxlength="40" value="${esc(x.inv||'')}" placeholder="e.g. INV-2026-1201"></label></div></details>
  <label class="f">Call note<input id="dl_n" maxlength="300" value="${esc(x.note||'')}" placeholder="What was agreed on the call"></label>
  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" value="save" style="flex:1 1 160px">Save changes</button><button class="btn p" value="done" style="flex:1 1 220px">Save and mark deal done</button></div></form>`)}
 const confMsg=(e,x)=>{const c=cust(e.c),[qq,rr]=splitQ(e.qty);return`Dear ${c.ct.split(' ')[0]},
@@ -766,7 +816,7 @@ Thank you for your order. We confirm the following for ${c.co}:
 Order ref: ${e.id}
 Material: ${e.item}
 Quantity: ${qq||'as discussed'}${rr?`\nRate: ${rr}`:''}
-Order value: ${L(e.v||0)}${x.del?`\nDelivery: ${x.del}`:''}${x.pay?`\nPayment terms: ${x.pay}`:''}
+Order value: ${L(e.v||0)}${x.del?`\nDelivery: ${x.del}`:''}${x.pay?`\nPayment terms: ${x.pay}`:''}${x.adv?`\nAdvance received: ${L(x.adv)}${x.mode?' by '+x.mode:''}\nBalance: ${L(Math.max(0,(e.v||0)-x.adv))}${x.due?' due by '+fd(day(off(x.due))):''}`:''}${x.inv?`\nInvoice: ${x.inv}`:''}
 
 Material will be supplied with EN 10204 3.1 mill test certificates. We will share dispatch details and tracking on WhatsApp.
 
@@ -778,7 +828,7 @@ function confD(e,x,first){const c=cust(e.c),msg=confMsg(e,x),subj=`Order confirm
  <div class="sum2">${esc(msg)}</div>
  <div id="cf_st" class="cfs" ${live()&&em?'':'hidden'}>Sending the email automatically…</div>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${ph.length>=8?`<a class="btn k" style="flex:1 1 180px" target="_blank" rel="noopener" href="${esc(wa(ph,msg))}">Send on WhatsApp</a>`:''}${em?`<a class="btn" style="flex:1 1 180px" href="${esc(`mailto:${em}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`)}">Open in my email</a>`:''}</div>
- <p class="cp" style="margin-top:10px">WhatsApp opens with this message ready for ${esc(c.ph)}, so you only press Send. Fully automatic WhatsApp sending needs the Business API on the Connections page.</p>`);
+ <a class="btn" style="width:100%;margin-top:8px" href="#deals" onclick="document.getElementById('dlg').close()">Go to Deals done</a><p class="cp" style="margin-top:10px">WhatsApp opens with this message ready for ${esc(c.ph)}, so you only press Send. Fully automatic WhatsApp sending needs the Business API on the Connections page.</p>`);
  if(live()&&em)dbPost({action:'sendMail',to:em,subject:subj,body:msg,log:`Order confirmation ${e.id} emailed to ${c.co}`}).then(()=>{const s=$('#cf_st');if(s){s.className='cfs ok';s.textContent=`Email sent automatically to ${em}.`}}).catch(()=>{const s=$('#cf_st');if(s){s.className='cfs';s.textContent='Automatic email is not switched on in the sheet script yet, so use "Open in my email".'}})}
 function vConn(){
  const st=waOn()?(waMode==='api'?`Connected through ${esc(api.prov)} (Business API, demo setup)`:`Connected in quick mode to +${esc(waNum)}`):'Not connected yet';
@@ -802,7 +852,7 @@ function vConn(){
  <div class="card" style="margin-top:16px"><h2>What the client needs for the Business API</h2><div class="steps" style="margin-top:12px">${[['1','Meta Business account, verified with GST or company documents'],['2','A phone number that is not already on a WhatsApp app'],['3','Sign up with a provider and connect the number'],['4','Get message templates approved (quote nudge, requirement form, dispatch update)'],['5','Paste the keys here and go live']].map(([n,t])=>`<div class="step"><div class="dot"><span class="ico">${n}</span></div><div class="bx">${t}</div></div>`).join('')}</div></div>`}
 const drawQR=()=>{const el=$('#qr');if(!el)return;el.innerHTML='';try{new QRCode(el,{text:flink(null),width:132,height:132,correctLevel:QRCode.CorrectLevel.M})}catch(x){el.textContent='QR unavailable offline'}};
 /* ---------- router ---------- */
-const V={dashboard:vDash,enquiries:vEnq,followups:vFu,email:vMail,whatsapp:vWa,form:vForm,connect:vConn,customers:vCust};
+const V={deals:vDeals,dashboard:vDash,enquiries:vEnq,followups:vFu,email:vMail,whatsapp:vWa,form:vForm,connect:vConn,customers:vCust};
 function render(){dbPaint();const w=$('#wst');w.className='wst'+(waOn()?' on':'');w.textContent=waOn()?(waMode==='api'?'WhatsApp API connected':'WhatsApp connected'):'WhatsApp not connected';let v=location.hash.slice(1);if(!V[v])v='dashboard';renderNav(v);$('#view').innerHTML=`<div class="crumb">Sales CRM / ${NAV.find(x=>x[0]===v)[1]}</div>`+V[v]();if(v==='whatsapp'){const m=$('#msgs');m.scrollTop=m.scrollHeight}if(v==='form')drawQR();if(v==='customers'&&unseen().length){markSeen();renderNav(v)}}
 const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
@@ -848,6 +898,10 @@ document.addEventListener('click',ev=>{
   dbSend({action:'update',sheet:'FollowUps',id:fu.id,patch:{status:'Done'}});dbSend({action:'update',sheet:'Enquiries',id:eid,patch:{stage:'Lost'},log:`Request ${eid} from ${co} rejected`},true);
   log(`Request ${eid} from ${co} rejected`);if(dlg.open)dlg.close();toast(`Request from ${co} rejected. ${eid} moved to Lost.`);render()}
  else if(a==='deal'){dealD(b.dataset.e)}
+ else if(a==='dfil'){dfil=b.dataset.k;render()}
+ else if(a==='payd'){payD(b.dataset.e)}
+ else if(a==='payr'){payR(b.dataset.e)}
+ else if(a==='conf'){const e=E.find(x=>x.id===b.dataset.e),d=DL[b.dataset.e];if(e)confD(e,{...(DEAL[e.id]||{}),del:d&&d.del,pay:d&&d.terms,mode:d&&d.mode,adv:d&&d.rec,due:d&&d.due,inv:d&&d.inv},false)}
  else if(a==='done'){const f=F.find(x=>x.id===id);f.done=true;log(`Follow-up done: ${cust(f.c).co}`);dbSend({action:'update',sheet:'FollowUps',id:f.id,patch:{status:'Done'},log:`Follow-up done: ${cust(f.c).co}`});toast('Marked done. Next step scheduled by the sequence.');render()}
  else if(a==='snooze'){const f=F.find(x=>x.id===id);f.due++;dbSend({action:'update',sheet:'FollowUps',id:f.id,patch:{due_date:ds(f.due)}});toast('Snoozed by one day.');render()}
  else if(a==='logcall'){const f=F.find(x=>x.id===id);f.done=true;log(`Call logged with ${cust(f.c).co}`);dbSend({action:'update',sheet:'FollowUps',id:f.id,patch:{status:'Done',note:f.note+' (call logged)'},log:`Call logged with ${cust(f.c).co}`});toast('Call logged and added to the customer timeline.');render()}
@@ -902,6 +956,11 @@ document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target;
   o.sort((a,b)=>a[0]-b[0]);
   const c=newCust({co,ct:$('#ac_ct').value.trim(),ph,em,city:$('#ac_city').value.trim(),cn:$('#ac_cn').value,ind:$('#ac_ind').value,own:$('#ac_own').value,o});if(live())dbSend({action:'addCustomer',customer:cRow(c),orders:oRows(c.o),log:`${co} added as ${o.length?'previous buyer':'new customer'}`},true);else saveCust(c);
   log(`${co} added as ${o.length?'previous buyer':'new customer'}`);dlg.close();toast(`${co} added as ${o.length?`previous buyer (bought ${o.length}×)`:'new customer'}.`);cf='all';pf='';go('customers')}
+ else if(f.id==='pdf'){const eid=$('#pd_e').value,e=E.find(x=>x.id===eid);const d=readPay({...(DL[eid]||(e?dealFromE(e):{id:eid}))});delete d.missing;d.note=$('#pd_n').value.trim();
+  saveDealRec(d);dlg.close();toast(`Payment details saved for ${d.co}: ${payStatus(d)}, balance ${L(bal(d))}.`);render()}
+ else if(f.id==='rpf'){const eid=$('#rp_e').value,d={...DL[eid]};const amt=Math.max(0,+$('#rp_a').value||0),dt=$('#rp_d').value||ds(0),m=$('#rp_m').value,ref=$('#rp_r').value.trim();
+  d.rec=Math.round((d.rec+amt)*100)/100;d.mode=m;d.last=`${dt} · ${L(amt)} · ${m}${ref?' · '+ref:''}`;saveDealRec(d);log(`Payment ${L(amt)} received from ${d.co}`);dlg.close();
+  toast(payStatus(d)==='Paid'?`Fully paid. ${d.co} has cleared ${L(d.val)}.`:`Payment saved. Balance for ${d.co}: ${L(bal(d))}.`);render()}
  else if(f.id==='raf'){const eid=$('#ra_e').value,fu=reqOfE(eid),e=E.find(x=>x.id===eid);if(!fu)return;const d=+$('#ra_d').value,note=$('#ra_n').value.trim()||fu.note,co=cust(fu.c).co;
   fu.acc=true;fu.due=d;fu.note=note;if(e)e.fu=d;
   if(e)dbSend({action:'update',sheet:'Enquiries',id:eid,patch:{next_followup:ds(d)}});
@@ -909,12 +968,12 @@ document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target;
   log(`Request ${eid} from ${co} accepted`);dlg.close();toast(`Request accepted. Follow-up for ${co} added ${rel(d).toLowerCase()}.`);go('followups')}
  else if(f.id==='dlf'){const eid=$('#dl_e').value,e=E.find(x=>x.id===eid);if(!e)return;const isDone=(ev.submitter&&ev.submitter.value)==='done';
   const item=$('#dl_i').value.trim()||e.item,qq=$('#dl_q').value.trim(),rr=$('#dl_r').value.trim(),v=Math.max(0,+$('#dl_v').value||0);
-  const x=DEAL[eid]={del:$('#dl_d').value.trim(),pay:$('#dl_p').value.trim(),note:$('#dl_n').value.trim()};
+  const x=DEAL[eid]={del:$('#dl_d').value.trim(),pay:$('#dl_p').value.trim(),note:$('#dl_n').value.trim(),mode:$('#dl_m').value,adv:Math.max(0,+$('#dl_a').value||0),due:$('#dl_bd').value,inv:$('#dl_inv').value.trim()};
   const old=`${e.qty} ${L(e.v||0)}`;e.item=item;e.qty=qq+(rr?' @ '+rr:'');e.v=v;const co=cust(e.c).co;
   const lg=`Deal ${eid} (${co}) updated after call: ${e.qty}, ${L(v)}${x.del?', delivery '+x.del:''}${x.pay?', '+x.pay:''}${x.note?'. Note: '+x.note:''}`;
   dbSend({action:'update',sheet:'Enquiries',id:eid,patch:{requirement:item,quantity:e.qty,value_lakh:v},log:lg});
   log(`${eid} updated after call (was ${old})`);
-  if(isDone){dbSend({action:'update',sheet:'Enquiries',id:eid,patch:{stage:'PO received'}});const first=bookPO(e,true);render();confD(e,x,first)}
+  if(isDone){dbSend({action:'update',sheet:'Enquiries',id:eid,patch:{stage:'PO received'}});const first=bookPO(e,true);const dr=dealFromE(e);Object.assign(dr,{mode:x.mode,rec:x.adv,due:x.due,inv:x.inv,last:x.adv?`${ds(0)} · ${L(x.adv)} advance${x.mode?' · '+x.mode:''}`:''});saveDealRec(dr);render();confD(e,x,first)}
   else{if(e.st==='New RFQ'||e.st==='Quoted'){e.st='Negotiation';dbSend({action:'update',sheet:'Enquiries',id:eid,patch:{stage:'Negotiation'}})}dlg.close();toast(`${eid} updated: ${e.qty}, ${L(v)}. Moved to Negotiation.`);render()}}
  else if(f.id==='ff'){const r={id:F.length+1,c:+$('#fc').value,e:null,t:$('#ft').value,due:+$('#fd').value,note:$('#fn').value,done:false};F.push(r);dbSend({action:'addFollowup',followup:{customer_id:r.c,company:cust(r.c).co,enquiry_id:'',channel:r.t,due_date:ds(r.due),note:r.note},log:`Reminder added for ${cust(r.c).co}`},true);dlg.close();toast('Reminder saved.');go('followups')}
 });
@@ -924,7 +983,7 @@ const ldStep=(i,st)=>{const e=$('#ld'+i);if(e)e.className=st};
 const ldDone=()=>{const t0=performance.now();return()=>{const w=Math.max(0,900-(performance.now()-t0));setTimeout(()=>{ldStep(3,'ok');setTimeout(()=>{const l=$('#ld');if(!l)return;l.classList.add('out');setTimeout(()=>l.remove(),400)},250)},w)}};
 const ldEnd=ldDone();setTimeout(()=>{if($('#ld'))ldEnd()},20000);ldStep(1,'ok');ldStep(2,'on');
 if(DB){$('#ld2').textContent='Loading live data from Google Sheet';render();dbLoad(true).then(()=>{ldStep(2,'ok');ldStep(3,'on');if(dbState==='error')$('#ld2').textContent='Google Sheet not reachable, showing sample data';const n=importReq();if(n){toast(`${n} new form submission${n>1?'s':''} added to the queue.`);render()}ldEnd()})}
-else{setTimeout(()=>{ldStep(2,'ok');ldStep(3,'on');ldEnd()},350);for(const [i,f] of SAMPLE_FORMS.entries()){addReq(f);SUB[0].t=['Today 10:42','Today 09:15','Yesterday'][2-i]||'Today'}{const fm=F.find(x=>x.e==='RFQ-2446'&&/^Send quotation/.test(x.note));if(fm)fm.acc=true}const n0=importReq();render();if(n0)toast(`${n0} new form submission${n0>1?'s':''} added to the queue.`)}
+else{setTimeout(()=>{ldStep(2,'ok');ldStep(3,'on');ldEnd()},350);for(const [i,f] of SAMPLE_FORMS.entries()){addReq(f);SUB[0].t=['Today 10:42','Today 09:15','Yesterday'][2-i]||'Today'}{const fm=F.find(x=>x.e==='RFQ-2446'&&/^Send quotation/.test(x.note));if(fm)fm.acc=true}DL['RFQ-2428']={id:'RFQ-2428',c:1,co:'Gulf Petrochem Fabricators LLC',mat:'Duplex 2205 fittings, assorted',qty:'1 lot',rate:'As per quote',val:6.9,del:'Dispatched, sea freight to Dubai',terms:'30% advance, balance before dispatch',mode:'Bank transfer (RTGS)',rec:6.9,due:ds(-5),inv:'INV-2026-1187',closed:ds(-12),note:'',last:`${ds(-6)} · ₹6.9 L · RTGS · UTR 4471`};loadLocalDeals();const n0=importReq();render();if(n0)toast(`${n0} new form submission${n0>1?'s':''} added to the queue.`)}
 addEventListener('storage',ev=>{if(ev.key!=='scrm-rfq')return;if(live()){[4000,10000].forEach(t=>setTimeout(()=>{if(!dbBusy)dbLoad(true)},t))}const n=importReq();if(n){toast(`${n} new form submission${n>1?'s':''} added to the queue.`);render()}});
 addEventListener('focus',()=>{const n=importReq();if(n){toast(`${n} new form submission${n>1?'s':''} added to the queue.`);render()}});
 }

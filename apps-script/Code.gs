@@ -4,13 +4,14 @@
  * then Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
  * The CRM website reads everything with GET and writes with POST.
  */
-var TABS = { Customers: 'id', Orders: 'order_id', Enquiries: 'enquiry_id', FollowUps: 'followup_id', FormSubmissions: 'submitted_at', Activity: 'time' };
+var TABS = { Customers: 'id', Orders: 'order_id', Enquiries: 'enquiry_id', FollowUps: 'followup_id', FormSubmissions: 'submitted_at', Activity: 'time', Deals: 'enquiry_id' };
 var TZ = 'Asia/Kolkata';
 var RATE = { 'Stainless steel': 3.2, 'Nickel alloys': 32, 'Special alloys': 22, 'Welding consumables': 14, 'Valves, pipes and fittings': 4 }; // ₹ lakh per MT, rough estimate
 
 function doGet(e) {
   var out = { ok: true, updated: new Date().toISOString() };
   ['Customers', 'Orders', 'Enquiries', 'FollowUps', 'FormSubmissions'].forEach(function (n) { out[n] = readTab(n); });
+  out.Deals = SpreadsheetApp.getActive().getSheetByName('Deals') ? readTab('Deals') : [];
   return json(out);
 }
 
@@ -28,6 +29,7 @@ function doPost(e) {
       case 'update': updateRow(b.sheet, b.id, b.patch || {}); break;
       case 'form': res.result = handleForm(b.form || {}); break;
       case 'sendMail': sendMail(b); break;
+      case 'saveDeal': saveDeal(b.deal || {}); break;
       case 'log': break;
       default: throw new Error('Unknown action');
     }
@@ -134,6 +136,37 @@ function sendMail(b) {
   var known = readTab('Customers').some(function (r) { return String(r.email).toLowerCase() === to; });
   if (!to || !known) throw new Error('Email is not a saved customer email');
   MailApp.sendEmail({ to: to, subject: clean(b.subject, 150), body: clean(b.body, 4000), name: 'Steelco Metal & Alloys (demo)' });
+}
+
+var DEAL_COLS = ['enquiry_id', 'customer_id', 'company', 'material', 'quantity', 'rate', 'deal_value_lakh', 'delivery', 'payment_terms', 'payment_mode', 'received_lakh', 'payment_status', 'due_date', 'invoice_no', 'closed_on', 'note', 'last_payment'];
+var DEAL_NUM = { customer_id: 1, deal_value_lakh: 1, received_lakh: 1 };
+
+function dealsTab() {
+  var ss = SpreadsheetApp.getActive(), s = ss.getSheetByName('Deals');
+  if (!s) {
+    s = ss.insertSheet('Deals');
+    var h = DEAL_COLS.slice(0, 11).concat(['balance_lakh'], DEAL_COLS.slice(11));
+    s.getRange(1, 1, 1, h.length).setValues([h]).setFontWeight('bold');
+    s.getRange(1, 12).setFormula('={"balance_lakh";ARRAYFORMULA(IF(A2:A="","",ROUND(G2:G-K2:K,2)))}');
+    s.setFrozenRows(1);
+  }
+  return s;
+}
+
+// Adds a deal, or updates the one with the same enquiry_id.
+function saveDeal(d) {
+  var id = clean(d.enquiry_id, 20);
+  if (!id) throw new Error('enquiry_id is required');
+  var s = dealsTab(), v = s.getDataRange().getValues(), h = v[0].map(String), row = 0;
+  for (var r = 1; r < v.length; r++) if (String(v[r][0]) === id) { row = r + 1; break; }
+  if (!row) row = lastDataRow(s) + 1;
+  DEAL_COLS.forEach(function (k) {
+    if (!Object.prototype.hasOwnProperty.call(d, k)) return;
+    var ci = h.indexOf(k); if (ci < 0) return;
+    var x = DEAL_NUM[k] ? (Number(d[k]) || 0) : clean(d[k], 500);
+    if (typeof x === 'string' && /^[=+\-@]/.test(x)) x = "'" + x;
+    s.getRange(row, ci + 1).setValue(x);
+  });
 }
 
 function handleForm(f) {
