@@ -74,6 +74,13 @@ main{padding:clamp(16px,2.4vw,32px) clamp(16px,2.4vw,40px);width:100%}
 .phone2{border:8px solid var(--top);border-radius:24px;background:var(--pn);overflow:hidden}.fhd{background:var(--top);color:#fff;display:flex;gap:10px;padding:12px 14px;align-items:center}.fhd small{display:block;color:#aeb6bd;font-size:13px}.rqf{padding:16px}
 .it{border:1px solid var(--ln);border-radius:10px;padding:12px 12px 0;margin-bottom:10px;background:var(--pn2)}
 fieldset.ck{border:1px solid var(--ln);border-radius:8px;margin:0 0 12px;padding:8px 12px;display:grid;gap:2px;font-size:14px}.ck label{display:flex;gap:8px;align-items:center;min-height:36px}.ck legend{font-size:13px;font-weight:600;color:var(--mut)}
+.wst{font-size:13px;color:#d5dbe0;text-decoration:none;display:inline-flex;align-items:center;gap:6px;margin-left:auto}.wst::before{content:"";width:8px;height:8px;border-radius:50%;background:#8d969e}.wst.on::before{background:#3fd17a}
+.top .demo{margin-left:0}
+.wal{display:block;margin-top:6px;font-size:13px;font-weight:600;color:var(--ok)}
+.cst{display:flex;align-items:center;gap:10px;background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:14px 18px;flex-wrap:wrap}.cst .dot{width:10px;height:10px;border-radius:50%;background:#8d969e}.cst.on{border-color:var(--ok)}.cst.on .dot{background:var(--ok)}
+.cp{font-size:14px;color:var(--mut);margin:6px 0 12px}
+.cs{padding-left:20px;margin:0;font-size:14px}.cs li{margin-bottom:12px}
+.qrw{display:flex;gap:14px;align-items:center;margin-top:14px}.qrw p{font-size:13px;color:var(--mut);margin:0}#qr{background:#fff;padding:8px;border-radius:8px;border:1px solid var(--ln);flex:none;min-width:150px;min-height:150px}
 .tag.ok{background:var(--okbg);color:var(--ok)}.tag.amb{background:var(--ambbg);color:var(--amb)}
 .queue .tag{background:#2b3036;color:#cfd5da}.queue .tag.rep{background:#4a1714;color:#ff8a80}
 .bars{display:flex;flex-direction:column;gap:9px}
@@ -201,7 +208,7 @@ dialog::backdrop{background:rgba(10,12,14,.55)}
     <div>Steelco Metal &amp; Alloys<small>Sales CRM · demo concept</small></div>
   </div>
   <input class="gs" id="gs" type="search" placeholder="Search customers, grades or RFQ numbers" aria-label="Search">
-  <span class="demo">Demo · sample data</span><span class="today" id="today"></span>
+  <a class="wst" id="wst" href="#connect"></a><span class="demo">Demo · sample data</span><span class="today" id="today"></span>
   <div class="usr" title="Sales desk">SD</div>
 </header>
 <div class="shell">
@@ -211,6 +218,7 @@ dialog::backdrop{background:rgba(10,12,14,.55)}
 <dialog id="dlg"><div id="dlgc"></div></dialog>
 <div id="toast" aria-live="polite"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -348,7 +356,11 @@ const A=[
 const FS=[{c:12,st:'Submitted',t:'Yesterday'},{c:11,st:'Opened',t:'Mon'},{c:14,st:'Sent',t:'Mon'}];
 let formFor=0;
 const FORM_URL='https://suraj944.github.io/steelco-demo-crm/rfq.html';
-let waNum='';try{waNum=localStorage.getItem('scrm-wa')||''}catch(x){}
+let waNum='',waMode='',api={prov:'Interakt',pid:'',ok:false};try{waNum=localStorage.getItem('scrm-wa')||'';waMode=localStorage.getItem('scrm-wamode')||'';api=Object.assign(api,JSON.parse(localStorage.getItem('scrm-api')||'{}'))}catch(x){}
+const saveWa=()=>{try{localStorage.setItem('scrm-wa',waNum);localStorage.setItem('scrm-wamode',waMode);localStorage.setItem('scrm-api',JSON.stringify({prov:api.prov,pid:api.pid,ok:api.ok}))}catch(x){}};
+const digits=x=>String(x||'').replace(/\D/g,'');
+const wa=(ph,txt)=>`https://wa.me/${digits(ph)}${txt?'?text='+encodeURIComponent(txt):''}`;
+const waOn=()=>waMode==='click'||(waMode==='api'&&api.ok);
 const flink=c=>{const q=new URLSearchParams();if(c){q.set('c',c.co);q.set('n',c.ct);if(/\d/.test(c.ph)&&!/555/.test(c.ph))q.set('p',c.ph);const p=prods(c)[0];if(p)q.set('g',p.g)}if(waNum)q.set('to',waNum.replace(/\D/g,''));const s=q.toString();return FORM_URL+(s?'?'+s:'')};
 const REV=[[38.2,12.1],[44.6,15.8],[41.0,19.4],[52.3,14.2],[49.8,21.6],[58.9,17.5]];
 
@@ -381,10 +393,11 @@ const NAV=[
  ['email','Email automation','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'],
  ['whatsapp','WhatsApp Business','<path d="M4 20l1.5-4A8 8 0 1 1 9 19.5z"/>'],
  ['form','Requirement form','<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'],
- ['customers','Customers','<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-5.6"/>']
+ ['customers','Customers','<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-5.6"/>'],
+ ['connect','Connect WhatsApp','<path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0zM12 16v5"/>']
 ];
 const due=()=>F.filter(f=>!f.done&&f.due<=0).length;
-const GRP={dashboard:'Overview',enquiries:'Sales',email:'Automation',customers:'Accounts'};
+const GRP={dashboard:'Overview',enquiries:'Sales',email:'Automation',customers:'Accounts',connect:'Settings'};
 const renderNav=v=>{$('#nav').innerHTML=NAV.map(([k,n,p])=>`${GRP[k]?`<div class="grp">${GRP[k]}</div>`:''}<a href="#${k}" class="${k===v?'on':''}"><svg viewBox="0 0 24 24">${p}</svg>${n}${k==='followups'&&due()?`<span class="ct">${due()}</span>`:''}${k==='whatsapp'&&CH.some(x=>x.u)?`<span class="ct">${CH.reduce((a,x)=>a+x.u,0)}</span>`:''}</a>`).join('')+'<div class="note">Demo concept. Customers, figures and messages are sample data; nothing is actually sent.</div>'};
 
 const qItem=e=>{const c=cust(e.c),sc=score(e);return`<button class="qi" data-a="cust" data-id="${c.id}"><span class="pr ${pl(sc.s)}">${pl(sc.s)}</span><span><span class="nm">${esc(c.co)}</span><br><span class="sub">${e.item?esc(e.item)+' · '+esc(e.qty):'Only name received, requirement pending'}</span>${c.o.length?`<br><span class="sub">${esc(prodLine(c,2))}</span>`:''}<br>${sc.r.map((r,i)=>`<span class="tag ${i===0&&c.o.length?'rep':''}">${esc(r)}</span>`).join('')}</span><span class="num">${e.v?L(e.v):'–'}</span></button>`};
@@ -454,8 +467,8 @@ function vWa(){
  return`<div class="head"><div><h1>WhatsApp Business</h1><p>Shared team inbox, approved message templates, broadcasts and auto-replies. Messages from repeat buyers jump to the top and go to their account manager.</p></div></div>
  <div class="wa3">
   <div class="cl" role="list">${[...CH].sort((a,b)=>(cust(b.c).o.length>0)-(cust(a.c).o.length>0)||b.u-a.u).map(x=>{const k=cust(x.c);return`<button class="${x.c===ch.c?'on':''}" data-a="chat" data-id="${k.id}"><span class="av ${k.o.length?'rp':''}">${ini(k.co)}</span><span><div class="nm">${esc(k.co)}</div><div class="lm">${esc(x.m[x.m.length-1][1])}</div></span>${x.u?`<span class="ub">${x.u}</span>`:''}</button>`}).join('')}</div>
-  <div class="chatw"><div class="chh"><span class="av ${c.o.length?'rp':''}">${ini(c.co)}</span><div><b>${esc(c.ct)}</b> · ${esc(c.co)}<div class="sm">${esc(c.ph)} · ${tier(c)} · owner ${esc(c.own)}</div></div></div>
-   <div class="msgs" id="msgs">${c.o.length?'<div class="m sys">Previous buyer ('+c.o.length+' orders): routed to '+esc(c.own)+' as P1</div>':'<div class="m sys">New customer</div>'}${ch.m.map(([me,t,tm,k])=>`<div class="m ${me?'me':''}">${esc(t)}${k==='form'?`<span class="fcard"><b>Material requirement form</b><a href="${esc(flink(c))}" target="_blank" rel="noopener" style="overflow-wrap:anywhere;font-size:12px">${esc(flink(c).replace('https://',''))}</a><button class="btn s" data-a="openform" data-id="${c.id}">Fill here as customer</button></span>`:''}<small>${esc(tm)}${me?' ✓✓':''}</small></div>`).join('')}</div>
+  <div class="chatw"><div class="chh"><span class="av ${c.o.length?'rp':''}">${ini(c.co)}</span><div><b>${esc(c.ct)}</b> · ${esc(c.co)}<div class="sm">${esc(c.ph)} · ${tier(c)} · owner ${esc(c.own)}</div></div>${waOn()?`<a class="btn s" style="margin-left:auto" href="${esc(wa(c.ph))}" target="_blank" rel="noopener">Open in WhatsApp</a>`:`<a class="btn s" style="margin-left:auto" href="#connect">Connect WhatsApp</a>`}</div>
+   <div class="msgs" id="msgs">${c.o.length?'<div class="m sys">Previous buyer ('+c.o.length+' orders): routed to '+esc(c.own)+' as P1</div>':'<div class="m sys">New customer</div>'}${ch.m.map(([me,t,tm,k])=>`<div class="m ${me?'me':''}">${esc(t)}${(k==='live'||k==='form')&&waOn()?`<a class="wal" href="${esc(wa(c.ph,k==='form'?t+' '+flink(c):t))}" target="_blank" rel="noopener">Send in WhatsApp ↗</a>`:''}${k==='form'?`<span class="fcard"><b>Material requirement form</b><a href="${esc(flink(c))}" target="_blank" rel="noopener" style="overflow-wrap:anywhere;font-size:12px">${esc(flink(c).replace('https://',''))}</a><button class="btn s" data-a="openform" data-id="${c.id}">Fill here as customer</button></span>`:''}<small>${esc(tm)}${me?' ✓✓':''}</small></div>`).join('')}</div>
    <div class="qr"><button class="chip on" data-a="sendform" data-id="${c.id}">Send requirement form</button>${['Stock available, sending quote','Sharing MTC and heat number','Holding stock for 7 days','Will call you in 10 min'].map(r=>`<button class="chip" data-a="qr">${r}</button>`).join('')}</div>
    <form class="cin" id="cf"><input id="ci" placeholder="Type a reply" aria-label="Reply" autocomplete="off"><button class="btn p">Send</button></form></div>
   <div class="side card"><h2>Auto-replies and routing</h2>${R.map((r,i)=>`<div class="rule"><label class="sw"><input type="checkbox" data-a="rule" data-i="${i}" ${r.on?'checked':''} aria-label="${esc(r.name)}"></label><div><b>${esc(r.name)}</b><p>${esc(r.d)}</p></div></div>`).join('')}</div>
@@ -506,7 +519,7 @@ function vForm(){
    <label class="f">WhatsApp Business number that receives forms<input id="wan" inputmode="tel" placeholder="e.g. 919820000000 (country code, no +)" value="${esc(waNum)}"></label>
    <div class="lk"><code id="lkt">${esc(flink(null))}</code></div>
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn k" data-a="copylink">Copy link</button><a class="btn" href="${esc(flink(null))}" target="_blank" rel="noopener" id="lko">Open form</a><button class="btn" data-a="import">Check for new submissions</button></div>
-   <p style="font-size:13px;color:var(--mut);margin:10px 0 0">Links sent from a customer's chat are pre-filled with their name, company and last product.</p></div>
+   <div class="qrw"><div id="qr"></div><p>Scan to open the form, or print this QR on quotes, visiting cards and at the sales counter.</p></div><p style="font-size:13px;color:var(--mut);margin:10px 0 0">Links sent from a customer's chat are pre-filled with their name, company and last product.</p></div>
   <div class="card"><h2>Send the form</h2><p style="font-size:14px;color:var(--mut);margin:6px 0 10px">${pend.length} enquiries have only a name. Pick one and send.</p>
    <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="sfc" class="st sel" style="min-height:44px;flex:1 1 200px;font-size:16px">${C.map(x=>`<option value="${x.id}" ${x===pend[0]?'selected':''}>${esc(x.co)}${pend.includes(x)?' · requirement pending':''}</option>`).join('')}</select><button class="btn p" data-a="sendsel">Send on WhatsApp</button></div></div>
   <div class="card"><h2>Forms sent</h2><div class="tw" style="border:0"><table><thead><tr><th>Customer</th><th>Status</th><th>When</th><th></th></tr></thead><tbody>${FS.map(f=>{const k=cust(f.c);return`<tr><td><b>${esc(k.co)}</b><div>${tierTag(k)}</div></td><td><span class="tag ${stc[f.st]}">${f.st}</span></td><td>${esc(f.t)}</td><td>${f.st==='Submitted'?'<a class="btn s" href="#enquiries">View</a>':`<button class="btn s" data-a="openform" data-id="${k.id}">Fill as customer</button>`}</td></tr>`}).join('')}</tbody></table></div></div>
@@ -561,19 +574,41 @@ const addReq=d=>{
 const importReq=()=>{let n=0;try{const a=JSON.parse(localStorage.getItem('scrm-rfq')||'[]'),seen=JSON.parse(localStorage.getItem('scrm-seen')||'[]');
   for(const d of a){if(seen.includes(d.id)||!d.co||!Array.isArray(d.items))continue;addReq({name:String(d.name||''),co:String(d.co),ph:String(d.ph||''),em:String(d.em||''),city:String(d.city||''),when:String(d.when||''),certs:(d.certs||[]).map(String),items:d.items.map(i=>({cat:String(i.cat),g:String(i.g),f:String(i.f),s:String(i.s||''),q:+i.q||0,u:String(i.u)}))});seen.push(d.id);n++}
   localStorage.setItem('scrm-seen',JSON.stringify(seen))}catch(x){}return n};
+function vConn(){
+ const st=waOn()?(waMode==='api'?`Connected through ${esc(api.prov)} (Business API, demo setup)`:`Connected in quick mode to +${esc(waNum)}`):'Not connected yet';
+ return`<div class="head"><div><h1>Connect WhatsApp</h1><p>Pick the easy way for the demo, or the Business API when the client is ready for full automation.</p></div></div>
+ <div class="cst ${waOn()?'on':''}"><span class="dot"></span><b>${st}</b>${waOn()?'<button class="btn s" data-a="wadis" style="margin-left:auto">Disconnect</button>':''}</div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:16px">
+  <div class="card"><div class="ch"><h2>Quick connect</h2><span class="tag ok">Recommended for the demo</span></div><p class="cp">Works with the normal WhatsApp Business app on your phone or WhatsApp Web. No approval, no cost. The CRM prepares each message and opens WhatsApp, and you press Send.</p>
+   <ol class="cs"><li><label class="f">Your WhatsApp Business number<input id="wan2" inputmode="tel" placeholder="919820000000 (country code, no +)" value="${esc(waNum)}"></label></li>
+   <li>Send yourself a test message to check the number: <a class="btn s" id="wtest" href="${esc(wa(waNum,'Test from Steelco CRM: WhatsApp is connected.'))}" target="_blank" rel="noopener">Send test message</a></li>
+   <li>If the test opened your WhatsApp, finish here: <button class="btn p s" data-a="waquick">Connect</button></li></ol>
+   <p class="cp">After this, every chat reply, quick reply and requirement form in the CRM shows a "Send in WhatsApp" button, and the form link sends customers' requirements to this number.</p></div>
+  <div class="card"><div class="ch"><h2>WhatsApp Business API</h2><span class="tag">For full automation</span></div><p class="cp">Needed for automatic broadcasts, auto-replies and replies coming back into the CRM inbox. Sign up with a provider, get your keys there, then paste them here.</p>
+   <div class="row2"><label class="f">Provider<select id="prov">${['Interakt','AiSensy','WATI','Gupshup','Meta Cloud API'].map(x=>`<option ${x===api.prov?'selected':''}>${x}</option>`).join('')}</select></label><label class="f">Phone number ID<input id="pid" value="${esc(api.pid)}" placeholder="From the provider dashboard"></label></div>
+   <label class="f">API key or access token<input id="akey" type="password" placeholder="Paste from the provider dashboard" autocomplete="off"></label>
+   <label class="f">Webhook URL to paste in the provider dashboard<input readonly value="https://your-crm-server.example/webhooks/whatsapp"></label>
+   <button class="btn k" data-a="waapi" style="width:100%">Connect Business API</button>
+   <p class="cp" style="margin-top:10px">Demo note: this page checks the fields and marks the setup done. Live sending needs the small CRM server that goes with the real build. The key is not saved anywhere.</p></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h2>What the client needs for the Business API</h2><div class="steps" style="margin-top:12px">${[['1','Meta Business account, verified with GST or company documents'],['2','A phone number that is not already on a WhatsApp app'],['3','Sign up with a provider and connect the number'],['4','Get message templates approved (quote nudge, requirement form, dispatch update)'],['5','Paste the keys here and go live']].map(([n,t])=>`<div class="step"><div class="dot"><span class="ico">${n}</span></div><div class="bx">${t}</div></div>`).join('')}</div></div>`}
+const drawQR=()=>{const el=$('#qr');if(!el)return;el.innerHTML='';try{new QRCode(el,{text:flink(null),width:132,height:132,correctLevel:QRCode.CorrectLevel.M})}catch(x){el.textContent='QR unavailable offline'}};
 /* ---------- router ---------- */
-const V={dashboard:vDash,enquiries:vEnq,followups:vFu,email:vMail,whatsapp:vWa,form:vForm,customers:vCust};
-function render(){let v=location.hash.slice(1);if(!V[v])v='dashboard';renderNav(v);$('#view').innerHTML=`<div class="crumb">Sales CRM / ${NAV.find(x=>x[0]===v)[1]}</div>`+V[v]();if(v==='whatsapp'){const m=$('#msgs');m.scrollTop=m.scrollHeight}}
+const V={dashboard:vDash,enquiries:vEnq,followups:vFu,email:vMail,whatsapp:vWa,form:vForm,connect:vConn,customers:vCust};
+function render(){const w=$('#wst');w.className='wst'+(waOn()?' on':'');w.textContent=waOn()?(waMode==='api'?'WhatsApp API connected':'WhatsApp connected'):'WhatsApp not connected';let v=location.hash.slice(1);if(!V[v])v='dashboard';renderNav(v);$('#view').innerHTML=`<div class="crumb">Sales CRM / ${NAV.find(x=>x[0]===v)[1]}</div>`+V[v]();if(v==='whatsapp'){const m=$('#msgs');m.scrollTop=m.scrollHeight}if(v==='form')drawQR();}
 const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 
-const reply=(c,txt)=>{const ch=CH.find(x=>x.c===c);ch.m.push([1,txt,now()]);render();
+const reply=(c,txt)=>{const ch=CH.find(x=>x.c===c);ch.m.push([1,txt,now(),'live']);render();
  setTimeout(()=>{ch.m.push([0,['Thanks, noted.','Okay, please send the MTC as well.','Great, will confirm by evening.'][ch.m.length%3],now()]);if(location.hash==='#whatsapp')render()},1600)};
 
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=+b.dataset.id;
  if(b.tagName==='INPUT')return;
  if(a==='close')dlg.close();
+ else if(a==='waquick'){const n=digits($('#wan2').value);if(n.length<10){toast('Enter the full number with country code, e.g. 919820000000.');return}waNum=n;waMode='click';saveWa();log('WhatsApp connected in quick mode');toast('WhatsApp connected. Chat replies and form links now open WhatsApp with the message ready.');render()}
+ else if(a==='waapi'){const pid=$('#pid').value.trim(),key=$('#akey').value.trim();if(!pid||!key){toast('Paste the phone number ID and API key from your provider first.');return}b.disabled=true;b.textContent='Checking…';setTimeout(()=>{api={prov:$('#prov').value,pid,ok:true};waMode='api';saveWa();log(`WhatsApp Business API set up with ${api.prov}`);toast(`${api.prov} setup saved (demo). Live sending starts once the CRM server is deployed.`);render()},1200)}
+ else if(a==='wadis'){waMode='';api.ok=false;saveWa();toast('WhatsApp disconnected.');render()}
  else if(a==='sendform'){if(dlg.open)dlg.close();sendForm(id);render()}
  else if(a==='sendsel'){sendForm(+$('#sfc').value);render()}
  else if(a==='openform'){formFor=id;const f=FS.find(x=>x.c===id);if(f&&f.st==='Sent')f.st='Opened';go('form')}
@@ -614,7 +649,8 @@ document.addEventListener('change',ev=>{const t=ev.target;
 });
 document.addEventListener('input',ev=>{const t=ev.target;
  if(t.id==='gs'){q=t.value;fil='all';if(location.hash!=='#enquiries'){go('enquiries')}else render();const g=$('#gs');g.focus();return}
- if(t.id==='wan'){waNum=t.value.replace(/[^\d]/g,'');try{localStorage.setItem('scrm-wa',waNum)}catch(x){}$('#lkt').textContent=flink(null);$('#lko').href=flink(null);return}
+ if(t.id==='wan'){waNum=digits(t.value);saveWa();$('#lkt').textContent=flink(null);$('#lko').href=flink(null);drawQR();return}
+ if(t.id==='wan2'){$('#wtest').href=wa(t.value,'Test from Steelco CRM: WhatsApp is connected.');return}
  if(t.id==='q'){q=t.value;const p=t.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)}
  else if(t.id==='ts'||t.id==='tb'){const c=cust(sc),e=E.find(x=>x.c===sc&&!['PO received','Lost'].includes(x.st));$('#pv').innerHTML=mailPv({subj:$('#ts').value,body:$('#tb').value},c,e)}
 });
