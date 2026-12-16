@@ -238,6 +238,7 @@ dialog::backdrop{background:rgba(10,12,14,.55)}
 .flow{display:flex;align-items:center;gap:8px;margin:0 0 14px;flex-wrap:wrap}.fs{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:8px 14px 8px 10px;flex:1 1 180px}.fs .fn{width:26px;height:26px;border-radius:50%;background:var(--pn2);display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}.fs b{display:block;font-size:14px}.fs small{color:var(--mut);font-size:12px}.fs.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}.fs.on .fn{background:var(--red);color:#fff}.fa{color:var(--mut)}
 .pdx{border:1px solid var(--ln);border-radius:10px;padding:10px 12px;margin-bottom:14px}.pdx summary{cursor:pointer;font-weight:600;font-size:14px}.pdx[open] summary{margin-bottom:10px}
 @media(max-width:700px){.fa{display:none}}
+.qdc{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 14px}.qdc .chip{min-height:30px;padding:3px 10px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -527,7 +528,7 @@ function reqCard(){const l=REQ();if(!l.length)return'';
 function vFu(){
  const srt=l=>l.sort((a,b)=>(cust(b.c).o.length>0)-(cust(a.c).o.length>0)||a.due-b.due);
  const g=[['Overdue',srt(FV().filter(f=>f.due<0)),'red'],['Today',srt(FV().filter(f=>f.due===0)),''],['Upcoming',srt(FV().filter(f=>f.due>0)),'']];
- const card=f=>{const c=cust(f.c);return`<div class="task ${c.o.length?'rp':''} ${f.done?'dn':''}"><div class="t1">${icoT(f.t)}<b>${esc(c.co)}</b></div><div>${tierTag(c)}<span class="tag ${f.due<0?'rep':''}">${rel(f.due)} · ${fd(day(f.due))}</span>${f.e?`<span class="tag">${esc(f.e)}</span>`:''}</div><p>${esc(f.note)}</p>${f.done?'<p>Completed</p>':`<div class="ab">${f.e&&E.some(x=>x.id===f.e&&x.item&&!['PO received','Lost'].includes(x.st))?`<button class="btn s" data-a="deal" data-e="${f.e}">Update deal</button>`:''}<button class="btn s k" data-a="done" data-id="${f.id}">Mark done</button><button class="btn s" data-a="snooze" data-id="${f.id}">Snooze 1 day</button>${f.t==='WhatsApp'?`<button class="btn s" data-a="chat" data-id="${c.id}">Open chat</button>`:f.t==='Email'?`<button class="btn s" data-a="mail" data-id="${c.id}" data-e="${f.e||''}">Write email</button>`:`<button class="btn s" data-a="logcall" data-id="${f.id}">Log call</button>`}</div>`}</div>`};
+ const card=f=>{const c=cust(f.c);return`<div class="task ${c.o.length?'rp':''} ${f.done?'dn':''}"><div class="t1">${icoT(f.t)}<b>${esc(c.co)}</b></div><div>${tierTag(c)}<span class="tag ${f.due<0?'rep':''}">${rel(f.due)} · ${fd(day(f.due))}</span>${f.e?`<span class="tag">${esc(f.e)}</span>`:''}</div><p>${esc(f.note)}</p>${f.done?'<p>Completed</p>':`<div class="ab">${f.e&&E.some(x=>x.id===f.e&&x.item&&!['PO received','Lost'].includes(x.st))?`<button class="btn s" data-a="deal" data-e="${f.e}">Update deal</button>`:''}<button class="btn s k" data-a="done" data-id="${f.id}">Mark done</button><button class="btn s" data-a="snooze" data-id="${f.id}">Change date</button>${f.t==='WhatsApp'?`<button class="btn s" data-a="chat" data-id="${c.id}">Open chat</button>`:f.t==='Email'?`<button class="btn s" data-a="mail" data-id="${c.id}" data-e="${f.e||''}">Write email</button>`:`<button class="btn s" data-a="logcall" data-id="${f.id}">Log call</button>`}</div>`}</div>`};
  return`${flowBar('followups')}<div class="head"><div><h1>Follow-ups and reminders</h1><p>Every quote gets a follow-up automatically. Repeat buyers are marked in red and listed first in each column.</p></div><div class="act"><button class="btn p" data-a="newfu">Add reminder</button></div></div>
  ${reqCard()}
  <div class="fu">${g.map(([n,l,cl])=>`<section class="fl"><h2>${n} <span class="cnt ${cl&&l.filter(f=>!f.done).length?'red':''}">${l.filter(f=>!f.done).length}</span></h2>${l.map(card).join('')||'<p class="sm">Nothing here.</p>'}</section>`).join('')}</div>`}
@@ -749,6 +750,21 @@ function vSheet(){
   <li>Copy the Web app URL (it ends in <code>/exec</code>) and paste it here:
    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><input id="dburl" style="flex:1 1 320px;min-height:40px" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(DB)}"><button class="btn p" data-a="dbcon">Connect sheet</button></div></li></ol>
   <p class="cp" style="margin-top:10px">Demo note: anyone who has the Web app URL can read and add rows, so use it only with demo data.</p></div>`}
+/* ---------- finishing a follow-up and planning the next one ---------- */
+const qdChips=t=>`<div class="qdc">${[[0,'Today'],[1,'Tomorrow'],[3,'In 3 days'],[7,'Next week'],[14,'In 2 weeks']].map(([k,n])=>`<button type="button" class="chip" data-a="qd" data-t="${t}" data-k="${k}">${n}</button>`).join('')}</div>`;
+function doneD(id,isCall){const f=F.find(x=>x.id===id);if(!f)return;const c=cust(f.c),e=f.e?E.find(x=>x.id===f.e):null;
+ openD(isCall?'Log call and plan next follow-up':'Mark follow-up done',`<form id="fdf"><input type="hidden" id="fd_id" value="${id}"><input type="hidden" id="fd_call" value="${isCall?1:0}">
+ <p style="margin:0 0 12px;font-size:14px"><b>${esc(c.co)}</b> · ${esc(c.ct)}${f.e?' · '+esc(f.e):''}<br><span style="color:var(--mut)">${esc(f.note)}</span></p>
+ <label class="f">${isCall?'Call summary':'What happened?'}<input id="fd_o" maxlength="300" placeholder="${isCall?'e.g. Asked for 2% off, will confirm PO by Friday':'e.g. Quote sent, customer reviewing'}"></label>
+ <h3 style="margin:4px 0 8px">Next follow-up</h3>
+ <label class="sw" style="margin-bottom:10px"><input type="checkbox" id="fd_none"> No further follow-up needed</label>
+ <div id="fd_next"><label class="f">Date<input id="fd_d" type="date" value="${ds(3)}" min="${ds(0)}"></label>${qdChips('#fd_d')}
+ <div class="row2"><label class="f">Channel<select id="fd_c">${['Call','WhatsApp','Email'].map(x=>`<option ${x===f.t?'selected':''}>${x}</option>`).join('')}</select></label><label class="f">Next step<input id="fd_n" maxlength="300" value="${esc(e&&e.item?'Follow up on '+e.item.split(',')[0]:'Check in with '+c.ct.split(' ')[0])}"></label></div></div>
+ <button class="btn p" style="width:100%">${isCall?'Save call':'Mark done'}</button></form>`)}
+function reD(id){const f=F.find(x=>x.id===id);if(!f)return;const c=cust(f.c);
+ openD('Change follow-up date',`<form id="rdf"><input type="hidden" id="rd_id" value="${id}"><p style="margin:0 0 12px;font-size:14px"><b>${esc(c.co)}</b><br><span style="color:var(--mut)">${esc(f.note)} · now ${rel(f.due).toLowerCase()}, ${fd(day(f.due))}</span></p>
+ <label class="f">New date<input id="rd_d" type="date" value="${ds(Math.max(f.due,0)+1)}" min="${ds(0)}"></label>${qdChips('#rd_d')}
+ <button class="btn p" style="width:100%;margin-top:6px">Save new date</button></form>`)}
 /* ---------- deals done and payments ---------- */
 const DL={};let dealsSheet=false;
 const DKEY='scrm-deals';
@@ -902,9 +918,10 @@ document.addEventListener('click',ev=>{
  else if(a==='payd'){payD(b.dataset.e)}
  else if(a==='payr'){payR(b.dataset.e)}
  else if(a==='conf'){const e=E.find(x=>x.id===b.dataset.e),d=DL[b.dataset.e];if(e)confD(e,{...(DEAL[e.id]||{}),del:d&&d.del,pay:d&&d.terms,mode:d&&d.mode,adv:d&&d.rec,due:d&&d.due,inv:d&&d.inv},false)}
- else if(a==='done'){const f=F.find(x=>x.id===id);f.done=true;log(`Follow-up done: ${cust(f.c).co}`);dbSend({action:'update',sheet:'FollowUps',id:f.id,patch:{status:'Done'},log:`Follow-up done: ${cust(f.c).co}`});toast('Marked done. Next step scheduled by the sequence.');render()}
- else if(a==='snooze'){const f=F.find(x=>x.id===id);f.due++;dbSend({action:'update',sheet:'FollowUps',id:f.id,patch:{due_date:ds(f.due)}});toast('Snoozed by one day.');render()}
- else if(a==='logcall'){const f=F.find(x=>x.id===id);f.done=true;log(`Call logged with ${cust(f.c).co}`);dbSend({action:'update',sheet:'FollowUps',id:f.id,patch:{status:'Done',note:f.note+' (call logged)'},log:`Call logged with ${cust(f.c).co}`});toast('Call logged and added to the customer timeline.');render()}
+ else if(a==='done'){doneD(id,false)}
+ else if(a==='snooze'){reD(id)}
+ else if(a==='qd'){const i=$(b.dataset.t);if(i){i.value=ds(+b.dataset.k);i.dispatchEvent(new Event('input'))}}
+ else if(a==='logcall'){doneD(id,true)}
  else if(a==='chat'){chat=id;const ch=CH.find(x=>x.c===id);if(!ch)CH.unshift({c:id,u:0,m:[]});else ch.u=0;if(dlg.open)dlg.close();go('whatsapp')}
  else if(a==='mail')mailD(id,b.dataset.e);
  else if(a==='sendmail'){dlg.close();log(`Email sent to ${cust(id).co}`);toast(`Email queued to ${cust(id).ct} (demo, nothing is actually sent).`)}
@@ -939,6 +956,7 @@ document.addEventListener('input',ev=>{const t=ev.target;
  if(t.id==='q'){q=t.value;const p=t.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)}
  else if(t.id==='ts'||t.id==='tb'){const c=cust(sc),e=E.find(x=>x.c===sc&&!['PO received','Lost'].includes(x.st));$('#pv').innerHTML=mailPv({subj:$('#ts').value,body:$('#tb').value},c,e)}
 });
+document.addEventListener('change',ev=>{if(ev.target.id==='fd_none'){const n=$('#fd_next');if(n)n.hidden=ev.target.checked}});
 document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target;
  if(f.id==='cf'){const v=$('#ci').value.trim();if(v)reply(chat,v)}
  else if(f.id==='ef'){const c=+$('#ec').value,n=Math.max(...E.map(e=>+e.id.split('-')[1]))+1;const e={id:'RFQ-'+n,c,item:$('#ei').value,qty:$('#eq').value,v:+$('#ev').value||0,st:'New RFQ',src:$('#es').value,age:0,fu:0};E.push(e);F.push({id:F.length+1,c,e:e.id,t:'Email',due:0,note:'Send quotation for '+e.item,done:false});const sc2=score(e);if(live()){const co=cust(c).co;dbSend({action:'addEnquiry',enquiry:{customer_id:c,company:co,requirement:e.item,quantity:e.qty,value_lakh:e.v,source:e.src,next_followup:ds(0)},log:`New enquiry for ${co}`}).then(r=>r&&dbSend({action:'addFollowup',followup:{customer_id:c,company:co,enquiry_id:r.id,channel:'Email',due_date:ds(0),note:'Send quotation for '+e.item}},true))}log(`${e.id} created for ${cust(c).co}`);dlg.close();toast(cust(c).o.length?`Repeat buyer: ${e.id} placed as ${pl(sc2.s)} at the top of the queue.`:`${e.id} created as ${pl(sc2.s)}. Quote follow-up sequence started.`);go('enquiries')}
@@ -961,6 +979,19 @@ document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target;
  else if(f.id==='rpf'){const eid=$('#rp_e').value,d={...DL[eid]};const amt=Math.max(0,+$('#rp_a').value||0),dt=$('#rp_d').value||ds(0),m=$('#rp_m').value,ref=$('#rp_r').value.trim();
   d.rec=Math.round((d.rec+amt)*100)/100;d.mode=m;d.last=`${dt} · ${L(amt)} · ${m}${ref?' · '+ref:''}`;saveDealRec(d);log(`Payment ${L(amt)} received from ${d.co}`);dlg.close();
   toast(payStatus(d)==='Paid'?`Fully paid. ${d.co} has cleared ${L(d.val)}.`:`Payment saved. Balance for ${d.co}: ${L(bal(d))}.`);render()}
+ else if(f.id==='fdf'){const id=+$('#fd_id').value,fu=F.find(x=>x.id===id);if(!fu)return;const isCall=$('#fd_call').value==='1',out=$('#fd_o').value.trim(),co=cust(fu.c).co;
+  fu.done=true;const nn=out?`${fu.note} · ${isCall?'Call':'Done'}: ${out}`:fu.note+(isCall?' (call logged)':'');fu.note=nn;
+  dbSend({action:'update',sheet:'FollowUps',id:fu.id,patch:{status:'Done',note:nn},log:`${isCall?'Call logged with':'Follow-up done:'} ${co}${out?' · '+out:''}`});
+  let msg=`${isCall?'Call logged':'Marked done'} for ${co}.`;
+  if(!$('#fd_none').checked&&$('#fd_d').value){const due=off($('#fd_d').value),t=$('#fd_c').value,note=$('#fd_n').value.trim()||'Follow up';
+   const nf={id:Math.max(0,...F.map(x=>x.id))+1,c:fu.c,e:fu.e,t,due,note,done:false,acc:true};F.push(nf);
+   if(fu.e){const e=E.find(x=>x.id===fu.e);if(e)e.fu=due;dbSend({action:'update',sheet:'Enquiries',id:fu.e,patch:{next_followup:ds(due)}})}
+   dbSend({action:'addFollowup',followup:{customer_id:fu.c,company:co,enquiry_id:fu.e||'',channel:t,due_date:ds(due),note}},true);
+   msg+=` Next follow-up ${rel(due).toLowerCase()}, ${fd(day(due))} by ${t}.`}
+  log(msg);dlg.close();toast(msg);render()}
+ else if(f.id==='rdf'){const id=+$('#rd_id').value,fu=F.find(x=>x.id===id);if(!fu||!$('#rd_d').value)return;fu.due=off($('#rd_d').value);
+  dbSend({action:'update',sheet:'FollowUps',id:fu.id,patch:{due_date:ds(fu.due)}});if(fu.e){const e=E.find(x=>x.id===fu.e);if(e)e.fu=fu.due;dbSend({action:'update',sheet:'Enquiries',id:fu.e,patch:{next_followup:ds(fu.due)}})}
+  dlg.close();toast(`Follow-up for ${cust(fu.c).co} moved to ${fd(day(fu.due))}.`);render()}
  else if(f.id==='raf'){const eid=$('#ra_e').value,fu=reqOfE(eid),e=E.find(x=>x.id===eid);if(!fu)return;const d=+$('#ra_d').value,note=$('#ra_n').value.trim()||fu.note,co=cust(fu.c).co;
   fu.acc=true;fu.due=d;fu.note=note;if(e)e.fu=d;
   if(e)dbSend({action:'update',sheet:'Enquiries',id:eid,patch:{next_followup:ds(d)}});
