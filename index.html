@@ -205,6 +205,20 @@ dialog::backdrop{background:rgba(10,12,14,.55)}
 @media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--ln);padding:8px;position:static;min-height:0}nav .grp{display:none}.gs{display:none}nav a{flex:none}nav .note{display:none}.dash,.ed,.bc,.fu,.fv{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.wa3{grid-template-columns:minmax(0,1fr)}.cl{max-height:260px;overflow-y:auto}.demo{display:none}.bar{grid-template-columns:84px minmax(0,1fr) 62px}.row2{grid-template-columns:1fr}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+/* medium screens: laptops and tablets show more at once */
+.head>div:first-child{flex:1 1 380px}
+@media(min-width:701px) and (max-width:1366px){
+ body{font-size:14px}h1{font-size:24px}h2{font-size:17px}
+ .top{flex-wrap:nowrap;padding:8px 16px;gap:12px}.brand{font-size:16px}.brand small{font-size:12px}.gs{flex:0 1 300px;margin-left:8px;min-height:36px;padding:6px 10px;font-size:14px}.usr{width:32px;height:32px;font-size:13px}
+ main{padding:16px 20px}.head{margin-bottom:14px}.head p{font-size:14px}
+ .card{padding:16px}.grid{gap:12px}.kpis{gap:10px}.kpi{padding:10px 12px}.kpi b{font-size:22px}
+ th{padding:8px 10px}td{padding:8px 10px}table{font-size:13.5px}
+ .btn{min-height:38px}
+}
+@media(min-width:901px) and (max-width:1366px){.shell{grid-template-columns:184px minmax(0,1fr);min-height:calc(100% - 52px)}nav{padding:12px 8px;top:52px}nav a{padding:7px 10px;min-height:38px;font-size:14px}nav .grp{padding:10px 10px 2px}.dash{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(min-width:701px) and (max-width:900px){nav a{padding:6px 10px;min-height:36px;font-size:14px}}
+@media(max-width:1200px){.today{display:none}.fv{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:701px) and (max-width:1100px){.enq th:nth-child(6),.enq td:nth-child(6){display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .ol.sub li{align-items:flex-start}.ol.sub li>span{flex:1}.ol.sub small{font-size:13px}
 </style>
@@ -461,7 +475,7 @@ function vEnq(){
  <div class="tools"><input type="search" id="q" placeholder="Search company, grade or RFQ no." value="${esc(q)}" aria-label="Search enquiries">
  <div class="seg" role="group" aria-label="Filter">${[['all','All'],['rep','Previous buyers'],['new','New customers'],['pend','Requirement pending'],['Negotiation','Negotiation']].map(([k,n])=>`<button data-a="fil" data-k="${k}" class="${fil===k?'on':''}">${n}</button>`).join('')}</div>
  <label class="sw"><input type="checkbox" id="rf" ${repFirst?'checked':''}>Previous buyers first</label></div>
- <div class="tw"><table class="stack"><thead><tr><th>Priority</th><th>Customer</th><th>Requirement</th><th class="num">Value</th><th>Stage</th><th>Source</th><th>Next follow-up</th></tr></thead><tbody>
+ <div class="tw"><table class="stack enq"><thead><tr><th>Priority</th><th>Customer</th><th>Requirement</th><th class="num">Value</th><th>Stage</th><th>Source</th><th>Next follow-up</th></tr></thead><tbody>
  ${l.map(e=>{const c=cust(e.c),sc=score(e);return`<tr data-a="cust" data-id="${c.id}"><td><span class="pr ${pl(sc.s)}">${pl(sc.s)} · ${sc.s}</span></td><td><div class="co">${esc(c.co)}</div><div class="sm">${esc(c.city)}${c.cn?", "+esc(c.cn):""}</div>${tierTag(c)}${c.o.length?`<div class="sm">${esc(prodLine(c))}</div>`:''}</td><td>${e.item?`${esc(e.item)}<div class="sm">${esc(e.id)} · ${esc(e.qty)}</div>`:`<span class="tag amb">Requirement pending</span><div class="sm">${esc(e.id)} · only name received</div>${c.o.length?`<div class="sm">Likely needs ${esc(prods(c)[0].g)} (bought ${prods(c)[0].n}×)</div>`:''}${(FS.find(f=>f.c===c.id)||{}).st==='Sent'?'<div class="sm">Form sent, waiting for reply</div>':`<button class="btn s" data-a="sendform" data-id="${c.id}" style="margin-top:6px">Send form on WhatsApp</button>`}`}</td><td class="num">${e.v?L(e.v):'–'}</td><td><select class="st" data-id="${e.id}" aria-label="Stage">${STG.map(s=>`<option ${s===e.st?'selected':''}>${s}</option>`).join('')}</select></td><td>${esc(e.src)}</td><td>${['PO received','Lost'].includes(e.st)?'<span class="sm">Closed</span>':`<span class="tag ${e.fu<0?'rep':e.fu===0?'amb':''}">${rel(e.fu)}</span>`}</td></tr>`}).join('')||'<tr><td colspan="7">No enquiries match.</td></tr>'}
  </tbody></table></div><p class="foot">Score: previous buyer +40, plus 4 per past order, value up to +20, overdue follow-up +12, in negotiation +8. Sample data.</p>`}
 
