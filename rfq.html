@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e3e7eb,#131619);--pn:light-dark(#fff,#1d2226);--pn2:light-dark(#f2f4f6,#252b30);--ink:light-dark(#0b0c0d,#eef1f3);--mut:light-dark(#4b5561,#9aa5af);--ln:light-dark(#d3d9de,#30373d);--red:light-dark(#e8251a,#ff4d40);--ok:light-dark(#1d7a46,#4cc483);--okbg:light-dark(#dcf2e4,#17352a)}
+:root{color-scheme:light dark;--bg:light-dark(#e3e7eb,#131619);--pn:light-dark(#fff,#1d2226);--pn2:light-dark(#f2f4f6,#252b30);--ink:light-dark(#0b0c0d,#eef1f3);--mut:light-dark(#4b5561,#9aa5af);--ln:light-dark(#d3d9de,#30373d);--red:light-dark(#2563eb,#60a5fa);--bad:light-dark(#dc2626,#f87171);--ok:light-dark(#1d7a46,#4cc483);--okbg:light-dark(#dcf2e4,#17352a)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
 h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;line-height:1.15;margin:0}
@@ -70,6 +70,7 @@ input[type=file]::file-selector-button{border:1px solid var(--ln);background:var
 #snd li.bad::before{background:#e8251a;border-color:#e8251a}
 @media(prefers-reduced-motion:reduce){.spin,#snd li.on::before{animation:none}}
 
+.top{background:#0f1f3d!important}.ck input{accent-color:#2563eb}.fe{color:var(--bad)}.bad{border-color:var(--bad)!important}.sumerr{color:var(--bad)}
 @media(min-width:1024px){html{zoom:.9}}
 </style>
 </head>

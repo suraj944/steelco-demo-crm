@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e4e8ec,#131619);--pn:light-dark(#fff,#1f2428);--pn2:light-dark(#eef1f3,#262c31);--ink:light-dark(#0b0c0d,#eef1f3);--mut:light-dark(#4b5561,#9aa5af);--ln:light-dark(#d5dbe0,#30373d);--red:light-dark(#e8251a,#ff4d40);--redbg:light-dark(#fde4e2,#3a1b19);--top:#0b0c0d;--ok:light-dark(#1d7a46,#4cc483);--okbg:light-dark(#dcf2e4,#17352a);--amb:light-dark(#9a5b00,#f0b24a);--ambbg:light-dark(#fff0d6,#3a2c12);--wa:light-dark(#d9f5df,#1d3b2a);--chat:light-dark(#ece5dd,#101417)}
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f9,#0b1220);--pn:light-dark(#fff,#131d33);--pn2:light-dark(#eef2f7,#1a2742);--ink:light-dark(#0f172a,#e2e8f0);--mut:light-dark(#475569,#94a3b8);--ln:light-dark(#e2e8f0,#26344f);--red:light-dark(#2563eb,#60a5fa);--redbg:light-dark(#dbeafe,#1e2a4a);--top:#0f1f3d;--bad:light-dark(#dc2626,#f87171);--nv:#0f1f3d;--nv2:#1c2f57;--ok:light-dark(#1d7a46,#4cc483);--okbg:light-dark(#dcf2e4,#17352a);--amb:light-dark(#9a5b00,#f0b24a);--ambbg:light-dark(#fff0d6,#3a2c12);--wa:light-dark(#d9f5df,#1d3b2a);--chat:light-dark(#ece5dd,#101417)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -85,7 +85,7 @@ fieldset.ck{border:1px solid var(--ln);border-radius:8px;margin:0 0 12px;padding
 .qrw{display:flex;gap:14px;align-items:center;margin-top:14px}.qrw p{font-size:13px;color:var(--mut);margin:0}#qr{background:#fff;padding:8px;border-radius:8px;border:1px solid var(--ln);flex:none;min-width:150px;min-height:150px}
 .or{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:0 10px;align-items:end;border:1px solid var(--ln);background:var(--pn2);border-radius:10px;padding:10px 10px 0;margin-bottom:8px}
 @media(max-width:600px){.or{grid-template-columns:1fr 1fr}}
-.fe2{color:var(--red);font-size:14px;font-weight:500;margin:0 0 12px}
+.fe2{color:var(--bad);font-size:14px;font-weight:500;margin:0 0 12px}
 .tag.ok{background:var(--okbg);color:var(--ok)}.tag.amb{background:var(--ambbg);color:var(--amb)}
 .queue .tag{background:#2b3036;color:#cfd5da}.queue .tag.rep{background:#4a1714;color:#ff8a80}
 .bars{display:flex;flex-direction:column;gap:9px}
@@ -243,6 +243,39 @@ dialog::backdrop{background:rgba(10,12,14,.55)}
 .qdc{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 14px}.qdc .chip{min-height:30px;padding:3px 10px}
 .dd{display:flex;align-items:center;gap:10px}.dd input{flex:1 1 auto}.ddt{font-size:13px;color:var(--mut);font-weight:500;white-space:nowrap}
 
+/* Navy corporate theme */
+.top{background:light-dark(#fff,#0b1426);color:var(--ink);border-bottom:1px solid var(--ln)}
+.gs{background:light-dark(#f1f5f9,#14213b);border-color:light-dark(#e2e8f0,#26344f);color:var(--ink)}.gs::placeholder{color:#64748b}
+.brand small,.today{color:var(--mut)}.demo{color:var(--mut);border-color:var(--ln)}.wst{color:var(--mut)}
+.usr{background:#2563eb}.usr:focus-visible{outline-color:#2563eb}
+nav{background:var(--nv);border-color:var(--nv)}
+nav a{color:#c7d2fe}nav .grp,nav .note{color:#7c8db5}
+nav a.on,nav a:hover{background:var(--nv2);color:#fff;box-shadow:inset 3px 0 0 #60a5fa}nav a:hover{box-shadow:none}nav a.on:hover{box-shadow:inset 3px 0 0 #60a5fa}
+nav a .ct{background:#3b82f6}nav a .ct.nw{background:#16a34a}
+.kpi.hot b{color:#93c5fd}.kpi.hot span{color:#a5b4d4}
+.queue .qi{background:#172a4f;border-color:#24396a}.queue .tag,.queue .P3{background:#24396a}.queue .tag.rep{background:#1e3a8a;color:#bfdbfe}
+.qi:hover{border-color:var(--red)!important}
+#toast div{border-left-color:#3b82f6!important}
+#ld{background:#0f1f3d}.ldbar{background:#1c2f57}.ldbar i{background:#3b82f6}.ldl li.on::before{border-color:#3b82f6;border-top-color:transparent}
+.tag.bad{background:light-dark(#fee2e2,#3b1518);color:var(--bad)}.queue .tag.bad{background:#4a1a22;color:#fca5a5}
+.cnt.red{background:var(--bad)}
+.tag.nw{background:light-dark(#f3e8ff,#2e1f47);color:light-dark(#7c3aed,#c4b5fd)}.queue .tag.nw{background:#2e1f47;color:#c4b5fd}
+/* Collapsible sidebar */
+.mtg{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--ln);border-radius:9px;background:transparent;color:var(--ink);flex:none}
+.mtg:hover{background:var(--pn2)}
+@media(max-width:900px){.mtg{display:none}}
+@media(min-width:901px){
+.shell{transition:grid-template-columns .2s ease}
+body.nc .shell{grid-template-columns:68px minmax(0,1fr)}
+body.nc nav{padding:12px 8px}
+body.nc nav .nl,body.nc nav .note{display:none}
+body.nc nav .grp{font-size:0;padding:0;height:1px;background:#24396a;margin:10px 8px}body.nc nav .grp:first-child{display:none}
+body.nc nav a{justify-content:center;padding:10px 0;position:relative;gap:0}
+body.nc nav a .ct{position:absolute;top:2px;right:4px;margin:0;font-size:10px;padding:0 5px;line-height:16px}
+body.nc nav a .ct.nw{right:auto;left:4px}
+}
+@media(prefers-reduced-motion:reduce){.shell{transition:none}}
+
 @media(min-width:1024px){html{zoom:.9}nav{min-height:calc(100vh / .9 - 58px)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -255,6 +288,7 @@ dialog::backdrop{background:rgba(10,12,14,.55)}
  <ul class="ldl"><li id="ld1">Opening the CRM</li><li id="ld2">Loading customers, orders and enquiries</li><li id="ld3">Scoring the priority queue</li></ul>
 </div></div>
 <header class="top">
+  <button class="mtg" id="mtg" type="button" aria-label="Collapse menu" aria-expanded="true" title="Collapse menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <div class="brand">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#e8251a"/><path d="M9 9h16v4h-6v8h6v4H9v-4h6v-8H9z" fill="#fff"/></svg>
     <div>Steelco Metal &amp; Alloys<small>Sales CRM · demo concept</small></div>
@@ -481,7 +515,7 @@ const reqOfE=eid=>F.find(f=>f.e===eid&&isReq(f));
 const subOf=eid=>SUB.find(x=>x.e===eid);
 const due=()=>FV().filter(f=>!f.done&&f.due<=0).length;
 const GRP={dashboard:'Overview',enquiries:'Sales',email:'Automation',customers:'Accounts',connect:'Settings'};
-const renderNav=v=>{$('#nav').innerHTML=NAV.map(([k,n,p])=>`${GRP[k]?`<div class="grp">${GRP[k]}</div>`:''}<a href="#${k}" class="${k===v?'on':''}"><svg viewBox="0 0 24 24">${p}</svg>${n}${k==='followups'&&REQ().length?`<span class="ct nw" title="New customer requests">${REQ().length}</span>`:''}${k==='followups'&&due()?`<span class="ct">${due()}</span>`:''}${k==='customers'&&unseen().length?`<span class="ct nw" title="New customers">${unseen().length}</span>`:''}${k==='whatsapp'&&CH.some(x=>x.u)?`<span class="ct">${CH.reduce((a,x)=>a+x.u,0)}</span>`:''}</a>`).join('')+'<div class="note">Demo concept. Customers, figures and messages are sample data; nothing is actually sent.</div>'};
+const renderNav=v=>{$('#nav').innerHTML=NAV.map(([k,n,p])=>`${GRP[k]?`<div class="grp">${GRP[k]}</div>`:''}<a href="#${k}" class="${k===v?'on':''}" title="${n}"><svg viewBox="0 0 24 24">${p}</svg><span class="nl">${n}</span>${k==='followups'&&REQ().length?`<span class="ct nw" title="New customer requests">${REQ().length}</span>`:''}${k==='followups'&&due()?`<span class="ct">${due()}</span>`:''}${k==='customers'&&unseen().length?`<span class="ct nw" title="New customers">${unseen().length}</span>`:''}${k==='whatsapp'&&CH.some(x=>x.u)?`<span class="ct">${CH.reduce((a,x)=>a+x.u,0)}</span>`:''}</a>`).join('')+'<div class="note">Demo concept. Customers, figures and messages are sample data; nothing is actually sent.</div>'};
 
 const qItem=e=>{const c=cust(e.c),sc=score(e);return`<button class="qi" data-a="cust" data-id="${c.id}"><span class="pr ${pl(sc.s)}">${pl(sc.s)}</span><span><span class="nm">${esc(c.co)}</span><br><span class="sub">${e.item?esc(e.item)+' · '+esc(e.qty):'Only name received, requirement pending'}</span>${c.o.length?`<br><span class="sub">${esc(prodLine(c,2))}</span>`:''}<br>${sc.r.map((r,i)=>`<span class="tag ${i===0&&c.o.length?'rep':''}">${esc(r)}</span>`).join('')}</span><span class="num">${e.v?L(e.v):'–'}</span></button>`};
 
@@ -524,7 +558,7 @@ function vEnq(){
  <label class="sw"><input type="checkbox" id="rf" ${repFirst?'checked':''}>Previous buyers first</label></div>
  ${qc.length?`<div class="qcm"><span>Matching customers</span>${qc.slice(0,10).map(c=>`<button class="chip" data-a="cust" data-id="${c.id}"><b>${esc(c.co)}</b> · ${esc(c.ct)}${c.city?' · '+esc(c.city):''}</button>`).join('')}${qc.length>10?`<span>+${qc.length-10} more</span>`:''}</div>`:''}
  <div class="tw"><table class="stack enq"><thead><tr><th>Priority</th><th>Customer</th><th>Requirement</th><th class="num">Value</th><th>Stage</th><th>Source</th><th>Next follow-up</th></tr></thead><tbody>
- ${l.map(e=>{const c=cust(e.c),sc=score(e);return`<tr data-a="cust" data-id="${c.id}"><td><span class="pr ${pl(sc.s)}">${pl(sc.s)} · ${sc.s}</span></td><td><div class="co">${esc(c.co)}</div><div class="sm">${esc(c.city)}${c.cn?", "+esc(c.cn):""}</div>${tierTag(c)}${c.o.length?`<div class="sm">${esc(prodLine(c))}</div>`:''}</td><td>${reqOfE(e.id)?'<span class="tag ok">New request</span> ':''}${e.item?`${esc(e.item)}<div class="sm">${esc(e.id)} · ${esc(e.qty)}</div>`:`<span class="tag amb">Requirement pending</span><div class="sm">${esc(e.id)} · only name received</div>${c.o.length?`<div class="sm">Likely needs ${esc(prods(c)[0].g)} (bought ${prods(c)[0].n}×)</div>`:''}${(FS.find(f=>f.c===c.id)||{}).st==='Sent'?'<div class="sm">Form sent, waiting for reply</div>':`<button class="btn s" data-a="sendform" data-id="${c.id}" style="margin-top:6px">Send form on WhatsApp</button>`}`}</td><td class="num">${e.v?L(e.v):'–'}</td><td><select class="st" data-id="${e.id}" aria-label="Stage">${STG.map(s=>`<option ${s===e.st?'selected':''}>${s}</option>`).join('')}</select></td><td>${esc(e.src)}</td><td>${['PO received','Lost'].includes(e.st)?'<span class="sm">Closed</span>':`<span class="tag ${e.fu<0?'rep':e.fu===0?'amb':''}">${rel(e.fu)}</span>`}</td></tr>`}).join('')||(qc.length?'<tr><td colspan="7">No enquiries match. Open a matching customer above.</td></tr>':'<tr><td colspan="7">No enquiries match.</td></tr>')}
+ ${l.map(e=>{const c=cust(e.c),sc=score(e);return`<tr data-a="cust" data-id="${c.id}"><td><span class="pr ${pl(sc.s)}">${pl(sc.s)} · ${sc.s}</span></td><td><div class="co">${esc(c.co)}</div><div class="sm">${esc(c.city)}${c.cn?", "+esc(c.cn):""}</div>${tierTag(c)}${c.o.length?`<div class="sm">${esc(prodLine(c))}</div>`:''}</td><td>${reqOfE(e.id)?'<span class="tag ok">New request</span> ':''}${e.item?`${esc(e.item)}<div class="sm">${esc(e.id)} · ${esc(e.qty)}</div>`:`<span class="tag amb">Requirement pending</span><div class="sm">${esc(e.id)} · only name received</div>${c.o.length?`<div class="sm">Likely needs ${esc(prods(c)[0].g)} (bought ${prods(c)[0].n}×)</div>`:''}${(FS.find(f=>f.c===c.id)||{}).st==='Sent'?'<div class="sm">Form sent, waiting for reply</div>':`<button class="btn s" data-a="sendform" data-id="${c.id}" style="margin-top:6px">Send form on WhatsApp</button>`}`}</td><td class="num">${e.v?L(e.v):'–'}</td><td><select class="st" data-id="${e.id}" aria-label="Stage">${STG.map(s=>`<option ${s===e.st?'selected':''}>${s}</option>`).join('')}</select></td><td>${esc(e.src)}</td><td>${['PO received','Lost'].includes(e.st)?'<span class="sm">Closed</span>':`<span class="tag ${e.fu<0?'bad':e.fu===0?'amb':''}">${rel(e.fu)}</span>`}</td></tr>`}).join('')||(qc.length?'<tr><td colspan="7">No enquiries match. Open a matching customer above.</td></tr>':'<tr><td colspan="7">No enquiries match.</td></tr>')}
  </tbody></table></div><p class="foot">Score: previous buyer +40, plus 4 per past order, value up to +20, overdue follow-up +12, in negotiation +8. Sample data.</p>`}
 
 const reqBtns=eid=>`<button class="btn s k" data-a="racc" data-e="${eid}">Accept</button><button class="btn s" data-a="rrej" data-e="${eid}">Reject</button>`;
@@ -534,8 +568,8 @@ function reqCard(){const l=REQ();if(!l.length)return'';
 function vFu(){
  const srt=l=>l.sort((a,b)=>(cust(b.c).o.length>0)-(cust(a.c).o.length>0)||a.due-b.due);
  const g=[['Overdue',srt(FV().filter(f=>f.due<0)),'red'],['Today',srt(FV().filter(f=>f.due===0)),''],['Upcoming',srt(FV().filter(f=>f.due>0)),'']];
- const card=f=>{const c=cust(f.c);return`<div class="task ${c.o.length?'rp':''} ${f.done?'dn':''}"><div class="t1">${icoT(f.t)}<b>${esc(c.co)}</b></div><div>${tierTag(c)}<span class="tag ${f.due<0?'rep':''}">${rel(f.due)} · ${fd(day(f.due))}</span>${f.e?`<span class="tag">${esc(f.e)}</span>`:''}</div><p>${esc(f.note)}</p>${f.done?'<p>Completed</p>':`<div class="ab">${f.e&&E.some(x=>x.id===f.e&&x.item&&!['PO received','Lost'].includes(x.st))?`<button class="btn s" data-a="deal" data-e="${f.e}">Update deal</button>`:''}<button class="btn s k" data-a="done" data-id="${f.id}">Mark done</button><button class="btn s" data-a="snooze" data-id="${f.id}">Change date</button>${contactBtns(c,f)}</div>`}</div>`};
- return`${flowBar('followups')}<div class="head"><div><h1>Follow-ups and reminders</h1><p>Every quote gets a follow-up automatically. Repeat buyers are marked in red and listed first in each column.</p></div><div class="act"><button class="btn p" data-a="newfu">Add reminder</button></div></div>
+ const card=f=>{const c=cust(f.c);return`<div class="task ${c.o.length?'rp':''} ${f.done?'dn':''}"><div class="t1">${icoT(f.t)}<b>${esc(c.co)}</b></div><div>${tierTag(c)}<span class="tag ${f.due<0?'bad':''}">${rel(f.due)} · ${fd(day(f.due))}</span>${f.e?`<span class="tag">${esc(f.e)}</span>`:''}</div><p>${esc(f.note)}</p>${f.done?'<p>Completed</p>':`<div class="ab">${f.e&&E.some(x=>x.id===f.e&&x.item&&!['PO received','Lost'].includes(x.st))?`<button class="btn s" data-a="deal" data-e="${f.e}">Update deal</button>`:''}<button class="btn s k" data-a="done" data-id="${f.id}">Mark done</button><button class="btn s" data-a="snooze" data-id="${f.id}">Change date</button>${contactBtns(c,f)}</div>`}</div>`};
+ return`${flowBar('followups')}<div class="head"><div><h1>Follow-ups and reminders</h1><p>Every quote gets a follow-up automatically. Repeat buyers are marked in blue and listed first in each column.</p></div><div class="act"><button class="btn p" data-a="newfu">Add reminder</button></div></div>
  ${reqCard()}
  <div class="fu">${g.map(([n,l,cl])=>`<section class="fl"><h2>${n} <span class="cnt ${cl&&l.filter(f=>!f.done).length?'red':''}">${l.filter(f=>!f.done).length}</span></h2>${l.map(card).join('')||'<p class="sm">Nothing here.</p>'}</section>`).join('')}</div>`}
 
@@ -796,7 +830,7 @@ function vDeals(){const all=dealList(),l=all.filter(d=>dfil==='all'||(d.missing?
  const tv=all.reduce((a,d)=>a+d.val,0),tr=all.reduce((a,d)=>a+(d.missing?0:d.rec),0);
  const pc={Paid:'ok',['Partly paid']:'amb',Unpaid:'',Overdue:'rep'};
  return`${flowBar('deals')}<div class="head"><div><h1>Deals done</h1><p>Every confirmed order with its agreed rate, delivery and payment. Record each payment as it comes in, and the balance and status update in the Google Sheet.</p></div></div>
- <div class="kpis" style="margin-bottom:14px"><div class="kpi"><span>Deals closed</span><b>${all.length}</b></div><div class="kpi"><span>Total deal value</span><b>${L(tv)}</b></div><div class="kpi"><span>Payment received</span><b style="color:var(--ok)">${L(tr)}</b></div><div class="kpi"><span>Outstanding</span><b style="color:var(--red)">${L(Math.max(0,tv-tr))}</b><span>${all.filter(d=>!d.missing&&payStatus(d)==='Overdue').length} overdue</span></div></div>
+ <div class="kpis" style="margin-bottom:14px"><div class="kpi"><span>Deals closed</span><b>${all.length}</b></div><div class="kpi"><span>Total deal value</span><b>${L(tv)}</b></div><div class="kpi"><span>Payment received</span><b style="color:var(--ok)">${L(tr)}</b></div><div class="kpi"><span>Outstanding</span><b style="color:var(--bad)">${L(Math.max(0,tv-tr))}</b><span>${all.filter(d=>!d.missing&&payStatus(d)==='Overdue').length} overdue</span></div></div>
  <div class="tools"><div class="seg" role="group" aria-label="Payment filter">${[['all','All'],['Unpaid','Unpaid'],['Partly paid','Partly paid'],['Overdue','Overdue'],['Paid','Paid']].map(([k,n])=>`<button data-a="dfil" data-k="${k}" class="${dfil===k?'on':''}">${n}</button>`).join('')}</div>${live()&&!dealsSheet?'<span class="tag amb">Saved in this browser. Update the sheet script to save deals in Google Sheet.</span>':''}</div>
  <div class="tw"><table class="stack"><thead><tr><th>Customer</th><th>Order</th><th class="num">Value</th><th class="num">Received</th><th class="num">Balance</th><th>Payment</th><th></th></tr></thead><tbody>
  ${l.map(d=>{const c=C.find(x=>x.id===d.c)||{co:d.co,o:[]},ps=d.missing?'':payStatus(d);return`<tr><td><div class="co">${esc(d.co)}</div>${c.id?tierTag(c):''}<div class="sm">Closed ${d.closed?fd(day(off(d.closed))):'–'}${d.inv?' · '+esc(d.inv):''}</div></td>
@@ -1024,6 +1058,7 @@ document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target;
 });
 try{const now0=Date.now();for(const d of JSON.parse(localStorage.getItem(CUSTKEY)||'[]')){if(!d||!d.co||C.some(x=>x.co.toLowerCase()===String(d.co).toLowerCase()))continue;const shift=Math.floor((now0-(d.at||now0))/864e5);newCust({co:String(d.co),ct:String(d.ct||''),ph:String(d.ph||''),em:String(d.em||''),city:String(d.city||''),cn:String(d.cn||''),ind:String(d.ind||''),own:String(d.own||'Rohan'),o:(d.o||[]).map(x=>[(+x[0]||1)+shift,String(x[1]),+x[2]||0])})}}catch(x){}
 $('#today').textContent=today.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+{const b=$('#mtg'),set=c=>{document.body.classList.toggle('nc',c);b.setAttribute('aria-expanded',String(!c));const t=c?'Expand menu':'Collapse menu';b.title=t;b.setAttribute('aria-label',t)};let c0=false;try{c0=localStorage.getItem('scrm-nav')==='closed'}catch(x){}set(c0);b.addEventListener('click',()=>{const c=!document.body.classList.contains('nc');set(c);try{localStorage.setItem('scrm-nav',c?'closed':'open')}catch(x){}})}
 {const u=$('#usr'),m=$('#um');u.textContent=(AUTH.ini||'AD').slice(0,2);$('#umn').textContent=(AUTH.name||'Admin')+' · '+(AUTH.role||'Admin');$('#ume').textContent=AUTH.email||'';
 u.addEventListener('click',e=>{e.stopPropagation();const on=m.classList.toggle('on');u.setAttribute('aria-expanded',on)});
 document.addEventListener('click',e=>{if(!m.contains(e.target)){m.classList.remove('on');u.setAttribute('aria-expanded','false')}});
