@@ -9,6 +9,7 @@ var TZ = 'Asia/Kolkata';
 var RATE = { 'Stainless steel': 3.2, 'Nickel alloys': 32, 'Special alloys': 22, 'Welding consumables': 14, 'Valves, pipes and fittings': 4 }; // ₹ lakh per MT, rough estimate
 
 function doGet(e) {
+  if (!validToken(e && e.parameter && e.parameter.tk)) return json({ ok: false, error: 'auth' });
   var out = { ok: true, updated: new Date().toISOString() };
   ['Customers', 'Orders', 'Enquiries', 'FollowUps', 'FormSubmissions'].forEach(function (n) { out[n] = readTab(n); });
   out.Deals = SpreadsheetApp.getActive().getSheetByName('Deals') ? readTab('Deals') : [];
@@ -21,7 +22,11 @@ function doPost(e) {
   try {
     var b = JSON.parse((e.postData && e.postData.contents) || '{}');
     var res = { ok: true };
+    var open = { form: 1, login: 1 }; // the customer form and sign-in work without a session
+    if (!open[b.action] && !validToken(b.tk)) return json({ ok: false, error: 'auth' });
     switch (b.action) {
+      case 'login': res.user = login(b.email, b.password, b.remember); break;
+      case 'logout': dropToken(b.tk); break;
       case 'addCustomer': res.id = addCustomer(b.customer || {}, b.orders || []); break;
       case 'addCustomers': res.ids = (b.list || []).slice(0, 500).map(function (x) { return addCustomer(x.customer || {}, x.orders || []); }); break;
       case 'addEnquiry': res.id = addEnquiry(b.enquiry || {}); break;
@@ -41,6 +46,56 @@ function doPost(e) {
     lock.releaseLock();
   }
 }
+
+/* ---------- sign-in ----------
+ * Accounts live in the "Users" tab: email | password | name | role | active.
+ * Only rows with role "Admin" and active "Yes" can sign in.
+ * The Users tab is never returned by doGet.
+ */
+var SESSION_HOURS = 12, REMEMBER_DAYS = 7;
+
+function usersTab() {
+  var ss = SpreadsheetApp.getActive(), s = ss.getSheetByName('Users');
+  if (!s) {
+    s = ss.insertSheet('Users');
+    s.getRange(1, 1, 1, 6).setValues([['email', 'password', 'name', 'role', 'active', 'last_login']]).setFontWeight('bold');
+  }
+  return s;
+}
+
+function login(email, password, remember) {
+  var em = clean(email, 100).toLowerCase(), pw = String(password || '');
+  var s = usersTab(), v = s.getDataRange().getValues(), h = v[0].map(function (x) { return String(x).trim().toLowerCase(); });
+  var c = function (k) { return h.indexOf(k); };
+  for (var r = 1; r < v.length; r++) {
+    var row = v[r];
+    if (String(row[c('email')]).trim().toLowerCase() !== em || !em) continue;
+    if (String(row[c('password')]) !== pw || !pw) break;
+    if (String(row[c('role')]).trim().toLowerCase() !== 'admin') throw new Error('Only admin accounts can open the CRM');
+    if (['yes', 'true', 'active', 'y'].indexOf(String(row[c('active')]).trim().toLowerCase()) < 0) throw new Error('This account is switched off');
+    if (c('last_login') >= 0) s.getRange(r + 1, c('last_login') + 1).setValue(nowStr());
+    var name = clean(row[c('name')], 60) || em.split('@')[0];
+    var tk = Utilities.getUuid(), exp = Date.now() + (remember ? REMEMBER_DAYS * 864e5 : SESSION_HOURS * 36e5);
+    var props = PropertiesService.getScriptProperties();
+    var all = props.getProperties(), now = Date.now();
+    Object.keys(all).forEach(function (k) { if (k.indexOf('tk_') === 0) { try { if (JSON.parse(all[k]).exp < now) props.deleteProperty(k); } catch (x) { props.deleteProperty(k); } } });
+    props.setProperty('tk_' + tk, JSON.stringify({ em: em, exp: exp }));
+    logEvent('Signed in: ' + em);
+    var ini = name.split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
+    return { email: em, name: name, role: 'Admin', ini: ini, token: tk, exp: exp };
+  }
+  Utilities.sleep(800); // slow down guessing
+  throw new Error('Email or password is incorrect');
+}
+
+function validToken(tk) {
+  if (!tk || !/^[0-9a-f-]{36}$/i.test(String(tk))) return false;
+  var raw = PropertiesService.getScriptProperties().getProperty('tk_' + tk);
+  if (!raw) return false;
+  try { return JSON.parse(raw).exp > Date.now(); } catch (x) { return false; }
+}
+
+function dropToken(tk) { if (tk) PropertiesService.getScriptProperties().deleteProperty('tk_' + tk); }
 
 /* ---------- helpers ---------- */
 function json(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }

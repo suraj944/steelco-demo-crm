@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Steelco CRM</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e4e8ec,#131619);--pn:light-dark(#fff,#1f2428);--pn2:light-dark(#eef1f3,#262c31);--ink:light-dark(#0b0c0d,#eef1f3);--mut:light-dark(#4b5561,#9aa5af);--ln:light-dark(#c3cbd2,#3a434a);--red:light-dark(#e8251a,#ff4d40);--redbg:light-dark(#fde4e2,#3a1b19)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+@media(max-width:860px){body{grid-template-columns:minmax(0,1fr)}.side{display:none!important}}
+.side{background:#0b0c0d;color:#eef1f3;padding:44px 52px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.side::after{content:"";position:absolute;right:-120px;bottom:-120px;width:420px;height:420px;border-radius:50%;border:56px solid #1f2428}
+.brand{display:flex;align-items:center;gap:12px;font:700 18px 'Inter Tight',sans-serif;position:relative;z-index:1}
+.brand small{display:block;font:500 13px Inter,sans-serif;color:#9aa5af}
+.side h1{font:700 clamp(32px,3.4vw,46px)/1.06 'Inter Tight',sans-serif;margin:0 0 14px;max-width:14ch;position:relative;z-index:1}
+.side p{color:#9aa5af;max-width:44ch;margin:0;position:relative;z-index:1}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;position:relative;z-index:1}
+.flow span{background:#1f2428;border-radius:999px;padding:6px 13px;font-size:14px;font-weight:600}
+.flow span.r{background:#e8251a}
+.flow i{color:#5b656e;font-style:normal;align-self:center}
+.foot{font-size:13px;color:#6b757e;position:relative;z-index:1}
+main{display:grid;place-items:center;padding:32px 20px}
+.card{width:100%;max-width:400px}
+.mb{display:none;align-items:center;gap:10px;font:700 17px 'Inter Tight',sans-serif;margin-bottom:28px}
+@media(max-width:860px){.mb{display:flex}}
+h2{font:700 30px/1.1 'Inter Tight',sans-serif;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 26px}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+.f{margin-bottom:16px}
+input[type=email],input[type=password],input[type=text]{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--pn);border:1.5px solid var(--ln);border-radius:10px;padding:12px 14px;min-height:48px}
+input:focus{outline:none;border-color:var(--ink)}
+.pw{position:relative}.pw input{padding-right:70px}
+.pw button{position:absolute;right:6px;top:6px;bottom:6px;border:0;background:var(--pn2);color:var(--ink);border-radius:7px;padding:0 10px;font:600 13px Inter,sans-serif;cursor:pointer}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 20px;font-size:14px}
+.row label{display:flex;align-items:center;gap:8px;margin:0;font-weight:500;cursor:pointer}
+.row input{width:18px;height:18px;accent-color:#e8251a}
+.go{width:100%;min-height:50px;border:0;border-radius:10px;background:#e8251a;color:#fff;font:700 16px Inter,sans-serif;cursor:pointer}
+.go:hover{background:#c91d13}.go:focus-visible,.pw button:focus-visible,.demo button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.go[disabled]{opacity:.7;cursor:wait}
+.err{display:none;background:var(--redbg);color:var(--red);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:500;margin-bottom:16px}
+.err.on{display:block}
+.demo{margin-top:26px;border:1px dashed var(--ln);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--mut)}
+.demo b{color:var(--ink)}
+.demo .acc{display:grid;gap:8px;margin-top:10px}
+.demo button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:var(--pn);border:1px solid var(--ln);border-radius:9px;padding:10px 12px;font:14px Inter,sans-serif;color:var(--ink);cursor:pointer;min-height:44px}
+.demo button:hover{border-color:var(--ink)}
+.demo button span{color:var(--mut);font-size:13px}
+.note{font-size:12.5px;color:var(--mut);margin-top:14px}
+@media(prefers-reduced-motion:no-preference){.go{transition:background .15s}}
+</style>
+</head>
+<body>
+<aside class="side">
+ <div class="brand"><svg width="38" height="38" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#e8251a"/><path d="M9 9h16v4h-6v8h6v4H9v-4h6v-8H9z" fill="#fff"/></svg><div>Steelco Metal &amp; Alloys<small>Sales CRM · demo concept</small></div></div>
+ <div>
+  <h1>Every enquiry, followed up to payment.</h1>
+  <p>Leads from the form and WhatsApp, follow-ups with dates, deal updates after every call, and payments tracked until paid.</p>
+  <div class="flow"><span>Leads</span><i>→</i><span>Follow-ups</span><i>→</i><span class="r">Deals done</span></div>
+ </div>
+ <div class="foot">Stainless steel, nickel &amp; special alloys · Mumbai</div>
+</aside>
+<main>
+ <form class="card" id="lf" novalidate>
+  <div class="mb"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#e8251a"/><path d="M9 9h16v4h-6v8h6v4H9v-4h6v-8H9z" fill="#fff"/></svg>Steelco CRM</div>
+  <h2>Sign in</h2>
+  <p class="sub">Admin access only. Use the email and password from the Users sheet.</p>
+  <div class="err" id="er" role="alert"></div>
+  <div class="f"><label for="em">Email</label><input id="em" type="email" autocomplete="username" placeholder="admin@company.com" required></div>
+  <div class="f"><label for="pw">Password</label><div class="pw"><input id="pw" type="password" autocomplete="current-password" required><button type="button" id="sh" aria-label="Show password">Show</button></div></div>
+  <div class="row"><label><input type="checkbox" id="rm" checked> Keep me signed in</label></div>
+  <button class="go" id="go" type="submit">Sign in</button>
+  <p class="note">Only admin accounts listed in the Users tab of the CRM Google Sheet can sign in.</p>
+ </form>
+</main>
+<script>
+{
+const DEFAULT_DB='https://script.google.com/macros/s/AKfycbwKsfq8B3r0A6nKDDTQTJRLe0MO8HMQj_dauyc4DQzzyOE2hXCvIv3ZVdkBdA9phFgo/exec';
+const okDb=u=>/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(String(u||'').trim());
+const DB=(()=>{try{const l=localStorage.getItem('scrm-db');return okDb(l)?l.trim():DEFAULT_DB}catch(x){return DEFAULT_DB}})();
+const $=s=>document.querySelector(s);
+const next=()=>'index.html'+(/^#[a-z]+$/.test(location.hash)?location.hash:'');
+let have=null;try{have=JSON.parse(sessionStorage.getItem('scrm-auth')||localStorage.getItem('scrm-auth')||'null')}catch(x){}
+if(have&&have.token&&(!have.exp||have.exp>Date.now()))location.replace(next());
+const err=m=>{const e=$('#er');e.textContent=m;e.classList.add('on')};
+if(/expired=1/.test(location.search))err('Your session ended. Please sign in again.');
+$('#sh').addEventListener('click',()=>{const p=$('#pw'),s=p.type==='password';p.type=s?'text':'password';$('#sh').textContent=s?'Hide':'Show';$('#sh').setAttribute('aria-label',s?'Hide password':'Show password')});
+$('#lf').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const em=$('#em').value.trim().toLowerCase(),pw=$('#pw').value,rm=$('#rm').checked;
+ if(!em||!pw){err('Enter your email and password.');return}
+ const g=$('#go');g.disabled=true;g.textContent='Checking…';$('#er').classList.remove('on');
+ try{
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),25000);
+  const r=await fetch(DB,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'login',email:em,password:pw,remember:rm})});
+  clearTimeout(tm);
+  const j=await r.json();
+  if(!j.ok){
+   if(/unknown action/i.test(j.error||''))throw new Error('Sign-in is not switched on in the Google Sheet yet. Deploy the new Apps Script version, then try again.');
+   throw new Error(j.error||'Sign-in failed.');
+  }
+  const u=j.user,a=JSON.stringify({email:u.email,name:u.name,role:u.role,ini:u.ini,token:u.token,exp:u.exp});
+  try{if(rm){localStorage.setItem('scrm-auth',a);sessionStorage.removeItem('scrm-auth')}else{localStorage.removeItem('scrm-auth');sessionStorage.setItem('scrm-auth',a)}}catch(x){}
+  g.textContent='Opening CRM…';
+  location.replace(next());
+ }catch(x){
+  err(x.name==='AbortError'||x instanceof TypeError?'Could not reach the Google Sheet. Check your internet and try again.':x.message);
+  g.disabled=false;g.textContent='Sign in';$('#pw').select();
+ }
+});
+}
+</script>
+</body>
+</html>

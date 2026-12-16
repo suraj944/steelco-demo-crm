@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>window.AUTH=(()=>{let a=null;try{a=JSON.parse(sessionStorage.getItem('scrm-auth')||localStorage.getItem('scrm-auth')||'null')}catch(x){}if(!a||!a.token||(a.exp&&a.exp<Date.now())){try{localStorage.removeItem('scrm-auth');sessionStorage.removeItem('scrm-auth')}catch(x){}location.replace('login.html'+(/^#[a-z]+$/.test(location.hash)?location.hash:''));document.documentElement.style.visibility='hidden'}return a||{}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Steelco demo CRM</title>
 <meta name="claude:search" content="A clickable demo CRM concept for a stainless steel and nickel alloy stockist. Sales staff see a priority queue where previous buyers come first, with new or previous customer tags, times bought and products bought. They track enquiries and reminders, run email sequences and WhatsApp broadcasts, and share a real requirement form link with customers.">
@@ -24,7 +25,8 @@ button{cursor:pointer}
 .brand{display:flex;align-items:center;gap:10px;font-family:"Inter Tight";font-weight:600;font-size:17px}
 .brand small{display:block;font:400 13px Inter;color:#aeb6bd}
 .demo{margin-left:auto;font-size:13px;color:#d5dbe0;border:1px solid #444b52;border-radius:999px;padding:4px 12px}
-.usr{width:36px;height:36px;border-radius:50%;background:#e8251a;display:grid;place-items:center;font-weight:600;font-size:14px}
+.usr{width:36px;height:36px;border-radius:50%;background:#e8251a;display:grid;place-items:center;font-weight:600;font-size:14px;color:#fff;border:0;cursor:pointer;font-family:inherit;flex:none}.usr:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.um{position:fixed;top:60px;right:14px;z-index:40;background:var(--pn);color:var(--ink);border:1px solid var(--ln);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.25);padding:14px;width:250px;display:none}.um.on{display:block}.um b{display:block}.um small{display:block;color:var(--mut);font-size:13px;margin-bottom:12px;overflow-wrap:anywhere}.um button{width:100%;min-height:42px;border-radius:9px;border:1px solid var(--ln);background:var(--pn2);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}.um button:hover{border-color:var(--red);color:var(--red)}
 .shell{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:calc(100% - 60px)}
 nav{background:var(--pn);border-right:1px solid var(--ln);padding:16px 12px;display:flex;flex-direction:column;gap:2px;position:sticky;top:60px;align-self:start;min-height:calc(100vh - 58px)}
 nav .grp{font-size:12px;font-weight:600;color:var(--mut);padding:14px 12px 4px}nav .grp:first-child{padding-top:0}
@@ -257,7 +259,8 @@ dialog::backdrop{background:rgba(10,12,14,.55)}
   </div>
   <input class="gs" id="gs" type="search" placeholder="Search name, company, phone, grade or RFQ" aria-label="Search">
   <a class="wst" id="wst" href="#connect"></a><a class="wst db" id="dbst" href="#connect"></a><span class="demo">Demo · sample data</span><span class="today" id="today"></span>
-  <div class="usr" title="Sales desk">SD</div>
+  <button class="usr" id="usr" type="button" aria-haspopup="true" aria-expanded="false" title="Account">AD</button>
+  <div class="um" id="um"><b id="umn"></b><small id="ume"></small><button type="button" id="uout">Sign out</button></div>
 </header>
 <div class="shell">
   <nav id="nav" aria-label="Sections"></nav>
@@ -710,8 +713,9 @@ let dbState=DB?'loading':'off',dbErr='',dbAt=null,dbForms=-1,dbBusy=0;
 const live=()=>dbState==='live';
 const ds=n=>{const d=day(n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const off=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v||''));return m?Math.round((new Date(+m[1],m[2]-1,+m[3])-today)/864e5):0};
-const dbGet=async()=>{const r=await fetch(DB+'?action=all&t='+Date.now());let j;try{j=await r.json()}catch(x){throw new Error('the URL did not return CRM data. In Apps Script set Who has access to Anyone and use the /exec URL')}if(!j.ok)throw new Error(j.error||'Sheet error');return j};
-const dbPost=async b=>{const r=await fetch(DB,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)});const j=await r.json();if(!j.ok)throw new Error(j.error||'Sheet error');return j};
+const authOut=()=>{try{localStorage.removeItem('scrm-auth');sessionStorage.removeItem('scrm-auth')}catch(x){}location.replace('login.html?expired=1')};
+const dbGet=async()=>{const r=await fetch(DB+'?action=all&tk='+encodeURIComponent(AUTH.token||'')+'&t='+Date.now());let j;try{j=await r.json()}catch(x){throw new Error('the URL did not return CRM data. In Apps Script set Who has access to Anyone and use the /exec URL')}if(!j.ok){if(j.error==='auth')authOut();throw new Error(j.error||'Sheet error')}return j};
+const dbPost=async b=>{const r=await fetch(DB,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...b,tk:AUTH.token||''})});const j=await r.json();if(!j.ok){if(j.error==='auth')authOut();throw new Error(j.error||'Sheet error')}return j};
 const dbSend=(b,reload)=>{if(!live())return Promise.resolve(null);dbBusy++;dbPaint();
  return dbPost(b).then(j=>reload?dbLoad(true).then(()=>j):j).catch(x=>{toast('Not saved to Google Sheet: '+(x.message||x));return null}).finally(()=>{dbBusy--;dbPaint()})};
 const nv=x=>x&&x!=='Not given'?x:'';
@@ -1018,6 +1022,11 @@ document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target;
 });
 try{const now0=Date.now();for(const d of JSON.parse(localStorage.getItem(CUSTKEY)||'[]')){if(!d||!d.co||C.some(x=>x.co.toLowerCase()===String(d.co).toLowerCase()))continue;const shift=Math.floor((now0-(d.at||now0))/864e5);newCust({co:String(d.co),ct:String(d.ct||''),ph:String(d.ph||''),em:String(d.em||''),city:String(d.city||''),cn:String(d.cn||''),ind:String(d.ind||''),own:String(d.own||'Rohan'),o:(d.o||[]).map(x=>[(+x[0]||1)+shift,String(x[1]),+x[2]||0])})}}catch(x){}
 $('#today').textContent=today.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+{const u=$('#usr'),m=$('#um');u.textContent=(AUTH.ini||'AD').slice(0,2);$('#umn').textContent=(AUTH.name||'Admin')+' · '+(AUTH.role||'Admin');$('#ume').textContent=AUTH.email||'';
+u.addEventListener('click',e=>{e.stopPropagation();const on=m.classList.toggle('on');u.setAttribute('aria-expanded',on)});
+document.addEventListener('click',e=>{if(!m.contains(e.target)){m.classList.remove('on');u.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')m.classList.remove('on')});
+$('#uout').addEventListener('click',()=>{const tk=AUTH.token;try{if(DB&&tk)fetch(DB,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'logout',tk})}).catch(()=>{})}catch(x){}try{localStorage.removeItem('scrm-auth');sessionStorage.removeItem('scrm-auth')}catch(x){}setTimeout(()=>location.replace('login.html'),150)})}
 const ldStep=(i,st)=>{const e=$('#ld'+i);if(e)e.className=st};
 const ldDone=()=>{const t0=performance.now();return()=>{const w=Math.max(0,900-(performance.now()-t0));setTimeout(()=>{ldStep(3,'ok');setTimeout(()=>{const l=$('#ld');if(!l)return;l.classList.add('out');setTimeout(()=>l.remove(),400)},250)},w)}};
 const ldEnd=ldDone();setTimeout(()=>{if($('#ld'))ldEnd()},20000);ldStep(1,'ok');ldStep(2,'on');
