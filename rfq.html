@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Material requirement form</title>
+<meta name="description" content="Share your stainless steel, nickel alloy or special alloy requirement: grade, form, size, quantity and certificates. Demo form for Steelco Metal & Alloys.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e3e7eb,#131619);--pn:light-dark(#fff,#1d2226);--pn2:light-dark(#f2f4f6,#252b30);--ink:light-dark(#0b0c0d,#eef1f3);--mut:light-dark(#4b5561,#9aa5af);--ln:light-dark(#d3d9de,#30373d);--red:light-dark(#e8251a,#ff4d40);--ok:light-dark(#1d7a46,#4cc483);--okbg:light-dark(#dcf2e4,#17352a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.top{background:#0b0c0d;color:#fff}
+.top .in{max-width:720px;margin:auto;padding:18px 16px 70px;display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;gap:10px;align-items:center;font:600 17px "Inter Tight"}
+.brand small{display:block;font:400 13px Inter;color:#aeb6bd}
+.top h1{font-size:clamp(26px,5vw,34px)}
+.top p{margin:0;color:#c9d0d6;max-width:56ch}
+.trust{display:flex;gap:8px;flex-wrap:wrap}
+.trust span{font-size:13px;border:1px solid #3a4148;border-radius:999px;padding:3px 10px;color:#d5dbe0}
+main{max-width:720px;margin:-52px auto 0;padding:0 16px 40px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:20px;box-shadow:0 4px 18px rgba(16,24,40,.08);margin-bottom:16px}
+.card h2{font-size:18px;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.card h2 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:600 13px Inter;flex:none}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;margin-bottom:14px}
+label.f small{font-weight:400;color:var(--mut)}
+input,select,textarea{font-size:16px;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;background:var(--pn);min-height:46px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.it{border:1px solid var(--ln);background:var(--pn2);border-radius:12px;padding:14px 14px 0;margin-bottom:12px;position:relative}
+.it .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:600;font-size:14px}
+.rm{border:0;background:none;color:var(--red);font-size:14px;min-height:36px;cursor:pointer}
+.btn{border:1px solid var(--ln);background:var(--pn);border-radius:10px;padding:10px 16px;min-height:46px;font-weight:600;cursor:pointer}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff;width:100%;font-size:17px;min-height:54px}
+.ck{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+.ck label{display:flex;gap:10px;align-items:center;font-size:15px;min-height:44px;border:1px solid var(--ln);border-radius:10px;padding:8px 12px;cursor:pointer}
+.ck input{width:20px;height:20px;min-height:0;accent-color:#e8251a;flex:none}
+.done{text-align:center;padding:28px 20px}
+.done .tick{width:64px;height:64px;border-radius:50%;background:var(--okbg);color:var(--ok);display:grid;place-items:center;margin:0 auto 14px;font-size:30px}
+.sum{text-align:left;background:var(--pn2);border-radius:10px;padding:12px 14px;white-space:pre-wrap;font-size:14px;margin:16px 0}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;background:#1fa855;color:#fff;border-radius:10px;min-height:52px;font-weight:600;text-decoration:none;font-size:17px}
+.foot{font-size:13px;color:var(--mut);text-align:center}
+.err{color:var(--red);font-size:14px;margin:-6px 0 12px}
+@media(max-width:520px){.r2,.ck{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+ <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#e8251a"/><path d="M9 9h16v4h-6v8h6v4H9v-4h6v-8H9z" fill="#fff"/></svg><div>Steelco Metal &amp; Alloys<small>Stainless steel · Nickel alloys · Special alloys</small></div></div>
+ <h1>Tell us what material you need</h1>
+ <p>Fill this in about a minute. Our sales team will reply with price and delivery, usually within one business day.</p>
+ <div class="trust"><span>Ex-stock Mumbai</span><span>EN 10204 3.1 / 3.2 certificates</span><span>Third-party inspection on request</span></div>
+</div></header>
+<main>
+<form id="f" novalidate>
+ <section class="card"><h2><i>1</i>Your details</h2>
+  <label class="f">Your name<input id="n" autocomplete="name" required></label>
+  <label class="f">Company<input id="c" autocomplete="organization" required></label>
+  <div class="r2"><label class="f">WhatsApp number<input id="p" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 …" required></label><label class="f">Email <small>optional</small><input id="e" type="email" autocomplete="email"></label></div>
+  <p class="err" id="er1" hidden>Please fill in your name, company and WhatsApp number.</p>
+ </section>
+ <section class="card"><h2><i>2</i>Products you need</h2>
+  <div id="items"></div>
+  <button type="button" class="btn" id="add">+ Add another product</button>
+ </section>
+ <section class="card"><h2><i>3</i>Delivery and documents</h2>
+  <div class="r2"><label class="f">Delivery city or port<input id="d" placeholder="e.g. Jebel Ali, Dubai"></label>
+  <label class="f">Needed by<select id="w"><option>Urgent, this week</option><option selected>Within 2 weeks</option><option>Within a month</option><option>Only checking price</option></select></label></div>
+  <p style="font-size:14px;font-weight:600;margin:0 0 8px">Certificates and inspection</p>
+  <div class="ck" id="ck"></div>
+  <label class="f" style="margin-top:14px">Drawing, BOM or spec sheet <small>optional, you can also send it on WhatsApp</small><input id="file" type="file" accept=".pdf,.jpg,.jpeg,.png,.xlsx,.xls,.csv,.doc,.docx"></label>
+  <label class="f">Anything else<textarea id="x" placeholder="Tolerances, finish, packing, mill preference"></textarea></label>
+ </section>
+ <button class="btn p">Send my requirement</button>
+ <p class="foot" style="margin-top:14px">Demo form prepared for Steelco Metal &amp; Alloys as part of a CRM concept.</p>
+</form>
+<section class="card done" id="ok" hidden>
+ <div class="tick">✓</div>
+ <h1 style="font-size:26px">Thank you, your requirement is ready</h1>
+ <p style="color:var(--mut);margin:8px 0 0">Tap the button below to send it to our sales team on WhatsApp.</p>
+ <div class="sum" id="sum"></div>
+ <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+ <p class="foot" style="margin-top:14px" id="hint"></p>
+ <button class="btn" id="again" style="margin-top:6px">Fill another requirement</button>
+</section>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CAT={'Stainless steel':['SS 304','SS 316L','SS 316','SS 310S','SS 321','904L','Duplex 2205','Super Duplex 2507'],'Nickel alloys':['Inconel 600','Inconel 625','Inconel 718','Monel 400','Monel K500','Hastelloy C276','Hastelloy C22','Incoloy 800','Incoloy 825'],'Special alloys':['Titanium Gr.2','Titanium Gr.5','Cu-Ni 90/10','Cu-Ni 70/30','NAB','Tantalum','Zirconium'],'Welding consumables':['ER NiCrMo-3','ERNiCu-7','ER2209','ER316L','ENiCrFe-3'],'Valves, pipes and fittings':['Butterfly valve','Ball valve','Pipe fittings','Flanges','MS gratings','Carbon steel']};
+const FORMS=['Plate','Sheet','Coil','Round bar','Seamless pipe','Welded pipe','Tube','Fittings','Flanges','Valves','Filler wire','Electrodes','Gratings'];
+const CERT=['EN 10204 3.1','EN 10204 3.2','NACE MR0175','PED','Third-party inspection','PMI test'];
+const P=new URLSearchParams(location.search);
+const to=(P.get('to')||'').replace(/\D/g,'');
+let k=0;
+const row=(cat,g)=>{k++;cat=CAT[cat]?cat:'Stainless steel';return`<div class="it" data-k="${k}"><div class="hd">Product <button type="button" class="rm" data-rm="${k}">Remove</button></div>
+<div class="r2"><label class="f">Product type<select class="ic">${Object.keys(CAT).map(x=>`<option ${x===cat?'selected':''}>${x}</option>`).join('')}</select></label>
+<label class="f">Grade<select class="ig">${CAT[cat].map(x=>`<option ${x===g?'selected':''}>${x}</option>`).join('')}<option>Other or not sure</option></select></label></div>
+<div class="r2"><label class="f">Form<select class="iff">${FORMS.map(x=>`<option>${x}</option>`).join('')}</select></label>
+<label class="f">Size or specification<input class="is" placeholder="e.g. 10mm thick, 6&quot; Sch 40"></label></div>
+<div class="r2"><label class="f">Quantity<input class="iq" type="number" min="0" step="any" inputmode="decimal" value="1"></label>
+<label class="f">Unit<select class="iu"><option>MT</option><option>kg</option><option>metres</option><option>nos</option></select></label></div></div>`};
+const g0=P.get('g')||'';const c0=Object.keys(CAT).find(x=>CAT[x].includes(g0))||'Nickel alloys';
+$('#items').innerHTML=row(c0,g0||'Inconel 625');
+$('#ck').innerHTML=CERT.map((x,i)=>`<label><input type="checkbox" value="${x}" ${i===0?'checked':''}>${x}</label>`).join('');
+for(const [id,key] of [['n','n'],['c','c'],['p','p'],['e','e'],['d','d']])if(P.get(key))$('#'+id).value=P.get(key);
+$('#add').onclick=()=>$('#items').insertAdjacentHTML('beforeend',row('Stainless steel'));
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-rm]');if(b&&document.querySelectorAll('.it').length>1)b.closest('.it').remove()});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.classList.contains('ic'))t.closest('.it').querySelector('.ig').innerHTML=CAT[t.value].map(x=>`<option>${x}</option>`).join('')+'<option>Other or not sure</option>'});
+$('#f').addEventListener('submit',ev=>{ev.preventDefault();
+ const n=$('#n').value.trim(),c=$('#c').value.trim(),p=$('#p').value.trim();
+ if(!n||!c||!p){$('#er1').hidden=false;$('#n').closest('.card').scrollIntoView({behavior:'smooth'});return}
+ const items=[...document.querySelectorAll('.it')].map(r=>({cat:r.querySelector('.ic').value,g:r.querySelector('.ig').value,f:r.querySelector('.iff').value,s:r.querySelector('.is').value.trim(),q:+r.querySelector('.iq').value||0,u:r.querySelector('.iu').value}));
+ const certs=[...document.querySelectorAll('#ck input:checked')].map(x=>x.value);
+ const file=$('#file').files[0];
+ const d={id:Date.now(),name:n,co:c,ph:p,em:$('#e').value.trim(),city:$('#d').value.trim(),when:$('#w').value,certs,items,notes:$('#x').value.trim(),file:file?file.name:''};
+ try{const a=JSON.parse(localStorage.getItem('scrm-rfq')||'[]');a.push(d);localStorage.setItem('scrm-rfq',JSON.stringify(a))}catch(x){}
+ const txt=`*Material requirement*\nName: ${n}\nCompany: ${c}\nWhatsApp: ${p}${d.em?'\nEmail: '+d.em:''}\n\n`+items.map((i,j)=>`${j+1}. ${i.g} ${i.f.toLowerCase()}${i.s?', '+i.s:''}: ${i.q} ${i.u}`).join('\n')+`\n\nDeliver to: ${d.city||'not given'}\nNeeded: ${d.when}\nCertificates: ${certs.join(', ')||'none'}${d.notes?'\nNotes: '+d.notes:''}${d.file?'\nDrawing: '+d.file+' (will send here)':''}`;
+ $('#sum').textContent=txt.replace(/\*/g,'');
+ $('#wa').href=`https://wa.me/${to}?text=${encodeURIComponent(txt)}`;
+ $('#hint').textContent=d.file?'Please attach your drawing in the WhatsApp chat as well.':'';
+ $('#f').hidden=true;$('#ok').hidden=false;scrollTo(0,0)});
+$('#again').onclick=()=>{$('#ok').hidden=true;$('#f').hidden=false;$('#items').innerHTML=row('Stainless steel');scrollTo(0,0)};
+}
+</script>
+</body>
+</html>

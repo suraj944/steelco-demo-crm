@@ -4,42 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Steelco demo CRM</title>
-<meta name="claude:search" content="A clickable demo CRM concept for a stainless steel and nickel alloy stockist. Sales staff see a priority queue where previous buyers come first, with tags for new or previous customers, times bought and products bought. They track RFQ enquiries and reminders, run email sequences, send WhatsApp broadcasts and a requirement form. Steel-grey control-room look with a red accent, similar to HubSpot or Zoho CRM. All data is sample data.">
+<meta name="claude:search" content="A clickable demo CRM concept for a stainless steel and nickel alloy stockist. Sales staff see a priority queue where previous buyers come first, with new or previous customer tags, times bought and products bought. They track enquiries and reminders, run email sequences and WhatsApp broadcasts, and share a real requirement form link with customers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--pn:light-dark(#fff,#1f2428);--pn2:light-dark(#eef1f3,#262c31);--ink:light-dark(#0b0c0d,#eef1f3);--mut:light-dark(#4b5561,#9aa5af);--ln:light-dark(#c3cad1,#333a40);--red:light-dark(#e8251a,#ff4d40);--redbg:light-dark(#fde4e2,#3a1b19);--top:#0b0c0d;--ok:light-dark(#1d7a46,#4cc483);--okbg:light-dark(#dcf2e4,#17352a);--amb:light-dark(#9a5b00,#f0b24a);--ambbg:light-dark(#fff0d6,#3a2c12);--wa:light-dark(#d9f5df,#1d3b2a);--chat:light-dark(#ece5dd,#101417)}
+:root{color-scheme:light dark;--bg:light-dark(#e4e8ec,#131619);--pn:light-dark(#fff,#1f2428);--pn2:light-dark(#eef1f3,#262c31);--ink:light-dark(#0b0c0d,#eef1f3);--mut:light-dark(#4b5561,#9aa5af);--ln:light-dark(#d5dbe0,#30373d);--red:light-dark(#e8251a,#ff4d40);--redbg:light-dark(#fde4e2,#3a1b19);--top:#0b0c0d;--ok:light-dark(#1d7a46,#4cc483);--okbg:light-dark(#dcf2e4,#17352a);--amb:light-dark(#9a5b00,#f0b24a);--ambbg:light-dark(#fff0d6,#3a2c12);--wa:light-dark(#d9f5df,#1d3b2a);--chat:light-dark(#ece5dd,#101417)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;margin:0;line-height:1.1}
-h1{font-size:clamp(26px,3.4vw,40px)}h2{font-size:19px}h3{font-size:16px}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;margin:0;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(24px,2.6vw,30px)}h2{font-size:19px}h3{font-size:16px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.top{background:var(--top);color:#fff;display:flex;align-items:center;gap:14px;padding:10px max(16px,2vw);flex-wrap:wrap}
+.top{background:var(--top);color:#fff;display:flex;align-items:center;gap:14px;padding:10px max(16px,2vw);flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.gs{flex:0 1 380px;margin-left:24px;background:#1b1e21;border:1px solid #2f353b;border-radius:8px;color:#fff;padding:8px 12px;font-size:15px;min-height:40px}.gs::placeholder{color:#8d969e}
+.today{font-size:13px;color:#aeb6bd}
 .brand{display:flex;align-items:center;gap:10px;font-family:"Inter Tight";font-weight:600;font-size:17px}
 .brand small{display:block;font:400 13px Inter;color:#aeb6bd}
 .demo{margin-left:auto;font-size:13px;color:#d5dbe0;border:1px solid #444b52;border-radius:999px;padding:4px 12px}
 .usr{width:36px;height:36px;border-radius:50%;background:#e8251a;display:grid;place-items:center;font-weight:600;font-size:14px}
 .shell{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:calc(100% - 60px)}
-nav{background:var(--pn);border-right:1px solid var(--ln);padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+nav{background:var(--pn);border-right:1px solid var(--ln);padding:16px 12px;display:flex;flex-direction:column;gap:2px;position:sticky;top:60px;align-self:start;min-height:calc(100vh - 58px)}
+nav .grp{font-size:12px;font-weight:600;color:var(--mut);padding:14px 12px 4px}nav .grp:first-child{padding-top:0}
 nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500;min-height:44px}
 nav a svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}
-nav a.on{background:var(--ink);color:var(--pn)}
+nav a.on{background:var(--pn2);color:var(--ink);font-weight:600;box-shadow:inset 3px 0 0 var(--red)}
+nav a:hover{background:var(--pn2)}
 nav a .ct{margin-left:auto;background:var(--red);color:#fff;font-size:12px;border-radius:999px;padding:1px 8px}
 nav .note{margin-top:auto;font-size:13px;color:var(--mut);padding:12px}
 main{padding:clamp(16px,2.4vw,32px);max-width:1320px;width:100%}
 .head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.head p{margin:6px 0 0;color:var(--mut);max-width:70ch}
+.head p{margin:6px 0 0;color:var(--mut);max-width:75ch;font-size:15px}
+.crumb{font-size:13px;color:var(--mut);margin-bottom:6px}
 .head .act{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.btn{border:1px solid var(--ln);background:var(--pn);border-radius:8px;padding:9px 14px;min-height:40px;font-weight:500}
+.btn{border:1px solid var(--ln);background:var(--pn);border-radius:8px;padding:9px 14px;min-height:40px;font-weight:600;font-size:14px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.p{box-shadow:0 1px 2px rgba(232,37,26,.3)}
 .btn:hover{border-color:var(--ink)}
 .btn.p{background:var(--red);border-color:var(--red);color:#fff}
 .btn.k{background:var(--ink);border-color:var(--ink);color:var(--pn)}
 .btn.s{padding:5px 10px;min-height:34px;font-size:14px}
-.card{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:18px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.kpi,.tw,.task,.cc,.cl,.chatw{box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.lk{background:var(--pn2);border:1px dashed var(--ln);border-radius:8px;padding:10px 12px;font-size:13px;overflow-wrap:anywhere}
 .card>h2,.card>.ch{margin-bottom:12px}
 .ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ch h2{margin:0}.ch .r{margin-left:auto;font-size:13px;color:var(--mut)}
 .grid{display:grid;gap:16px}
@@ -179,7 +187,7 @@ dialog::backdrop{background:rgba(10,12,14,.55)}
 #toast div{background:var(--top);color:#fff;border-radius:10px;padding:12px 16px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25);border-left:4px solid #e8251a}
 .foot{font-size:13px;color:var(--mut);margin-top:24px}
 @media(max-width:1100px){.wa3{grid-template-columns:240px minmax(0,1fr)}.wa3>.side{grid-column:1/-1}}
-@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--ln);padding:8px}nav a{flex:none}nav .note{display:none}.dash,.ed,.bc,.fu,.fv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--ln);padding:8px;position:static;min-height:0}nav .grp{display:none}.gs{display:none}nav a{flex:none}nav .note{display:none}.dash,.ed,.bc,.fu,.fv{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.wa3{grid-template-columns:minmax(0,1fr)}.cl{max-height:260px;overflow-y:auto}.demo{display:none}.bar{grid-template-columns:84px minmax(0,1fr) 62px}.row2{grid-template-columns:1fr}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -192,7 +200,8 @@ dialog::backdrop{background:rgba(10,12,14,.55)}
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#e8251a"/><path d="M9 9h16v4h-6v8h6v4H9v-4h6v-8H9z" fill="#fff"/></svg>
     <div>Steelco Metal &amp; Alloys<small>Sales CRM · demo concept</small></div>
   </div>
-  <span class="demo">Concept for evaluation, all records are sample data</span>
+  <input class="gs" id="gs" type="search" placeholder="Search customers, grades or RFQ numbers" aria-label="Search">
+  <span class="demo">Demo · sample data</span><span class="today" id="today"></span>
   <div class="usr" title="Sales desk">SD</div>
 </header>
 <div class="shell">
@@ -338,6 +347,9 @@ const A=[
 ];
 const FS=[{c:12,st:'Submitted',t:'Yesterday'},{c:11,st:'Opened',t:'Mon'},{c:14,st:'Sent',t:'Mon'}];
 let formFor=0;
+const FORM_URL='https://suraj944.github.io/steelco-demo-crm/rfq.html';
+let waNum='';try{waNum=localStorage.getItem('scrm-wa')||''}catch(x){}
+const flink=c=>{const q=new URLSearchParams();if(c){q.set('c',c.co);q.set('n',c.ct);if(/\d/.test(c.ph)&&!/555/.test(c.ph))q.set('p',c.ph);const p=prods(c)[0];if(p)q.set('g',p.g)}if(waNum)q.set('to',waNum.replace(/\D/g,''));const s=q.toString();return FORM_URL+(s?'?'+s:'')};
 const REV=[[38.2,12.1],[44.6,15.8],[41.0,19.4],[52.3,14.2],[49.8,21.6],[58.9,17.5]];
 
 /* ---------- priority ---------- */
@@ -372,7 +384,8 @@ const NAV=[
  ['customers','Customers','<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-5.6"/>']
 ];
 const due=()=>F.filter(f=>!f.done&&f.due<=0).length;
-const renderNav=v=>{$('#nav').innerHTML=NAV.map(([k,n,p])=>`<a href="#${k}" class="${k===v?'on':''}"><svg viewBox="0 0 24 24">${p}</svg>${n}${k==='followups'&&due()?`<span class="ct">${due()}</span>`:''}${k==='whatsapp'&&CH.some(x=>x.u)?`<span class="ct">${CH.reduce((a,x)=>a+x.u,0)}</span>`:''}</a>`).join('')+'<div class="note">Demo concept. Customers, figures and messages are sample data; nothing is actually sent.</div>'};
+const GRP={dashboard:'Overview',enquiries:'Sales',email:'Automation',customers:'Accounts'};
+const renderNav=v=>{$('#nav').innerHTML=NAV.map(([k,n,p])=>`${GRP[k]?`<div class="grp">${GRP[k]}</div>`:''}<a href="#${k}" class="${k===v?'on':''}"><svg viewBox="0 0 24 24">${p}</svg>${n}${k==='followups'&&due()?`<span class="ct">${due()}</span>`:''}${k==='whatsapp'&&CH.some(x=>x.u)?`<span class="ct">${CH.reduce((a,x)=>a+x.u,0)}</span>`:''}</a>`).join('')+'<div class="note">Demo concept. Customers, figures and messages are sample data; nothing is actually sent.</div>'};
 
 const qItem=e=>{const c=cust(e.c),sc=score(e);return`<button class="qi" data-a="cust" data-id="${c.id}"><span class="pr ${pl(sc.s)}">${pl(sc.s)}</span><span><span class="nm">${esc(c.co)}</span><br><span class="sub">${e.item?esc(e.item)+' · '+esc(e.qty):'Only name received, requirement pending'}</span>${c.o.length?`<br><span class="sub">${esc(prodLine(c,2))}</span>`:''}<br>${sc.r.map((r,i)=>`<span class="tag ${i===0&&c.o.length?'rep':''}">${esc(r)}</span>`).join('')}</span><span class="num">${e.v?L(e.v):'–'}</span></button>`};
 
@@ -383,7 +396,7 @@ function vDash(){
  const top=ranked(op).slice(0,6);
  return`<div class="head"><div><h1>Previous buyers are ${Math.round(rv/pv*100)}% of the open pipeline</h1><p>Good morning. ${E.filter(e=>!e.item).length} enquiries have only a customer name so far, so send them the requirement form. ${due()} follow-ups are due or overdue, and ${op.filter(e=>cust(e.c).o.length).length} open enquiries come from customers who have bought before, so they sit at the top of today's queue.</p></div><div class="act"><button class="btn p" data-a="newenq">New enquiry</button></div></div>
  <div class="grid dash">
-  <section class="queue"><h2>Today's priority queue</h2><p>Repeat and key-account buyers first, then value and overdue follow-ups.</p>${top.map(qItem).join('')}<a href="#enquiries" class="btn" style="text-align:center;text-decoration:none;color:#fff;background:#1b1e21;border-color:#2b3036">Open full queue</a></section>
+  <section class="queue"><h2>Today's priority queue</h2><p>Previous buyers and key accounts first, then value and overdue follow-ups.</p>${top.map(qItem).join('')}<a href="#enquiries" class="btn" style="text-align:center;text-decoration:none;color:#fff;background:#1b1e21;border-color:#2b3036">Open full queue</a></section>
   <div class="grid" style="align-content:start">
    <div class="kpis">
     <div class="kpi hot"><span>Open pipeline</span><b>${L(pv)}</b><span>${op.length} enquiries</span></div>
@@ -411,7 +424,7 @@ function vEnq(){
  <div class="seg" role="group" aria-label="Filter">${[['all','All'],['rep','Previous buyers'],['new','New customers'],['pend','Requirement pending'],['Negotiation','Negotiation']].map(([k,n])=>`<button data-a="fil" data-k="${k}" class="${fil===k?'on':''}">${n}</button>`).join('')}</div>
  <label class="sw"><input type="checkbox" id="rf" ${repFirst?'checked':''}>Previous buyers first</label></div>
  <div class="tw"><table class="stack"><thead><tr><th>Priority</th><th>Customer</th><th>Requirement</th><th class="num">Value</th><th>Stage</th><th>Source</th><th>Next follow-up</th></tr></thead><tbody>
- ${l.map(e=>{const c=cust(e.c),sc=score(e);return`<tr data-a="cust" data-id="${c.id}"><td><span class="pr ${pl(sc.s)}">${pl(sc.s)} · ${sc.s}</span></td><td><div class="co">${esc(c.co)}</div><div class="sm">${esc(c.city)}, ${esc(c.cn)}</div>${tierTag(c)}${c.o.length?`<div class="sm">${esc(prodLine(c))}</div>`:''}</td><td>${e.item?`${esc(e.item)}<div class="sm">${esc(e.id)} · ${esc(e.qty)}</div>`:`<span class="tag amb">Requirement pending</span><div class="sm">${esc(e.id)} · only name received</div>${c.o.length?`<div class="sm">Likely needs ${esc(prods(c)[0].g)} (bought ${prods(c)[0].n}×)</div>`:''}${(FS.find(f=>f.c===c.id)||{}).st==='Sent'?'<div class="sm">Form sent, waiting for reply</div>':`<button class="btn s" data-a="sendform" data-id="${c.id}" style="margin-top:6px">Send form on WhatsApp</button>`}`}</td><td class="num">${e.v?L(e.v):'–'}</td><td><select class="st" data-id="${e.id}" aria-label="Stage">${STG.map(s=>`<option ${s===e.st?'selected':''}>${s}</option>`).join('')}</select></td><td>${esc(e.src)}</td><td>${['PO received','Lost'].includes(e.st)?'<span class="sm">Closed</span>':`<span class="tag ${e.fu<0?'rep':e.fu===0?'amb':''}">${rel(e.fu)}</span>`}</td></tr>`}).join('')||'<tr><td colspan="7">No enquiries match.</td></tr>'}
+ ${l.map(e=>{const c=cust(e.c),sc=score(e);return`<tr data-a="cust" data-id="${c.id}"><td><span class="pr ${pl(sc.s)}">${pl(sc.s)} · ${sc.s}</span></td><td><div class="co">${esc(c.co)}</div><div class="sm">${esc(c.city)}${c.cn?", "+esc(c.cn):""}</div>${tierTag(c)}${c.o.length?`<div class="sm">${esc(prodLine(c))}</div>`:''}</td><td>${e.item?`${esc(e.item)}<div class="sm">${esc(e.id)} · ${esc(e.qty)}</div>`:`<span class="tag amb">Requirement pending</span><div class="sm">${esc(e.id)} · only name received</div>${c.o.length?`<div class="sm">Likely needs ${esc(prods(c)[0].g)} (bought ${prods(c)[0].n}×)</div>`:''}${(FS.find(f=>f.c===c.id)||{}).st==='Sent'?'<div class="sm">Form sent, waiting for reply</div>':`<button class="btn s" data-a="sendform" data-id="${c.id}" style="margin-top:6px">Send form on WhatsApp</button>`}`}</td><td class="num">${e.v?L(e.v):'–'}</td><td><select class="st" data-id="${e.id}" aria-label="Stage">${STG.map(s=>`<option ${s===e.st?'selected':''}>${s}</option>`).join('')}</select></td><td>${esc(e.src)}</td><td>${['PO received','Lost'].includes(e.st)?'<span class="sm">Closed</span>':`<span class="tag ${e.fu<0?'rep':e.fu===0?'amb':''}">${rel(e.fu)}</span>`}</td></tr>`}).join('')||'<tr><td colspan="7">No enquiries match.</td></tr>'}
  </tbody></table></div><p class="foot">Score: previous buyer +40, plus 4 per past order, value up to +20, overdue follow-up +12, in negotiation +8. Sample data.</p>`}
 
 function vFu(){
@@ -437,12 +450,12 @@ const mailPv=(t,c,e)=>`<div class="mh"><div>To: ${esc(c.ct)} &lt;${esc(c.em)}&gt
 let chat=1,aud='rep',wt='reorder',sent=null;
 function vWa(){
  const ch=CH.find(x=>x.c===chat)||CH[0],c=cust(ch.c);const rc=C.filter(AUD.find(a=>a.k===aud).f);const tpl=W.find(w=>w.k===wt);
- const bf=x=>fill(x.replace('{{1}}','{{contact}}').replace('{{2}}',wt==='reorder'?'Inconel and Duplex':wt==='form'?'steelco.example/rfq':'{{owner}}').replace('{{3}}','QT-2450'),rc[0]||c,null);
+ const bf=x=>fill(x.replace('{{1}}','{{contact}}').replace('{{2}}',wt==='reorder'?'Inconel and Duplex':wt==='form'?FORM_URL.replace('https://',''):'{{owner}}').replace('{{3}}','QT-2450'),rc[0]||c,null);
  return`<div class="head"><div><h1>WhatsApp Business</h1><p>Shared team inbox, approved message templates, broadcasts and auto-replies. Messages from repeat buyers jump to the top and go to their account manager.</p></div></div>
  <div class="wa3">
   <div class="cl" role="list">${[...CH].sort((a,b)=>(cust(b.c).o.length>0)-(cust(a.c).o.length>0)||b.u-a.u).map(x=>{const k=cust(x.c);return`<button class="${x.c===ch.c?'on':''}" data-a="chat" data-id="${k.id}"><span class="av ${k.o.length?'rp':''}">${ini(k.co)}</span><span><div class="nm">${esc(k.co)}</div><div class="lm">${esc(x.m[x.m.length-1][1])}</div></span>${x.u?`<span class="ub">${x.u}</span>`:''}</button>`}).join('')}</div>
   <div class="chatw"><div class="chh"><span class="av ${c.o.length?'rp':''}">${ini(c.co)}</span><div><b>${esc(c.ct)}</b> · ${esc(c.co)}<div class="sm">${esc(c.ph)} · ${tier(c)} · owner ${esc(c.own)}</div></div></div>
-   <div class="msgs" id="msgs">${c.o.length?'<div class="m sys">Previous buyer ('+c.o.length+' orders): routed to '+esc(c.own)+' as P1</div>':'<div class="m sys">New customer</div>'}${ch.m.map(([me,t,tm,k])=>`<div class="m ${me?'me':''}">${esc(t)}${k==='form'?`<span class="fcard"><b>Material requirement form</b><span>steelco.example/rfq · 1 minute</span><button class="btn s" data-a="openform" data-id="${c.id}">Open as customer</button></span>`:''}<small>${esc(tm)}${me?' ✓✓':''}</small></div>`).join('')}</div>
+   <div class="msgs" id="msgs">${c.o.length?'<div class="m sys">Previous buyer ('+c.o.length+' orders): routed to '+esc(c.own)+' as P1</div>':'<div class="m sys">New customer</div>'}${ch.m.map(([me,t,tm,k])=>`<div class="m ${me?'me':''}">${esc(t)}${k==='form'?`<span class="fcard"><b>Material requirement form</b><a href="${esc(flink(c))}" target="_blank" rel="noopener" style="overflow-wrap:anywhere;font-size:12px">${esc(flink(c).replace('https://',''))}</a><button class="btn s" data-a="openform" data-id="${c.id}">Fill here as customer</button></span>`:''}<small>${esc(tm)}${me?' ✓✓':''}</small></div>`).join('')}</div>
    <div class="qr"><button class="chip on" data-a="sendform" data-id="${c.id}">Send requirement form</button>${['Stock available, sending quote','Sharing MTC and heat number','Holding stock for 7 days','Will call you in 10 min'].map(r=>`<button class="chip" data-a="qr">${r}</button>`).join('')}</div>
    <form class="cin" id="cf"><input id="ci" placeholder="Type a reply" aria-label="Reply" autocomplete="off"><button class="btn p">Send</button></form></div>
   <div class="side card"><h2>Auto-replies and routing</h2>${R.map((r,i)=>`<div class="rule"><label class="sw"><input type="checkbox" data-a="rule" data-i="${i}" ${r.on?'checked':''} aria-label="${esc(r.name)}"></label><div><b>${esc(r.name)}</b><p>${esc(r.d)}</p></div></div>`).join('')}</div>
@@ -488,7 +501,12 @@ function vForm(){
  return`<div class="head"><div><h1>Requirement form on WhatsApp</h1><p>Many enquiries arrive with only a customer name. Send this form on WhatsApp: the customer picks the Steelco product, grade, size and quantity, and their answers land straight in the priority queue as a scored enquiry.</p></div></div>
  <div class="fv"><div class="grid" style="align-content:start">
   <div class="card"><h2>How it works</h2><div class="steps" style="margin-top:10px">${[['WA','Customer sends a name or "need material"'],['WA','CRM replies with the form link'],['✓','Customer fills grade, size, quantity'],['P1','Enquiry created, scored and assigned']].map(([i,t],k)=>`<div class="step"><div class="dot"><span class="ico ${i==='WA'?'wa':''}">${i}</span>Step ${k+1}</div><div class="bx">${t}</div></div>`).join('')}</div>
-   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:14px">Form link: <code>steelco.example/rfq</code><button class="btn s" data-a="copylink">Copy link</button></div></div>
+   </div>
+  <div class="card"><h2>Your form link</h2><p style="font-size:14px;color:var(--mut);margin:6px 0 12px">This is a real page customers can open on their phone. When they submit, WhatsApp opens with their full requirement addressed to your number. Opened in this same browser, submissions also appear in the priority queue.</p>
+   <label class="f">WhatsApp Business number that receives forms<input id="wan" inputmode="tel" placeholder="e.g. 919820000000 (country code, no +)" value="${esc(waNum)}"></label>
+   <div class="lk"><code id="lkt">${esc(flink(null))}</code></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn k" data-a="copylink">Copy link</button><a class="btn" href="${esc(flink(null))}" target="_blank" rel="noopener" id="lko">Open form</a><button class="btn" data-a="import">Check for new submissions</button></div>
+   <p style="font-size:13px;color:var(--mut);margin:10px 0 0">Links sent from a customer's chat are pre-filled with their name, company and last product.</p></div>
   <div class="card"><h2>Send the form</h2><p style="font-size:14px;color:var(--mut);margin:6px 0 10px">${pend.length} enquiries have only a name. Pick one and send.</p>
    <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="sfc" class="st sel" style="min-height:44px;flex:1 1 200px;font-size:16px">${C.map(x=>`<option value="${x.id}" ${x===pend[0]?'selected':''}>${esc(x.co)}${pend.includes(x)?' · requirement pending':''}</option>`).join('')}</select><button class="btn p" data-a="sendsel">Send on WhatsApp</button></div></div>
   <div class="card"><h2>Forms sent</h2><div class="tw" style="border:0"><table><thead><tr><th>Customer</th><th>Status</th><th>When</th><th></th></tr></thead><tbody>${FS.map(f=>{const k=cust(f.c);return`<tr><td><b>${esc(k.co)}</b><div>${tierTag(k)}</div></td><td><span class="tag ${stc[f.st]}">${f.st}</span></td><td>${esc(f.t)}</td><td>${f.st==='Submitted'?'<a class="btn s" href="#enquiries">View</a>':`<button class="btn s" data-a="openform" data-id="${k.id}">Fill as customer</button>`}</td></tr>`}).join('')}</tbody></table></div></div>
@@ -526,9 +544,26 @@ function fuD(cid){
  <div class="row2"><label class="f">Channel<select id="ft"><option>Call</option><option>Email</option><option>WhatsApp</option></select></label><label class="f">Due<select id="fd"><option value="0">Today</option><option value="1" selected>Tomorrow</option><option value="3">In 3 days</option><option value="7">Next week</option></select></label></div>
  <label class="f">Note<input id="fn" value="Check if quote needs revision"></label><button class="btn p">Save reminder</button></form>`)}
 
+const addReq=d=>{
+  let c=C.find(x=>x.co.toLowerCase()===d.co.toLowerCase());
+  if(!c){c={id:Math.max(...C.map(x=>x.id))+1,co:d.co,ct:d.name,city:d.city,cn:'',ind:'Not set',own:'Rohan',o:[],ph:d.ph||'Not given',em:d.em||'Not given'};C.push(c)}
+  const RT={'Stainless steel':3.2,'Nickel alloys':32,'Special alloys':22,'Welding consumables':14,'Valves, pipes and fittings':4};
+  const kg=(q,u)=>u==='MT'?q*1000:u==='kg'?q:u==='metres'?q*12:q*25;
+  const v=Math.round(d.items.reduce((a,i)=>a+kg(i.q,i.u)/1000*(RT[i.cat]||5),0)*10)/10;
+  const item=d.items.map(i=>`${i.g} ${i.f.toLowerCase()}${i.s?' '+i.s:''}`).join(' + ')+(d.certs.length?', '+d.certs.join(', '):'');
+  const qty=d.items.map(i=>`${i.q} ${i.u}`).join(' + ');
+  let e=E.find(x=>x.c===c.id&&!x.item);
+  if(e)Object.assign(e,{item,qty,v,fu:0});else{e={id:'RFQ-'+(Math.max(...E.map(x=>+x.id.split('-')[1]))+1),c:c.id,item,qty,v,st:'New RFQ',src:'WhatsApp form',age:0,fu:0};E.push(e)}
+  F.push({id:F.length+1,c:c.id,e:e.id,t:'Email',due:0,note:'Send quotation for '+item,done:false});
+  const fs=FS.find(x=>x.c===c.id);if(fs){fs.st='Submitted';fs.t=now()}else FS.unshift({c:c.id,st:'Submitted',t:now()});
+  let ch=CH.find(x=>x.c===c.id);if(!ch){ch={c:c.id,u:0,m:[]};CH.unshift(ch)}ch.m.push([0,`Form submitted: ${item} · ${qty} · ${d.when}${d.city?' · deliver to '+d.city:''}`,now()]);ch.u++;
+  log(`${c.co} submitted the requirement form: ${e.id}`);return{c,e}};
+const importReq=()=>{let n=0;try{const a=JSON.parse(localStorage.getItem('scrm-rfq')||'[]'),seen=JSON.parse(localStorage.getItem('scrm-seen')||'[]');
+  for(const d of a){if(seen.includes(d.id)||!d.co||!Array.isArray(d.items))continue;addReq({name:String(d.name||''),co:String(d.co),ph:String(d.ph||''),em:String(d.em||''),city:String(d.city||''),when:String(d.when||''),certs:(d.certs||[]).map(String),items:d.items.map(i=>({cat:String(i.cat),g:String(i.g),f:String(i.f),s:String(i.s||''),q:+i.q||0,u:String(i.u)}))});seen.push(d.id);n++}
+  localStorage.setItem('scrm-seen',JSON.stringify(seen))}catch(x){}return n};
 /* ---------- router ---------- */
 const V={dashboard:vDash,enquiries:vEnq,followups:vFu,email:vMail,whatsapp:vWa,form:vForm,customers:vCust};
-function render(){let v=location.hash.slice(1);if(!V[v])v='dashboard';renderNav(v);$('#view').innerHTML=V[v]();if(v==='whatsapp'){const m=$('#msgs');m.scrollTop=m.scrollHeight}}
+function render(){let v=location.hash.slice(1);if(!V[v])v='dashboard';renderNav(v);$('#view').innerHTML=`<div class="crumb">Sales CRM / ${NAV.find(x=>x[0]===v)[1]}</div>`+V[v]();if(v==='whatsapp'){const m=$('#msgs');m.scrollTop=m.scrollHeight}}
 const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 
@@ -543,7 +578,8 @@ document.addEventListener('click',ev=>{
  else if(a==='sendsel'){sendForm(+$('#sfc').value);render()}
  else if(a==='openform'){formFor=id;const f=FS.find(x=>x.c===id);if(f&&f.st==='Sent')f.st='Opened';go('form')}
  else if(a==='additem')$('#items').insertAdjacentHTML('beforeend',itemRow());
- else if(a==='copylink'){try{navigator.clipboard.writeText('https://steelco.example/rfq').then(()=>toast('Form link copied.'),()=>toast('Copy blocked here. The link is steelco.example/rfq'))}catch(x){toast('Copy blocked here. The link is steelco.example/rfq')}}
+ else if(a==='copylink'){const u=flink(null);try{navigator.clipboard.writeText(u).then(()=>toast('Form link copied.'),()=>toast('Copy blocked here. Link: '+u))}catch(x){toast('Copy blocked here. Link: '+u)}}
+ else if(a==='import'){const n=importReq();toast(n?`${n} new form submission${n>1?'s':''} added to the queue.`:'No new submissions in this browser yet.');if(n)go('enquiries')}
  else if(a==='cust')custD(id);
  else if(a==='newenq')enqD();
  else if(a==='newfu')fuD(id||1);
@@ -577,6 +613,8 @@ document.addEventListener('change',ev=>{const t=ev.target;
  else if(t.id==='mt'){const c=cust(+t.dataset.id),e=E.find(x=>x.id===t.dataset.e);$('#mp').innerHTML=mailPv(T[t.value],c,e)}
 });
 document.addEventListener('input',ev=>{const t=ev.target;
+ if(t.id==='gs'){q=t.value;fil='all';if(location.hash!=='#enquiries'){go('enquiries')}else render();const g=$('#gs');g.focus();return}
+ if(t.id==='wan'){waNum=t.value.replace(/[^\d]/g,'');try{localStorage.setItem('scrm-wa',waNum)}catch(x){}$('#lkt').textContent=flink(null);$('#lko').href=flink(null);return}
  if(t.id==='q'){q=t.value;const p=t.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)}
  else if(t.id==='ts'||t.id==='tb'){const c=cust(sc),e=E.find(x=>x.c===sc&&!['PO received','Lost'].includes(x.st));$('#pv').innerHTML=mailPv({subj:$('#ts').value,body:$('#tb').value},c,e)}
 });
@@ -584,25 +622,15 @@ document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target;
  if(f.id==='cf'){const v=$('#ci').value.trim();if(v)reply(chat,v)}
  else if(f.id==='ef'){const c=+$('#ec').value,n=Math.max(...E.map(e=>+e.id.split('-')[1]))+1;const e={id:'RFQ-'+n,c,item:$('#ei').value,qty:$('#eq').value,v:+$('#ev').value||0,st:'New RFQ',src:$('#es').value,age:0,fu:0};E.push(e);F.push({id:F.length+1,c,e:e.id,t:'Email',due:0,note:'Send quotation for '+e.item,done:false});const sc2=score(e);log(`${e.id} created for ${cust(c).co}`);dlg.close();toast(cust(c).o.length?`Repeat buyer: ${e.id} placed as ${pl(sc2.s)} at the top of the queue.`:`${e.id} created as ${pl(sc2.s)}. Quote follow-up sequence started.`);go('enquiries')}
  else if(f.id==='rq'){
-  const nm=$('#rn').value.trim(),co=$('#rc').value.trim();let c=C.find(x=>x.co.toLowerCase()===co.toLowerCase());
-  if(!c){c={id:Math.max(...C.map(x=>x.id))+1,co,ct:nm,city:$('#rd').value.trim(),cn:'',ind:'Not set',own:'Rohan',o:[],ph:$('#rp').value.trim()||'Not given',em:$('#re').value.trim()||'Not given'};C.push(c)}
-  const its=[...document.querySelectorAll('#items .it')].map(r=>({cat:r.querySelector('.ic').value,g:r.querySelector('.ig').value,f:r.querySelector('.iff').value,s:r.querySelector('.is').value.trim(),q:+r.querySelector('.iq').value||0,u:r.querySelector('.iu').value}));
-  const certs=[...document.querySelectorAll('[name=cert]:checked')].map(x=>x.value.split(' (')[0].replace(' mill test certificate',''));
-  const RT={'Stainless steel':3.2,'Nickel alloys':32,'Special alloys':22,'Welding consumables':14,'Valves, pipes and fittings':4};
-  const kg=(q,u)=>u==='MT'?q*1000:u==='kg'?q:u==='metres'?q*12:q*25;
-  const v=Math.round(its.reduce((a,i)=>a+kg(i.q,i.u)/1000*RT[i.cat],0)*10)/10;
-  const item=its.map(i=>`${i.g} ${i.f.toLowerCase()}${i.s?' '+i.s:''}`).join(' + ')+(certs.length?', '+certs.join(', '):'');
-  const qty=its.map(i=>`${i.q} ${i.u}`).join(' + ');
-  let e=E.find(x=>x.c===c.id&&!x.item);
-  if(e)Object.assign(e,{item,qty,v,fu:0});else{e={id:'RFQ-'+(Math.max(...E.map(x=>+x.id.split('-')[1]))+1),c:c.id,item,qty,v,st:'New RFQ',src:'WhatsApp form',age:0,fu:0};E.push(e)}
-  F.push({id:F.length+1,c:c.id,e:e.id,t:'Email',due:0,note:'Send quotation for '+item,done:false});
-  const fs=FS.find(x=>x.c===c.id);if(fs){fs.st='Submitted';fs.t=now()}else FS.unshift({c:c.id,st:'Submitted',t:now()});
-  let ch=CH.find(x=>x.c===c.id);if(!ch){ch={c:c.id,u:0,m:[]};CH.unshift(ch)}ch.m.push([0,`Form submitted: ${item} · ${qty} · ${$('#rw').value}${$('#rd').value?' · deliver to '+$('#rd').value:''}`,now()]);ch.u++;
-  log(`${c.co} submitted the requirement form: ${e.id}`);formFor=0;
-  toast(`Requirement received from ${c.co}. ${e.id} is ${pl(score(e).s)}${c.o.length?', previous buyer, so it goes to the top':', new customer'}.`);fil='all';go('enquiries')}
+  const d={name:$('#rn').value.trim(),co:$('#rc').value.trim(),ph:$('#rp').value.trim(),em:$('#re').value.trim(),city:$('#rd').value.trim(),when:$('#rw').value,
+   items:[...document.querySelectorAll('#items .it')].map(r=>({cat:r.querySelector('.ic').value,g:r.querySelector('.ig').value,f:r.querySelector('.iff').value,s:r.querySelector('.is').value.trim(),q:+r.querySelector('.iq').value||0,u:r.querySelector('.iu').value})),
+   certs:[...document.querySelectorAll('[name=cert]:checked')].map(x=>x.value.split(' (')[0].replace(' mill test certificate',''))};
+  const r=addReq(d);formFor=0;toast(`Requirement received from ${r.c.co}. ${r.e.id} is ${pl(score(r.e).s)}${r.c.o.length?', previous buyer, so it goes to the top':', new customer'}.`);fil='all';go('enquiries')}
  else if(f.id==='ff'){F.push({id:F.length+1,c:+$('#fc').value,e:null,t:$('#ft').value,due:+$('#fd').value,note:$('#fn').value,done:false});dlg.close();toast('Reminder saved.');go('followups')}
 });
-render();
+$('#today').textContent=today.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const n0=importReq();render();if(n0)toast(`${n0} new form submission${n0>1?'s':''} added to the queue.`);
+addEventListener('focus',()=>{const n=importReq();if(n){toast(`${n} new form submission${n>1?'s':''} added to the queue.`);render()}});
 }
 </script>
 </body>

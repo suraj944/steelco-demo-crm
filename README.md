@@ -6,4 +6,4 @@ Features: priority queue where previous buyers come first, new/previous customer
 
 All companies, people and figures are sample data. Nothing is actually sent. This is a demo concept, not an official Steelco system.
 
-Single file: `index.html`, served with GitHub Pages.
+`index.html` is the CRM. `rfq.html` is the customer requirement form (link: https://suraj944.github.io/steelco-demo-crm/rfq.html). Add `?to=<WhatsApp number with country code>` so submissions go to that number.
