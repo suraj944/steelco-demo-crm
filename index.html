@@ -81,6 +81,9 @@ fieldset.ck{border:1px solid var(--ln);border-radius:8px;margin:0 0 12px;padding
 .cp{font-size:14px;color:var(--mut);margin:6px 0 12px}
 .cs{padding-left:20px;margin:0;font-size:14px}.cs li{margin-bottom:12px}
 .qrw{display:flex;gap:14px;align-items:center;margin-top:14px}.qrw p{font-size:13px;color:var(--mut);margin:0}#qr{background:#fff;padding:8px;border-radius:8px;border:1px solid var(--ln);flex:none;min-width:150px;min-height:150px}
+.or{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:0 10px;align-items:end;border:1px solid var(--ln);background:var(--pn2);border-radius:10px;padding:10px 10px 0;margin-bottom:8px}
+@media(max-width:600px){.or{grid-template-columns:1fr 1fr}}
+.fe2{color:var(--red);font-size:14px;font-weight:500;margin:0 0 12px}
 .tag.ok{background:var(--okbg);color:var(--ok)}.tag.amb{background:var(--ambbg);color:var(--amb)}
 .queue .tag{background:#2b3036;color:#cfd5da}.queue .tag.rep{background:#4a1714;color:#ff8a80}
 .bars{display:flex;flex-direction:column;gap:9px}
@@ -249,9 +252,20 @@ const C=[
  {id:13,co:'Lion City Marine Engineering',ct:'Wei Ming Tan',city:'Singapore',cn:'Singapore',ind:'Marine',own:'Meera',o:[[58,'Titanium Gr.5 bar',13.4],[240,'Cu-Ni 70/30 pipe',9.9]]},
  {id:14,co:'Riyadh Industrial Piping Co',ct:'Abdullah Al Harbi',city:'Riyadh',cn:'Saudi Arabia',ind:'EPC contractor',own:'Aditya',o:[]},
  {id:15,co:'Mehta Engineering Works',ct:'Rajesh Mehta',city:'Mumbai',cn:'India',ind:'Fabricator',own:'Rohan',o:[]},
- {id:16,co:'Bharat Heat Exchangers',ct:'Sunil Joshi',city:'Nashik',cn:'India',ind:'Process equipment',own:'Rohan',o:[]}
+ {id:16,co:'Bharat Heat Exchangers',ct:'Sunil Joshi',city:'Nashik',cn:'India',ind:'Process equipment',own:'Rohan',o:[]},
+ {id:17,co:'Kuwait Oilfield Projects Co',ct:'Hamad Al Sabah',city:'Kuwait City',cn:'Kuwait',ind:'Oil & Gas',own:'Aditya',o:[[27,'Inconel 825 pipe 4"'.replace('Inconel','Incoloy'),31.6],[118,'Duplex 2205 seamless pipe 8"',44.9],[205,'Incoloy 825 fittings',12.3]]},
+ {id:18,co:'Nile Fertilizer Industries',ct:'Omar Hassan',city:'Cairo',cn:'Egypt',ind:'Fertilizer',own:'Aditya',o:[[160,'SS 316L plate 10mm',9.7]]},
+ {id:19,co:'Thames Process Engineering Ltd',ct:'Oliver Grant',city:'London',cn:'UK',ind:'EPC contractor',own:'Aditya',o:[]},
+ {id:20,co:'Vapi Chem Reactors Pvt Ltd',ct:'Kiran Desai',city:'Vapi',cn:'India',ind:'Chemical equipment',own:'Rohan',o:[[12,'Hastelloy C276 plate 8mm',24.2],[71,'Hastelloy C22 sheet',11.8],[130,'Inconel 600 tube',8.9],[188,'Hastelloy C276 fittings',6.4],[247,'Zirconium sheet',19.6],[311,'Tantalum sheet',14.3]]},
+ {id:21,co:'Rotterdam Offshore Fabrication BV',ct:'Pieter de Vries',city:'Rotterdam',cn:'Netherlands',ind:'Offshore',own:'Meera',o:[[83,'Super Duplex 2507 pipe 6"',38.1],[260,'Super Duplex 2507 flanges',11.4]]},
+ {id:22,co:'Chennai Power Boilers Ltd',ct:'Venkat Raman',city:'Chennai',cn:'India',ind:'Power generation',own:'Rohan',o:[]},
+ {id:23,co:'Mombasa Marine Works',ct:'Joseph Mwangi',city:'Mombasa',cn:'Kenya',ind:'Marine',own:'Meera',o:[]},
+ {id:24,co:'Precision Weld Solutions',ct:'Amit Verma',city:'Faridabad',cn:'India',ind:'Fabricator',own:'Rohan',o:[[6,'ER NiCrMo-3 filler wire 1.2mm',3.6],[48,'ER2209 filler wire',2.4],[95,'ER NiCrMo-3 filler wire 2.4mm',4.1],[152,'ENiCrFe-3 electrodes',2.9],[214,'ER316L filler wire',1.8]]},
+ {id:25,co:'Milano Valvole SpA',ct:'Luca Bianchi',city:'Milan',cn:'Italy',ind:'Valve OEM',own:'Aditya',o:[]},
+ {id:26,co:'Jamnagar Refinery Services',ct:'Dhaval Trivedi',city:'Jamnagar',cn:'India',ind:'Refinery',own:'Meera',o:[[54,'Inconel 625 pipe 3"',27.7]]}
 ];
-C.forEach((c,i)=>{c.ph=`+${['971','91','91','968','49','91','234','91','974','91','1','91','65','966','91','91'][i]} 555 01${String(40+i).padStart(2,'0')}`;c.em=c.ct.split(' ')[0].toLowerCase()+'@'+c.co.split(' ')[0].toLowerCase().replace(/[^a-z]/g,'')+'.example';});
+const CCN={UAE:'971',India:'91',Oman:'968',Germany:'49',Nigeria:'234',Qatar:'974',USA:'1',Singapore:'65','Saudi Arabia':'966',Kuwait:'965',Egypt:'20',UK:'44',Kenya:'254',Netherlands:'31',Italy:'39','South Africa':'27'};
+C.forEach((c,i)=>{c.ph=`+${CCN[c.cn]||'91'} 555 01${String(40+i).padStart(2,'0')}`;c.em=c.ct.split(' ')[0].toLowerCase()+'@'+c.co.split(' ')[0].toLowerCase().replace(/[^a-z]/g,'')+'.example';});
 const cust=id=>C.find(c=>c.id===id);
 const tier=c=>c.o.length?`${c.o.length>=5?'Key account, previous buyer':'Previous buyer'}, bought ${c.o.length}×`:'New customer';
 const CAT={'Stainless steel':['SS 304','SS 316L','SS 316','SS 310S','SS 321','904L','Duplex 2205','Super Duplex 2507'],'Nickel alloys':['Inconel 600','Inconel 625','Inconel 718','Monel 400','Monel K500','Hastelloy C276','Hastelloy C22','Incoloy 800','Incoloy 825'],'Special alloys':['Titanium Gr.2','Titanium Gr.5','Cu-Ni 90/10','Cu-Ni 70/30','NAB','Tantalum','Zirconium'],'Welding consumables':['ER NiCrMo-3','ERNiCu-7','ER2209','ER316L','ENiCrFe-3'],'Valves, pipes and fittings':['Butterfly valve','Ball valve','Pipe fittings','Flanges','MS gratings','Carbon steel']};
@@ -489,10 +503,10 @@ let cf='all',pf='';
 function vCust(){
  const all=[...new Set(C.flatMap(c=>prods(c).map(p=>p.g)))].sort();
  const l=[...C].filter(c=>cf==='all'||(cf==='key'?c.o.length>=5:cf==='rep'?c.o.length>0:!c.o.length)).filter(c=>!pf||prods(c).some(p=>p.g===pf)).sort((a,b)=>ltv(b)-ltv(a));
- return`<div class="head"><div><h1>Customers</h1><p>${C.filter(c=>c.o.length).length} of ${C.length} accounts are previous buyers. Each card shows how many times they bought and which Steelco products they buy.</p></div></div>
+ return`<div class="head"><div><h1>Customers</h1><p>${C.filter(c=>c.o.length).length} of ${C.length} accounts are previous buyers and ${C.filter(c=>!c.o.length).length} are new. Each card shows how many times they bought and which Steelco products they buy.</p></div><div class="act"><button class="btn" data-a="impc">Import Excel / CSV</button><button class="btn p" data-a="addc">Add customer</button></div></div>
  <div class="tools"><div class="seg">${[['all','All'],['rep','Previous buyers'],['key','Key accounts'],['new','New customers']].map(([k,n])=>`<button data-a="cf" data-k="${k}" class="${cf===k?'on':''}">${n}</button>`).join('')}</div>
  <label class="sw">Bought product <select id="pf" class="st sel" style="min-height:40px"><option value="">Any product</option>${all.map(g=>`<option ${g===pf?'selected':''}>${esc(g)}</option>`).join('')}</select></label></div>
- <div class="cg">${l.map(c=>`<button class="cc" data-a="cust" data-id="${c.id}"><div class="t1"><span class="av ${c.o.length?'rp':''}">${ini(c.co)}</span><div><b>${esc(c.co)}</b><div style="font-size:13px;color:var(--mut)">${esc(c.city)}${c.cn?', '+esc(c.cn):''} · ${esc(c.ind)}</div></div></div><div>${tierTag(c)}<span class="tag">Owner ${esc(c.own)}</span></div><div class="ltv"><span><b>${c.o.length}×</b>Times bought</span><span><b>${c.o.length?L(ltv(c)):'–'}</b>Lifetime value</span><span><b>${c.o.length?c.o[0][0]+'d':'–'}</b>Since last order</span></div><div>${prods(c).length?prods(c).map(p=>`<span class="tag ${p.g===pf?'rep':''}">${esc(p.g)} ×${p.n}</span>`).join(''):'<span style="font-size:13px;color:var(--mut)">No purchases yet</span>'}</div></button>`).join('')||'<p>No customers match.</p>'}</div>`}
+ <div class="cg">${l.map(c=>`<button class="cc" data-a="cust" data-id="${c.id}"><div class="t1"><span class="av ${c.o.length?'rp':''}">${ini(c.co)}</span><div><b>${esc(c.co)}</b><div style="font-size:13px;color:var(--mut)">${esc(c.city)}${c.cn?', '+esc(c.cn):''} · ${esc(c.ind)}</div></div></div><div>${tierTag(c)}<span class="tag">Owner ${esc(c.own)}</span>${c.added?'<span class="tag amb">Added by you</span>':''}</div><div class="ltv"><span><b>${c.o.length}×</b>Times bought</span><span><b>${c.o.length?L(ltv(c)):'–'}</b>Lifetime value</span><span><b>${c.o.length?c.o[0][0]+'d':'–'}</b>Since last order</span></div><div>${prods(c).length?prods(c).map(p=>`<span class="tag ${p.g===pf?'rep':''}">${esc(p.g)} ×${p.n}</span>`).join(''):'<span style="font-size:13px;color:var(--mut)">No purchases yet</span>'}</div></button>`).join('')||'<p>No customers match.</p>'}</div>`}
 
 function custD(id){
  const c=cust(id),en=E.filter(e=>e.c===id),pr=prods(c),mx=Math.max(1,...pr.map(p=>p.n));
@@ -502,6 +516,43 @@ function custD(id){
  <h3>Enquiries</h3><ul class="ol">${en.map(e=>`<li><span class="pr ${pl(score(e).s)}">${pl(score(e).s)}</span><span>${e.item?esc(e.item):'Requirement pending (only name received)'}<br><small style="color:var(--mut)">${esc(e.id)} · ${e.st}</small></span><span>${e.v?L(e.v):'–'}</span></li>`).join('')||'<li>None</li>'}</ul>
  ${c.o.length?`<h3>Order history</h3><ul class="ol">${c.o.map(o=>`<li><span style="color:var(--mut);width:64px">${fd(day(-o[0]))}</span><span>${esc(o[1])}</span><span>${L(o[2])}</span></li>`).join('')}</ul>`:''}
  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" data-a="sendform" data-id="${id}">Send requirement form</button><button class="btn k" data-a="chat" data-id="${id}">WhatsApp</button><button class="btn" data-a="mail" data-id="${id}" data-e="${en.find(e=>e.item)?.id||''}">Send email</button><button class="btn" data-a="newfu" data-id="${id}">Add reminder</button></div>`)}
+
+/* ---------- add / import customers ---------- */
+const CUSTKEY='scrm-cust';
+const saveCust=c=>{try{const a=JSON.parse(localStorage.getItem(CUSTKEY)||'[]');a.push({co:c.co,ct:c.ct,ph:c.ph,em:c.em,city:c.city,cn:c.cn,ind:c.ind,own:c.own,o:c.o,at:Date.now()});localStorage.setItem(CUSTKEY,JSON.stringify(a))}catch(x){}};
+const newCust=d=>{const c={id:Math.max(...C.map(x=>x.id))+1,co:d.co,ct:d.ct||'Not given',ph:d.ph||'Not given',em:d.em||'Not given',city:d.city||'',cn:d.cn||'',ind:d.ind||'Not set',own:d.own||'Rohan',o:d.o||[],added:true};C.push(c);return c};
+const ordRow=()=>`<div class="or"><label class="f">Product<select class="og">${GR.slice().sort().map(g=>`<option>${g}</option>`).join('')}</select></label><label class="f">Times bought<input class="on" type="number" min="1" max="99" value="1"></label><label class="f">Value (₹ L)<input class="ov" type="number" min="0" step="0.1" value="10"></label><label class="f">Days since<input class="od" type="number" min="1" max="3650" value="60"></label></div>`;
+function addCD(){openD('Add customer',`<form id="acf">
+ <div class="seg" role="group" aria-label="Customer type" style="margin-bottom:14px"><button type="button" class="on" data-a="ctype" data-k="new">New customer</button><button type="button" data-a="ctype" data-k="prev">Previous buyer</button></div>
+ <div class="row2"><label class="f">Company<input id="ac_co" required maxlength="100"></label><label class="f">Contact person<input id="ac_ct" maxlength="60"></label></div>
+ <div class="row2"><label class="f">WhatsApp / phone<input id="ac_ph" inputmode="tel" maxlength="16" placeholder="+91 98200 00000"></label><label class="f">Email<input id="ac_em" type="email" maxlength="100"></label></div>
+ <div class="row2"><label class="f">City<input id="ac_city" maxlength="60"></label><label class="f">Country<select id="ac_cn">${Object.keys(CCN).sort().map(k=>`<option ${k==='India'?'selected':''}>${k}</option>`).join('')}</select></label></div>
+ <div class="row2"><label class="f">Industry<select id="ac_ind">${['Oil & Gas','Petrochemical','Power generation','Marine','Shipbuilding','Defence & aerospace','Pharmaceutical','Fertilizer','EPC contractor','Fabricator','Valve OEM','Process equipment','Other'].map(x=>`<option>${x}</option>`).join('')}</select></label><label class="f">Account owner<select id="ac_own"><option>Rohan</option><option>Meera</option><option>Aditya</option></select></label></div>
+ <div id="prevb" hidden><h3 style="margin:4px 0 10px">Products bought before</h3><div id="ors">${ordRow()}</div><button type="button" class="btn s" data-a="addor" style="margin-bottom:14px">Add another product</button></div>
+ <p class="fe2" id="ac_err" hidden></p>
+ <button class="btn p" style="width:100%">Save customer</button></form>`)}
+function impD(){openD('Import customers from Excel or CSV',`<p style="font-size:14px;color:var(--mut);margin:0 0 12px">In Excel, use File, Save as, CSV. One row per product a customer bought; leave the product columns empty for new customers. Rows with the same company are combined.</p>
+ <div class="lk" style="margin-bottom:12px"><code>${esc(CSVH)}</code></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><a class="btn" href="customers-sample.csv" download>Download sample file</a><button class="btn" data-a="copycsv">Copy sample</button></div>
+ <label class="f">Choose your CSV file<input type="file" id="csvf" accept=".csv,text/csv"></label>
+ <div id="csvr"></div>`)}
+const CSVH='company,contact,phone,email,city,country,industry,product,times_bought,total_value_lakh,last_order_days_ago';
+const CSVS=CSVH+`
+Sahyadri Pressure Vessels,Neha Patil,+91 98200 11111,neha@sahyadri.example,Pune,India,Process equipment,SS 316L,3,24.5,40
+Sahyadri Pressure Vessels,Neha Patil,+91 98200 11111,neha@sahyadri.example,Pune,India,Process equipment,Duplex 2205,1,12.0,150
+Al Khaleej Marine LLC,Rashid Al Mansoori,+971 50 555 2222,rashid@alkhaleej.example,Abu Dhabi,UAE,Marine,Cu-Ni 90/10,2,18.0,75
+Deccan Valves Ltd,Suresh Reddy,+91 99000 33333,suresh@deccanvalves.example,Hyderabad,India,Valve OEM,,,,`;
+const parseCSV=t=>{const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=ch}else if(ch=='"')q=true;else if(ch==','){r.push(f);f=''}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=ch}if(f||r.length){r.push(f);rows.push(r)}return rows.filter(x=>x.some(v=>v.trim()))};
+const importCSV=t=>{const rows=parseCSV(t);if(rows.length<2)return{err:'The file has no data rows.'};
+ const h=rows[0].map(x=>x.trim().toLowerCase().replace(/\s+/g,'_'));const ix=k=>h.indexOf(k);
+ if(ix('company')<0)return{err:'Could not find a "company" column. Use the sample file as a template.'};
+ const by={},bad=[];rows.slice(1).forEach((r,n)=>{const g=k=>(ix(k)>=0?(r[ix(k)]||'').trim():'');const co=g('company');if(!co){bad.push(n+2);return}
+  const k=co.toLowerCase();by[k]=by[k]||{co,ct:g('contact'),ph:g('phone'),em:g('email'),city:g('city'),cn:g('country'),ind:g('industry'),o:[]};
+  const pr=g('product'),tb=Math.min(99,Math.max(0,parseInt(g('times_bought'))||0)),tv=Math.max(0,parseFloat(g('total_value_lakh'))||0),ld=Math.max(1,parseInt(g('last_order_days_ago'))||60);
+  if(pr){const n2=tb||1;for(let j=0;j<n2;j++)by[k].o.push([ld+j*45,pr,Math.round(tv/n2*10)/10])}});
+ let add=0,upd=0;for(const d of Object.values(by)){d.o.sort((a,b)=>a[0]-b[0]);const ex=C.find(x=>x.co.toLowerCase()===d.co.toLowerCase());
+  if(ex){ex.o=ex.o.concat(d.o).sort((a,b)=>a[0]-b[0]);upd++}else{const c=newCust(d);saveCust(c);add++}}
+ return{add,upd,bad}};
 
 /* ---------- requirement form ---------- */
 const itemRow=(cat=Object.keys(CAT)[0],g)=>`<div class="it"><div class="row2"><label class="f">Product type<select class="ic">${Object.keys(CAT).map(k=>`<option ${k===cat?'selected':''}>${k}</option>`).join('')}</select></label><label class="f">Grade<select class="ig">${CAT[cat].map(x=>`<option ${x===g?'selected':''}>${x}</option>`).join('')}<option>Other or not sure</option></select></label></div><div class="row2"><label class="f">Form<select class="iff">${FORMS.map(x=>`<option>${x}</option>`).join('')}</select></label><label class="f">Size or specification<input class="is" placeholder="e.g. 10mm thick, 6&quot; Sch 40"></label></div><div class="row2"><label class="f">Quantity<input class="iq" type="number" min="0" step="any" value="1"></label><label class="f">Unit<select class="iu"><option>MT</option><option>kg</option><option>metres</option><option>nos</option></select></label></div></div>`;
@@ -607,6 +658,11 @@ document.addEventListener('click',ev=>{
  const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=+b.dataset.id;
  if(b.tagName==='INPUT')return;
  if(a==='close')dlg.close();
+ else if(a==='addc')addCD();
+ else if(a==='impc')impD();
+ else if(a==='ctype'){b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('#prevb').hidden=b.dataset.k!=='prev'}
+ else if(a==='addor')$('#ors').insertAdjacentHTML('beforeend',ordRow());
+ else if(a==='copycsv'){try{navigator.clipboard.writeText(CSVS).then(()=>toast('Sample CSV copied. Paste it into Excel or a text file.'),()=>toast('Copy blocked here. Use Download sample file.'))}catch(x){toast('Copy blocked here. Use Download sample file.')}}
  else if(a==='waquick'){const n=digits($('#wan2').value);if(n.length<10){toast('Enter the full number with country code, e.g. 919820000000.');return}waNum=n;waMode='click';saveWa();log('WhatsApp connected in quick mode');toast('WhatsApp connected. Chat replies and form links now open WhatsApp with the message ready.');render()}
  else if(a==='waapi'){const pid=$('#pid').value.trim(),key=$('#akey').value.trim();if(!pid||!key){toast('Paste the phone number ID and API key from your provider first.');return}b.disabled=true;b.textContent='Checking…';setTimeout(()=>{api={prov:$('#prov').value,pid,ok:true};waMode='api';saveWa();log(`WhatsApp Business API set up with ${api.prov}`);toast(`${api.prov} setup saved (demo). Live sending starts once the CRM server is deployed.`);render()},1200)}
  else if(a==='wadis'){waMode='';api.ok=false;saveWa();toast('WhatsApp disconnected.');render()}
@@ -643,6 +699,9 @@ document.addEventListener('change',ev=>{const t=ev.target;
  else if(t.classList.contains('ic')){t.closest('.it').querySelector('.ig').innerHTML=CAT[t.value].map(x=>`<option>${x}</option>`).join('')+'<option>Other or not sure</option>'}
  else if(t.id==='ffor'){formFor=+t.value;render()}
  else if(t.id==='pf'){pf=t.value;render()}
+ else if(t.id==='csvf'){const f=t.files[0];if(!f)return;if(f.size>2*1024*1024){$('#csvr').innerHTML='<p class="fe2">File is over 2 MB. Split it and try again.</p>';return}
+  f.text().then(txt=>{const r=importCSV(txt);if(r.err){$('#csvr').innerHTML=`<p class="fe2">${esc(r.err)}</p>`;return}
+   log(`Imported ${r.add} new customers from CSV`);dlg.close();toast(`Imported ${r.add} new customer${r.add===1?'':'s'}${r.upd?`, updated ${r.upd}`:''}${r.bad.length?`. Skipped rows without a company: ${r.bad.join(', ')}`:''}.`);cf='all';pf='';go('customers')})}
  else if(t.id==='pc'){sc=+t.value;render()}
  else if(t.id==='au'){aud=t.value;sent=null;render()}
  else if(t.id==='wt'){wt=t.value;sent=null;render()}
@@ -663,8 +722,18 @@ document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target;
    items:[...document.querySelectorAll('#items .it')].map(r=>({cat:r.querySelector('.ic').value,g:r.querySelector('.ig').value,f:r.querySelector('.iff').value,s:r.querySelector('.is').value.trim(),q:+r.querySelector('.iq').value||0,u:r.querySelector('.iu').value})),
    certs:[...document.querySelectorAll('[name=cert]:checked')].map(x=>x.value.split(' (')[0].replace(' mill test certificate',''))};
   const r=addReq(d);formFor=0;toast(`Requirement received from ${r.c.co}. ${r.e.id} is ${pl(score(r.e).s)}${r.c.o.length?', previous buyer, so it goes to the top':', new customer'}.`);fil='all';go('enquiries')}
+ else if(f.id==='acf'){
+  const co=$('#ac_co').value.trim(),ph=$('#ac_ph').value.trim(),em=$('#ac_em').value.trim(),e=$('#ac_err');
+  const err=!co||co.length<2?'Enter the company name.':C.some(x=>x.co.toLowerCase()===co.toLowerCase())?'This company is already in the list.':ph&&!/^\+?[\d\s-]{8,16}$/.test(ph)?'Phone should be 8 to 15 digits, with country code.':em&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)?'Enter a valid email.':'';
+  if(err){e.textContent=err;e.hidden=false;return}
+  const prev=!$('#prevb').hidden,o=[];
+  if(prev)document.querySelectorAll('#ors .or').forEach(r=>{const n=Math.min(99,Math.max(1,+r.querySelector('.on').value||1)),v=Math.max(0,+r.querySelector('.ov').value||0),d=Math.max(1,+r.querySelector('.od').value||60),g=r.querySelector('.og').value;for(let j=0;j<n;j++)o.push([d+j*45,g,Math.round(v/n*10)/10])});
+  o.sort((a,b)=>a[0]-b[0]);
+  const c=newCust({co,ct:$('#ac_ct').value.trim(),ph,em,city:$('#ac_city').value.trim(),cn:$('#ac_cn').value,ind:$('#ac_ind').value,own:$('#ac_own').value,o});saveCust(c);
+  log(`${co} added as ${o.length?'previous buyer':'new customer'}`);dlg.close();toast(`${co} added as ${o.length?`previous buyer (bought ${o.length}×)`:'new customer'}.`);cf='all';pf='';go('customers')}
  else if(f.id==='ff'){F.push({id:F.length+1,c:+$('#fc').value,e:null,t:$('#ft').value,due:+$('#fd').value,note:$('#fn').value,done:false});dlg.close();toast('Reminder saved.');go('followups')}
 });
+try{const now0=Date.now();for(const d of JSON.parse(localStorage.getItem(CUSTKEY)||'[]')){if(!d||!d.co||C.some(x=>x.co.toLowerCase()===String(d.co).toLowerCase()))continue;const shift=Math.floor((now0-(d.at||now0))/864e5);newCust({co:String(d.co),ct:String(d.ct||''),ph:String(d.ph||''),em:String(d.em||''),city:String(d.city||''),cn:String(d.cn||''),ind:String(d.ind||''),own:String(d.own||'Rohan'),o:(d.o||[]).map(x=>[(+x[0]||1)+shift,String(x[1]),+x[2]||0])})}}catch(x){}
 $('#today').textContent=today.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 const n0=importReq();render();if(n0)toast(`${n0} new form submission${n0>1?'s':''} added to the queue.`);
 addEventListener('focus',()=>{const n=importReq();if(n){toast(`${n} new form submission${n>1?'s':''} added to the queue.`);render()}});

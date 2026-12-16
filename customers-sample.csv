@@ -1,0 +1,5 @@
+company,contact,phone,email,city,country,industry,product,times_bought,total_value_lakh,last_order_days_ago
+Sahyadri Pressure Vessels,Neha Patil,+91 98200 11111,neha@sahyadri.example,Pune,India,Process equipment,SS 316L,3,24.5,40
+Sahyadri Pressure Vessels,Neha Patil,+91 98200 11111,neha@sahyadri.example,Pune,India,Process equipment,Duplex 2205,1,12.0,150
+Al Khaleej Marine LLC,Rashid Al Mansoori,+971 50 555 2222,rashid@alkhaleej.example,Abu Dhabi,UAE,Marine,Cu-Ni 90/10,2,18.0,75
+Deccan Valves Ltd,Suresh Reddy,+91 99000 33333,suresh@deccanvalves.example,Hyderabad,India,Valve OEM,,,,
