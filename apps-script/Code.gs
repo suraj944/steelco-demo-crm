@@ -108,9 +108,10 @@ function nowStr() { return Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:m
 function readTab(n) {
   var s = tab(n), v = s.getDataRange().getValues(), h = v.shift().map(String);
   var timeTab = n === 'FormSubmissions' || n === 'Activity';
+  var timeCols = { updated_at: 1 };
   return v.filter(function (r) { return String(r[0]) !== ''; }).map(function (r) {
     var o = {};
-    h.forEach(function (k, i) { var x = r[i]; if (x instanceof Date) x = Utilities.formatDate(x, TZ, timeTab ? 'yyyy-MM-dd HH:mm' : 'yyyy-MM-dd'); o[k] = x; });
+    h.forEach(function (k, i) { var x = r[i]; if (x instanceof Date) x = Utilities.formatDate(x, TZ, timeTab || timeCols[k] ? 'yyyy-MM-dd HH:mm' : 'yyyy-MM-dd'); o[k] = x; });
     return o;
   });
 }
@@ -135,7 +136,7 @@ function append(n, obj) {
 }
 
 function updateRow(n, id, patch) {
-  var allowed = { Enquiries: ['stage', 'next_followup', 'requirement', 'quantity', 'value_lakh'], FollowUps: ['status', 'due_date', 'note'], FormSubmissions: ['status'] }[n];
+  var allowed = { Enquiries: ['stage', 'next_followup', 'requirement', 'quantity', 'value_lakh'], FollowUps: ['status', 'due_date', 'note', 'remark', 'updated_at'], FormSubmissions: ['status'] }[n];
   if (!allowed) throw new Error('This tab cannot be updated');
   var s = tab(n), v = s.getDataRange().getValues(), h = v[0].map(String), ki = h.indexOf(TABS[n]);
   for (var r = 1; r < v.length; r++) {
@@ -180,7 +181,7 @@ function addEnquiry(e) {
 
 function addFollowup(f) {
   var id = nextNum('FollowUps', 'followup_id');
-  append('FollowUps', { followup_id: id, customer_id: f.customer_id, company: clean(f.company, 100), enquiry_id: clean(f.enquiry_id, 20), channel: clean(f.channel, 20) || 'Call', due_date: f.due_date || today(), note: clean(f.note, 500), status: 'Open' });
+  append('FollowUps', { followup_id: id, customer_id: f.customer_id, company: clean(f.company, 100), enquiry_id: clean(f.enquiry_id, 20), channel: clean(f.channel, 20) || 'Call', due_date: f.due_date || today(), note: clean(f.note, 500), status: 'Open', remark: clean(f.remark, 500), updated_at: f.updated_at ? clean(f.updated_at, 20) : '' });
   return id;
 }
 
