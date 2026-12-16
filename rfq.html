@@ -35,7 +35,7 @@ input,select,textarea{font-weight:400}
 input[type=file]{border-style:dashed;background:var(--pn2);padding:10px;cursor:pointer;font-size:15px}
 input[type=file]::file-selector-button{border:1px solid var(--ln);background:var(--pn);border-radius:8px;padding:8px 14px;margin-right:12px;font:600 14px Inter;color:var(--ink);cursor:pointer}
 ::placeholder{color:light-dark(#8a939c,#6f7880)}
-.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;align-items:end}
+.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;align-items:start}
 .it{border:1px solid var(--ln);background:var(--pn2);border-radius:12px;padding:14px 14px 0;margin-bottom:12px;position:relative}
 .it .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:600;font-size:14px}
 .rm{border:0;background:none;color:var(--red);font-size:14px;min-height:36px;cursor:pointer}
@@ -49,7 +49,10 @@ input[type=file]::file-selector-button{border:1px solid var(--ln);background:var
 .sum{text-align:left;background:var(--pn2);border-radius:10px;padding:12px 14px;white-space:pre-wrap;font-size:14px;margin:16px 0}
 .wa{display:flex;align-items:center;justify-content:center;gap:8px;background:#1fa855;color:#fff;border-radius:10px;min-height:52px;font-weight:600;text-decoration:none;font-size:17px}
 .foot{font-size:13px;color:var(--mut);text-align:center}
-.err{color:var(--red);font-size:14px;margin:-6px 0 12px}
+.fe{display:block;color:var(--red);font-size:13px;font-weight:500;min-height:0}.fe:empty{display:none}
+.bad{border-color:var(--red)!important;box-shadow:0 0 0 3px light-dark(#fde4e2,#3a1b19)}
+.ph{display:flex;gap:8px}.ph select{flex:0 0 132px;padding-right:4px}.ph input{flex:1}
+.sumerr{background:light-dark(#fde4e2,#3a1b19);color:var(--red);border-radius:10px;padding:10px 14px;font-size:14px;font-weight:500;margin:0 0 12px}
 @media(max-width:520px){.r2,.ck{grid-template-columns:1fr}}
 </style>
 </head>
@@ -63,23 +66,24 @@ input[type=file]::file-selector-button{border:1px solid var(--ln);background:var
 <main>
 <form id="f" novalidate>
  <section class="card"><h2><i>1</i>Your details</h2>
-  <label class="f">Your name<input id="n" autocomplete="name" required></label>
-  <label class="f">Company<input id="c" autocomplete="organization" required></label>
-  <div class="r2"><label class="f">WhatsApp number<input id="p" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 …" required></label><label class="f"><span>Email <small>(optional)</small></span><input id="e" type="email" autocomplete="email"></label></div>
-  <p class="err" id="er1" hidden>Please fill in your name, company and WhatsApp number.</p>
+  <label class="f">Your name<input id="n" autocomplete="name" maxlength="60" required><span class="fe" id="n-e"></span></label>
+  <label class="f">Company<input id="c" autocomplete="organization" maxlength="100" required><span class="fe" id="c-e"></span></label>
+  <div class="r2"><label class="f">WhatsApp number<span class="ph"><select id="cc" aria-label="Country code"></select><input id="p" type="tel" autocomplete="tel-national" inputmode="numeric" maxlength="14" placeholder="98200 00000" required></span><span class="fe" id="p-e"></span></label><label class="f"><span>Email <small>(optional)</small></span><input id="e" type="email" autocomplete="email" maxlength="100"><span class="fe" id="e-e"></span></label></div>
+  
  </section>
  <section class="card"><h2><i>2</i>Products you need</h2>
   <div id="items"></div>
   <button type="button" class="btn" id="add">+ Add another product</button>
  </section>
  <section class="card"><h2><i>3</i>Delivery and documents</h2>
-  <div class="r2"><label class="f">Delivery city or port<input id="d" placeholder="e.g. Jebel Ali, Dubai"></label>
+  <div class="r2"><label class="f">Delivery city or port<input id="d" maxlength="80" placeholder="e.g. Jebel Ali, Dubai"></label>
   <label class="f">Needed by<select id="w"><option>Urgent, this week</option><option selected>Within 2 weeks</option><option>Within a month</option><option>Only checking price</option></select></label></div>
   <p style="font-size:14px;font-weight:600;margin:0 0 8px">Certificates and inspection</p>
   <div class="ck" id="ck"></div>
-  <label class="f" style="margin-top:14px"><span>Drawing, BOM or spec sheet <small>(optional, you can also send it on WhatsApp)</small></span><input id="file" type="file" accept=".pdf,.jpg,.jpeg,.png,.xlsx,.xls,.csv,.doc,.docx"></label>
-  <label class="f">Anything else<textarea id="x" placeholder="Tolerances, finish, packing, mill preference"></textarea></label>
+  <label class="f" style="margin-top:14px"><span>Drawing, BOM or spec sheet <small>(optional, you can also send it on WhatsApp)</small></span><input id="file" type="file" accept=".pdf,.jpg,.jpeg,.png,.xlsx,.xls,.csv,.doc,.docx"><span class="fe" id="file-e"></span></label>
+  <label class="f">Anything else<textarea id="x" maxlength="500" placeholder="Tolerances, finish, packing, mill preference"></textarea><span class="fe" id="x-e"></span></label>
  </section>
+ <p class="sumerr" id="sumerr" role="alert" hidden></p>
  <button class="btn p">Send my requirement</button>
  <p class="foot" style="margin-top:14px">Demo form prepared for Steelco Metal &amp; Alloys as part of a CRM concept.</p>
 </form>
@@ -102,24 +106,51 @@ const FORMS=['Plate','Sheet','Coil','Round bar','Seamless pipe','Welded pipe','T
 const CERT=['EN 10204 3.1','EN 10204 3.2','NACE MR0175','PED','Third-party inspection','PMI test'];
 const P=new URLSearchParams(location.search);
 const to=(P.get('to')||'').replace(/\D/g,'');
+const CC=[['91','India',10],['971','UAE',9],['966','Saudi Arabia',9],['974','Qatar',8],['968','Oman',8],['965','Kuwait',8],['973','Bahrain',8],['20','Egypt',10],['234','Nigeria',10],['254','Kenya',9],['27','South Africa',9],['44','UK',10],['49','Germany',0],['31','Netherlands',9],['39','Italy',0],['1','USA / Canada',10],['65','Singapore',8]];
+$('#cc').innerHTML=CC.map(([c,n])=>`<option value="${c}">+${c} ${n}</option>`).join('');
+const setErr=(el,msg)=>{const e=el.closest('label').querySelector('.fe');if(e)e.textContent=msg||'';el.classList.toggle('bad',!!msg);el.setAttribute('aria-invalid',msg?'true':'false');return !msg};
+const chk={
+ n:v=>!v?'Please enter your name.':v.length<2?'Name looks too short.':!/^[\p{L} .'-]+$/u.test(v)?'Use letters only (no numbers or symbols).':'',
+ c:v=>!v?'Please enter your company name.':v.length<2?'Company name looks too short.':'',
+ p:v=>{const d=v.replace(/\D/g,''),cc=CC.find(x=>x[0]===$('#cc').value),len=cc?cc[2]:0;
+  if(!d)return 'Please enter your WhatsApp number.';
+  if(cc&&cc[0]==='91'&&!/^[6-9]\d{9}$/.test(d))return 'Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.';
+  if(len&&d.length!==len)return `Numbers in ${cc[1]} have ${len} digits. You entered ${d.length}.`;
+  if(d.length<6||d.length>13)return 'This number does not look right. Check the digits.';
+  if(/^(\d)\1+$/.test(d))return 'This number does not look real.';return ''},
+ e:v=>v&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)?'Enter a valid email, e.g. name@company.com':'',
+ x:v=>v.length>500?'Please keep this under 500 characters.':''};
+const val=id=>{const el=$('#'+id);return setErr(el,chk[id](el.value.trim()))};
+$('#p').addEventListener('input',ev=>{const t=ev.target,d=t.value.replace(/\D/g,'');if(t.value!==d)t.value=d});
+$('#p').addEventListener('paste',ev=>{const t=(ev.clipboardData||{}).getData?.('text')||'';const d=t.replace(/\D/g,'');const m=CC.find(x=>t.trim().startsWith('+'+x[0]));if(m){ev.preventDefault();$('#cc').value=m[0];$('#p').value=d.slice(m[0].length)}});
+for(const id of Object.keys(chk)){$('#'+id).addEventListener('blur',()=>val(id));$('#'+id).addEventListener('input',()=>{if($('#'+id).classList.contains('bad'))val(id)})}
+$('#cc').addEventListener('change',()=>{if($('#p').value)val('p')});
+const valFile=()=>{const f=$('#file').files[0],el=$('#file');if(!f)return setErr(el,'');if(f.size>10*1024*1024)return setErr(el,'File is larger than 10 MB. Please send it on WhatsApp instead.');if(!/\.(pdf|jpe?g|png|xlsx?|csv|docx?)$/i.test(f.name))return setErr(el,'Please upload a PDF, image, Excel or Word file.');return setErr(el,'')};
+$('#file').addEventListener('change',valFile);
+const valQty=r=>{const q=r.querySelector('.iq'),v=+q.value;return setErr(q,!q.value||!(v>0)?'Enter a quantity above 0.':v>1e6?'That quantity looks too large.':'')};
+document.addEventListener('input',ev=>{if(ev.target.classList.contains('iq'))valQty(ev.target.closest('.it'))});
 let k=0;
 const row=(cat,g)=>{k++;cat=CAT[cat]?cat:'Stainless steel';return`<div class="it" data-k="${k}"><div class="hd">Product <button type="button" class="rm" data-rm="${k}">Remove</button></div>
 <div class="r2"><label class="f">Product type<select class="ic">${Object.keys(CAT).map(x=>`<option ${x===cat?'selected':''}>${x}</option>`).join('')}</select></label>
 <label class="f">Grade<select class="ig">${CAT[cat].map(x=>`<option ${x===g?'selected':''}>${x}</option>`).join('')}<option>Other or not sure</option></select></label></div>
 <div class="r2"><label class="f">Form<select class="iff">${FORMS.map(x=>`<option>${x}</option>`).join('')}</select></label>
-<label class="f">Size or specification<input class="is" placeholder="e.g. 10mm thick, 6&quot; Sch 40"></label></div>
-<div class="r2"><label class="f">Quantity<input class="iq" type="number" min="0" step="any" inputmode="decimal" value="1"></label>
+<label class="f">Size or specification<input class="is" maxlength="120" placeholder="e.g. 10mm thick, 6&quot; Sch 40"></label></div>
+<div class="r2"><label class="f">Quantity<input class="iq" type="number" min="0.001" max="1000000" step="any" inputmode="decimal" value="1"><span class="fe"></span></label>
 <label class="f">Unit<select class="iu"><option>MT</option><option>kg</option><option>metres</option><option>nos</option></select></label></div></div>`};
 const g0=P.get('g')||'';const c0=Object.keys(CAT).find(x=>CAT[x].includes(g0))||'Nickel alloys';
 $('#items').innerHTML=row(c0,g0||'Inconel 625');
 $('#ck').innerHTML=CERT.map((x,i)=>`<label><input type="checkbox" value="${x}" ${i===0?'checked':''}>${x}</label>`).join('');
-for(const [id,key] of [['n','n'],['c','c'],['p','p'],['e','e'],['d','d']])if(P.get(key))$('#'+id).value=P.get(key);
+for(const [id,key] of [['n','n'],['c','c'],['e','e'],['d','d']])if(P.get(key))$('#'+id).value=P.get(key);
+if(P.get('p')){const raw=P.get('p').trim(),d=raw.replace(/\D/g,''),m=raw.startsWith('+')&&CC.find(x=>d.startsWith(x[0]));if(m){$('#cc').value=m[0];$('#p').value=d.slice(m[0].length)}else $('#p').value=d}
 $('#add').onclick=()=>$('#items').insertAdjacentHTML('beforeend',row('Stainless steel'));
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-rm]');if(b&&document.querySelectorAll('.it').length>1)b.closest('.it').remove()});
 document.addEventListener('change',ev=>{const t=ev.target;if(t.classList.contains('ic'))t.closest('.it').querySelector('.ig').innerHTML=CAT[t.value].map(x=>`<option>${x}</option>`).join('')+'<option>Other or not sure</option>'});
 $('#f').addEventListener('submit',ev=>{ev.preventDefault();
- const n=$('#n').value.trim(),c=$('#c').value.trim(),p=$('#p').value.trim();
- if(!n||!c||!p){$('#er1').hidden=false;$('#n').closest('.card').scrollIntoView({behavior:'smooth'});return}
+ const ok=[...Object.keys(chk).map(val),valFile(),...[...document.querySelectorAll('.it')].map(valQty)];
+ const bad=document.querySelector('.bad');
+ if(bad){const n=document.querySelectorAll('.bad').length;$('#sumerr').textContent=`Please fix ${n} field${n>1?'s':''} highlighted in red.`;$('#sumerr').hidden=false;bad.scrollIntoView({behavior:'smooth',block:'center'});bad.focus({preventScroll:true});return}
+ $('#sumerr').hidden=true;
+ const n=$('#n').value.trim(),c=$('#c').value.trim(),p='+'+$('#cc').value+' '+$('#p').value.replace(/\D/g,'');
  const items=[...document.querySelectorAll('.it')].map(r=>({cat:r.querySelector('.ic').value,g:r.querySelector('.ig').value,f:r.querySelector('.iff').value,s:r.querySelector('.is').value.trim(),q:+r.querySelector('.iq').value||0,u:r.querySelector('.iu').value}));
  const certs=[...document.querySelectorAll('#ck input:checked')].map(x=>x.value);
  const file=$('#file').files[0];
