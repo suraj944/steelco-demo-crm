@@ -183,6 +183,7 @@ $('#f').addEventListener('submit',ev=>{ev.preventDefault();
  const certs=[...document.querySelectorAll('#ck input:checked')].map(x=>x.value);
  const file=$('#file').files[0];
  const d={id:Date.now(),name:n,co:c,ph:p,em:$('#e').value.trim(),city:$('#d').value.trim(),when:$('#w').value,certs,items,notes:$('#x').value.trim(),file:file?file.name:''};
+ if(DB)d.db=true; // this page saves it to the sheet itself, so the CRM must not send it again
  try{const a=JSON.parse(localStorage.getItem('scrm-rfq')||'[]');a.push(d);localStorage.setItem('scrm-rfq',JSON.stringify(a))}catch(x){}
  const txt=`*Material requirement*\nName: ${n}\nCompany: ${c}\nWhatsApp: ${p}${d.em?'\nEmail: '+d.em:''}\n\n`+items.map((i,j)=>`${j+1}. ${i.g} ${i.f.toLowerCase()}${i.s?', '+i.s:''}: ${i.q} ${i.u}`).join('\n')+`\n\nDeliver to: ${d.city||'not given'}\nNeeded: ${d.when}\nCertificates: ${certs.join(', ')||'none'}${d.notes?'\nNotes: '+d.notes:''}${d.file?'\nDrawing: '+d.file+' (will send here)':''}`;
  $('#sum').textContent=txt.replace(/\*/g,'');
@@ -201,9 +202,8 @@ $('#f').addEventListener('submit',ev=>{ev.preventDefault();
   const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),25000);
   fetch(DB,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'form',form:{name:n,company:c,phone:p,email:d.em,city:d.city,when:d.when,certs,items,notes:d.notes+(d.file?' (drawing: '+d.file+')':'')}})})
   .then(r=>r.json()).then(j=>{clearTimeout(tm);if(!j.ok)throw new Error(j.error);
-   try{const a=JSON.parse(localStorage.getItem('scrm-rfq')||'[]');const x=a.find(y=>y.id===d.id);if(x){x.db=true;localStorage.setItem('scrm-rfq',JSON.stringify(a))}}catch(x){}
-   finish(true,'Saved. Your reference number is '+(j.result&&j.result.enquiry_id||'confirmed')+'.')})
-  .catch(()=>{clearTimeout(tm);finish(false,'Could not save online. Please send it on WhatsApp below so we receive it.')})}
+      finish(true,'Saved. Your reference number is '+(j.result&&j.result.enquiry_id||'confirmed')+'.')})
+  .catch(()=>{clearTimeout(tm);try{const a=JSON.parse(localStorage.getItem('scrm-rfq')||'[]');const x=a.find(y=>y.id===d.id);if(x){x.db=false;localStorage.setItem('scrm-rfq',JSON.stringify(a))}}catch(x){}finish(false,'Could not save online. Please send it on WhatsApp below so we receive it.')})}
  else{setTimeout(()=>{step(1,'ok');step(2,'on')},400);setTimeout(()=>finish(true,''),700)}
 });
 const TS=[

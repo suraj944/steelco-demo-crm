@@ -847,7 +847,7 @@ const ldDone=()=>{const t0=performance.now();return()=>{const w=Math.max(0,900-(
 const ldEnd=ldDone();setTimeout(()=>{if($('#ld'))ldEnd()},20000);ldStep(1,'ok');ldStep(2,'on');
 if(DB){$('#ld2').textContent='Loading live data from Google Sheet';render();dbLoad(true).then(()=>{ldStep(2,'ok');ldStep(3,'on');if(dbState==='error')$('#ld2').textContent='Google Sheet not reachable, showing sample data';const n=importReq();if(n){toast(`${n} new form submission${n>1?'s':''} added to the queue.`);render()}ldEnd()})}
 else{setTimeout(()=>{ldStep(2,'ok');ldStep(3,'on');ldEnd()},350);for(const [i,f] of SAMPLE_FORMS.entries()){addReq(f);SUB[0].t=['Today 10:42','Today 09:15','Yesterday'][2-i]||'Today'}const n0=importReq();render();if(n0)toast(`${n0} new form submission${n0>1?'s':''} added to the queue.`)}
-addEventListener('storage',ev=>{if(ev.key!=='scrm-rfq')return;const n=importReq();if(n){toast(`${n} new form submission${n>1?'s':''} added to the queue.`);render()}});
+addEventListener('storage',ev=>{if(ev.key!=='scrm-rfq')return;if(live()){[4000,10000].forEach(t=>setTimeout(()=>{if(!dbBusy)dbLoad(true)},t))}const n=importReq();if(n){toast(`${n} new form submission${n>1?'s':''} added to the queue.`);render()}});
 addEventListener('focus',()=>{const n=importReq();if(n){toast(`${n} new form submission${n>1?'s':''} added to the queue.`);render()}});
 }
 </script>
