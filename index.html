@@ -612,13 +612,14 @@ const leadAct=e=>{const k=leadState(e);if(k==='Deal done')return'<span class="ta
  return`<div class="lact"><button class="btn s p" data-a="${reqOfE(e.id)?'racc':'lfu'}" data-e="${e.id}">Add to follow-up</button><button class="btn s" data-a="llost" data-e="${e.id}">Lost</button></div>`};
 const OPENG=new Set();
 function vEnq(){
- let l=E.filter(e=>fil==='all'?true:fil==='rep'?cust(e.c).o.length:fil==='new'?!cust(e.c).o.length:fil==='pend'?!e.item:fil==='wait'?leadState(e)==='Needs decision':e.st===fil);
+ const isCl=e=>['PO received','Lost'].includes(e.st);
+ let l=E.filter(e=>fil==='closed'?isCl(e):isCl(e)?false:fil==='all'?true:fil==='rep'?cust(e.c).o.length:fil==='new'?!cust(e.c).o.length:fil==='pend'?!e.item:fil==='wait'?leadState(e)==='Needs decision':e.st===fil);
  const qc=q.trim()?C.filter(c=>qMatch(custHay(c),q)):[];
  if(q.trim())l=l.filter(e=>qMatch([e.id,e.item,e.qty,e.src,e.st,custHay(cust(e.c))].join(' ').toLowerCase(),q));
  l=ranked(l);
  return`${flowBar('enquiries')}<div class="head"><div><h1>Leads</h1><p>What each customer needs, ranked by priority. If we can supply it, add it to follow-up. If we don't have the material, mark it Lost.</p></div><div class="act"><button class="btn p" data-a="newenq">New enquiry</button></div></div>
  <div class="tools"><input type="search" id="q" placeholder="Search name, company, phone, grade or RFQ no." value="${esc(q)}" aria-label="Search enquiries">
- <div class="seg" role="group" aria-label="Filter">${[['all','All'],['rep','Previous buyers'],['new','New customers'],['pend','Requirement pending'],['wait','Needs decision']].map(([k,n])=>`<button data-a="fil" data-k="${k}" class="${fil===k?'on':''}">${n}</button>`).join('')}</div>
+ <div class="seg" role="group" aria-label="Filter">${[['all','All'],['rep','Previous buyers'],['new','New customers'],['pend','Requirement pending'],['wait','Needs decision'],['closed','Closed']].map(([k,n])=>`<button data-a="fil" data-k="${k}" class="${fil===k?'on':''}">${n}</button>`).join('')}</div>
  <label class="sw"><input type="checkbox" id="rf" ${repFirst?'checked':''}>Previous buyers first</label></div>
  ${qc.length?`<div class="qcm"><span>Matching customers</span>${qc.slice(0,10).map(c=>`<button class="chip" data-a="cust" data-id="${c.id}"><b>${esc(c.co)}</b> · ${esc(c.ct)}${c.city?' · '+esc(c.city):''}</button>`).join('')}${qc.length>10?`<span>+${qc.length-10} more</span>`:''}</div>`:''}
  <div class="tw"><table class="stack enq"><thead><tr><th>Priority</th><th>Customer</th><th>Requirement</th><th class="num">Value</th><th>Action</th><th>Source</th><th>Next follow-up</th></tr></thead><tbody>
