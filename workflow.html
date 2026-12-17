@@ -75,14 +75,14 @@ footer{padding:20px 0 34px;font-size:13px;color:var(--mut)}
 <nav><a href="https://suraj944.github.io/steelco-demo-crm/login.html">Admin login</a><a href="https://suraj944.github.io/steelco-demo-crm/rfq.html">Requirement form</a></nav></div></header>
 
 <main class="w">
-<h1>From enquiry to payment, one flow</h1>
-<p class="lede">Every customer starts in Leads, moves through Follow-ups and ends in Deals done with payment tracking. Once fully paid, the same customer becomes a Previous buyer and comes to the top of the list on their next enquiry.</p>
+<h1>From enquiry to payment, 8 stages</h1>
+<p class="lede">Stages 1 and 2 happen in <b>Leads</b>, stages 3 and 4 in <b>Follow-ups</b>, and stages 5 to 8 in <b>Deals done</b>. Once paid, the customer becomes a Previous buyer and comes to the top of the list on their next enquiry.</p>
 <p class="demo">Demo concept for Steelco Metal &amp; Alloys. Sample data only.</p>
 
 <div class="grid">
 <figure>
 <div class="scroll">
-<svg viewBox="0 0 600 1250" role="img" aria-label="Flowchart: customer enquiry goes to Leads, is accepted or rejected, moves through follow-ups and deal update, becomes a deal when the PO arrives, gets a confirmation, and is tracked in Deals done until fully paid; then the customer returns as a priority repeat buyer.">
+<svg viewBox="0 0 600 1250" role="img" aria-label="Flowchart of 8 stages: lead or inquiry, requirement, quotation, follow-up and negotiation, order confirmation by PO, payment, dispatch with invoice, e-way bill and weighment slip, and balance payment; then the customer returns as a priority repeat buyer.">
 <defs>
 <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
 </defs>
@@ -101,13 +101,13 @@ footer{padding:20px 0 34px;font-size:13px;color:var(--mut)}
 <path class="ar" d="M300 1132V1170" marker-end="url(#ah)"/>
 
 <!-- branch labels -->
-<text class="lb y" x="312" y="316">Accept</text>
+<text class="lb y" x="312" y="316">Yes</text>
 <text class="lb y" x="312" y="736">Yes, PO received</text>
 <text class="lb y" x="312" y="1156">Yes</text>
 
 <!-- reject -->
 <path class="ar no" d="M210 250H142" marker-end="url(#ah)"/>
-<text class="lb" x="176" y="242" text-anchor="middle">Reject</text>
+<text class="lb" x="176" y="242" text-anchor="middle">No</text>
 <rect class="bx lost" x="50" y="226" width="90" height="48" rx="10"/>
 <text class="t" x="95" y="248" text-anchor="middle">Lost</text>
 <text class="s" x="95" y="264" text-anchor="middle">lead band</text>
@@ -123,8 +123,8 @@ footer{padding:20px 0 34px;font-size:13px;color:var(--mut)}
 
 <!-- loop: payment pending -> deals done -->
 <path class="ar loop" d="M390 1090H530V987H442" marker-end="url(#ah)"/>
-<text class="lb a" x="460" y="1082" text-anchor="middle">Balance due</text>
-<text class="lb a" x="552" y="1038" text-anchor="middle" transform="rotate(90 552 1038)">Record payment</text>
+<text class="lb a" x="460" y="1082" text-anchor="middle">Credit given</text>
+<text class="lb a" x="552" y="1038" text-anchor="middle" transform="rotate(90 552 1038)">8 · Balance payment</text>
 
 <!-- repeat buyer -->
 <path class="ar rep" d="M160 1200H30V147H158" marker-end="url(#ah)"/>
@@ -132,59 +132,60 @@ footer{padding:20px 0 34px;font-size:13px;color:var(--mut)}
 
 <!-- 1 start -->
 <rect class="bx" x="160" y="20" width="280" height="56" rx="28"/>
-<text class="t" x="300" y="44" text-anchor="middle">Customer enquiry</text>
-<text class="s" x="300" y="62" text-anchor="middle">Form · WhatsApp · Call · name only</text>
+<circle class="nc" cx="190" cy="48" r="13"/><text class="n" x="190" y="52" text-anchor="middle">1</text>
+<text class="t" x="310" y="44" text-anchor="middle">Lead / Inquiry</text>
+<text class="s" x="310" y="62" text-anchor="middle">Call · WhatsApp · requirement form</text>
 
 <!-- 2 leads -->
 <rect class="bx" x="160" y="116" width="280" height="62" rx="10"/>
-<circle class="nc" cx="182" cy="147" r="13"/><text class="n" x="182" y="151" text-anchor="middle">1</text>
-<text class="t" x="310" y="142" text-anchor="middle">Leads</text>
-<text class="s" x="310" y="160" text-anchor="middle">Priority score · New badge</text>
+<circle class="nc" cx="182" cy="147" r="13"/><text class="n" x="182" y="151" text-anchor="middle">2</text>
+<text class="t" x="310" y="142" text-anchor="middle">Requirement</text>
+<text class="s" x="310" y="160" text-anchor="middle">Grade · size · tonnes · brand · location</text>
 
 <!-- accept diamond -->
 <path class="dm" d="M300 208L390 250L300 292L210 250Z"/>
-<text class="t" x="300" y="246" text-anchor="middle">Accept</text>
-<text class="s" x="300" y="262" text-anchor="middle">the request?</text>
+<text class="t" x="300" y="246" text-anchor="middle">Can we</text>
+<text class="s" x="300" y="262" text-anchor="middle">supply it?</text>
 
 <!-- 3 follow-ups -->
 <rect class="bx" x="160" y="332" width="280" height="62" rx="10"/>
-<circle class="nc" cx="182" cy="363" r="13"/><text class="n" x="182" y="367" text-anchor="middle">2</text>
-<text class="t" x="310" y="358" text-anchor="middle">Follow-ups</text>
-<text class="s" x="310" y="376" text-anchor="middle">Talk on WhatsApp / Email</text>
+<circle class="nc" cx="182" cy="363" r="13"/><text class="n" x="182" y="367" text-anchor="middle">3</text>
+<text class="t" x="310" y="358" text-anchor="middle">Quotation</text>
+<text class="s" x="310" y="376" text-anchor="middle">Rate per kg/tonne · GST · transport</text>
 
 <!-- 4 mark done -->
 <rect class="bx" x="160" y="434" width="280" height="62" rx="10"/>
-<circle class="nc" cx="182" cy="465" r="13"/><text class="n" x="182" y="469" text-anchor="middle">3</text>
-<text class="t" x="310" y="460" text-anchor="middle">Mark done</text>
-<text class="s" x="310" y="478" text-anchor="middle">Outcome + next date</text>
+<circle class="nc" cx="182" cy="465" r="13"/><text class="n" x="182" y="469" text-anchor="middle">4</text>
+<text class="t" x="310" y="460" text-anchor="middle">Follow-up and negotiation</text>
+<text class="s" x="310" y="478" text-anchor="middle">Rate and payment terms · next date</text>
 
 <!-- 5 update deal -->
 <rect class="bx" x="160" y="536" width="280" height="62" rx="10"/>
-<circle class="nc" cx="182" cy="567" r="13"/><text class="n" x="182" y="571" text-anchor="middle">4</text>
-<text class="t" x="310" y="562" text-anchor="middle">Update deal</text>
-<text class="s" x="310" y="580" text-anchor="middle">Rate · qty · delivery · payment terms</text>
+<text class="t" x="300" y="562" text-anchor="middle">Update deal</text>
+<text class="s" x="300" y="580" text-anchor="middle">Final rate · qty · delivery · terms</text>
 
 <!-- PO diamond -->
 <path class="dm" d="M300 628L390 670L300 712L210 670Z"/>
 <text class="t" x="300" y="666" text-anchor="middle">PO received?</text>
-<text class="s" x="300" y="682" text-anchor="middle">Negotiation</text>
+<text class="s" x="300" y="682" text-anchor="middle">or written OK</text>
 
 <!-- 6 deal done -->
 <rect class="bx red" x="160" y="752" width="280" height="62" rx="10"/>
 <circle class="nc red" cx="182" cy="783" r="13"/><text class="n" x="182" y="787" text-anchor="middle">5</text>
-<text class="t" x="310" y="778" text-anchor="middle">Mark deal done</text>
-<text class="s" x="310" y="796" text-anchor="middle">Order booked · customer Previous</text>
+<text class="t" x="310" y="778" text-anchor="middle">Order confirmation</text>
+<text class="s" x="310" y="796" text-anchor="middle">PO in hand · confirmation sent</text>
 
 <!-- confirmation -->
 <rect class="bx" x="160" y="854" width="280" height="62" rx="10"/>
-<text class="t" x="300" y="880" text-anchor="middle">Send confirmation</text>
-<text class="s" x="300" y="898" text-anchor="middle">WhatsApp + Email, with rate and terms</text>
+<circle class="nc" cx="182" cy="885" r="13"/><text class="n" x="182" y="889" text-anchor="middle">6</text>
+<text class="t" x="310" y="880" text-anchor="middle">Payment</text>
+<text class="s" x="310" y="898" text-anchor="middle">Advance or full (skip if credit)</text>
 
 <!-- 7 deals done tab -->
 <rect class="bx" x="160" y="956" width="280" height="62" rx="10"/>
-<circle class="nc" cx="182" cy="987" r="13"/><text class="n" x="182" y="991" text-anchor="middle">6</text>
-<text class="t" x="310" y="982" text-anchor="middle">Deals done</text>
-<text class="s" x="310" y="1000" text-anchor="middle">Received · outstanding · overdue</text>
+<circle class="nc" cx="182" cy="987" r="13"/><text class="n" x="182" y="991" text-anchor="middle">7</text>
+<text class="t" x="310" y="982" text-anchor="middle">Dispatch / Delivery</text>
+<text class="s" x="310" y="1000" text-anchor="middle">Invoice · e-way bill · weighment slip</text>
 
 <!-- paid diamond -->
 <path class="dm" d="M300 1048L390 1090L300 1132L210 1090Z"/>
@@ -192,20 +193,22 @@ footer{padding:20px 0 34px;font-size:13px;color:var(--mut)}
 
 <!-- end -->
 <rect class="bx ok" x="160" y="1172" width="280" height="56" rx="28"/>
-<text class="t" x="300" y="1196" text-anchor="middle">Paid</text>
-<text class="s" x="300" y="1214" text-anchor="middle">Deal closed, history in Customers tab</text>
+<text class="t" x="300" y="1196" text-anchor="middle">Completed</text>
+<text class="s" x="300" y="1214" text-anchor="middle">Paid in full · history in Customers tab</text>
 </svg>
 </div>
-<figcaption>Solid lines are the main path. Yellow dashed lines loop back (another follow-up, or payment still due). The green dashed line shows a paid customer returning as a Previous buyer at the top of the list.</figcaption>
+<figcaption>Solid lines are the main path. Yellow dashed lines loop back (another follow-up, or balance still due on credit). The green dashed line shows a paid customer returning as a Previous buyer at the top of the list.</figcaption>
 </figure>
 
 <ol class="steps">
-<li data-n="1"><h3>Leads</h3><p>A customer enquires through the <em>requirement form</em>, WhatsApp, a call, or just a name. The lead lands in Leads automatically with a priority score. Repeat buyers sit on top; new ones get a <em>New</em> badge.</p></li>
-<li data-n="2"><h3>Accept or reject</h3><p>Requests from the form appear at the top of Follow-ups. <em>Accept</em> creates a follow-up; <em>Reject</em> moves the lead to Lost.</p></li>
-<li data-n="3"><h3>Follow-up and mark done</h3><p>Each card shows <em>WhatsApp</em> and <em>Email</em> buttons, for whichever the customer gave. After the conversation, Mark done records the outcome and the <em>next follow-up date</em>. Use Change date to reschedule.</p></li>
-<li data-n="4"><h3>Update deal</h3><p>Rate changed on the call? Enter material, quantity, <em>agreed rate</em>, value, <em>delivery days</em>, delivery terms and payment terms. The deal moves to Negotiation.</p></li>
-<li data-n="5" class="hot"><h3>Mark deal done</h3><p>When the PO arrives, click <em>Save and mark deal done</em>. The order is booked, the customer turns from New into a <em>Previous buyer</em>, and a confirmation goes out on WhatsApp and email.</p></li>
-<li data-n="6"><h3>Deals done and payments</h3><p>Each deal shows total, received and outstanding. Use <em>Record payment</em> as money comes in, until the status is Paid. Filter by Unpaid, Partly paid and Overdue.</p></li>
+<li data-n="1"><h3>Lead / Inquiry</h3><p>The client sends the requirement on a <em>call</em>, <em>WhatsApp</em> or the requirement form. It lands in <em>Leads</em> with a priority score; repeat buyers sit on top.</p></li>
+<li data-n="2"><h3>Requirement</h3><p>Note the <em>grade</em> (for example Fe 500D), <em>size</em>, <em>quantity in tonnes</em>, <em>brand</em> (TATA, JSW, SAIL or local) and <em>delivery location</em>. If we can supply it, click Add to follow-up; if not, mark it Lost.</p></li>
+<li data-n="3"><h3>Quotation</h3><p>Enter the <em>rate per kg or per tonne</em>, <em>GST</em>, and whether <em>transport and loading</em> are included or charged extra. The lead moves to Follow-ups as Quotation sent.</p></li>
+<li data-n="4"><h3>Follow-up and negotiation</h3><p>Talk on WhatsApp, email or call about rate and payment terms. The calendar button saves a remark and the <em>next follow-up date</em>. Update deal records the revised rate.</p></li>
+<li data-n="5" class="hot"><h3>Order confirmation</h3><p>When the client sends the <em>PO</em> or a written confirmation, click <em>Save · PO received</em>. The order is booked and a confirmation goes out on WhatsApp and email.</p></li>
+<li data-n="6"><h3>Payment</h3><p>In Deals done, <em>Record payment</em> for the advance or full amount. For credit customers this step is skipped.</p></li>
+<li data-n="7"><h3>Dispatch / Delivery</h3><p>Click <em>Dispatch</em> and enter the <em>invoice no.</em>, <em>e-way bill no.</em>, <em>weighment slip</em>, net weight and vehicle no.</p></li>
+<li data-n="8"><h3>Balance payment</h3><p>If credit was given, the deal shows <em>Balance payment due</em> until the rest is received. Then it is Completed.</p></li>
 </ol>
 </div>
 </main>
@@ -213,7 +216,7 @@ footer{padding:20px 0 34px;font-size:13px;color:var(--mut)}
 <section class="band"><div class="w">
 <div><h2>Every step saved to Google Sheets</h2><p>The CRM and the form both write to one Google Sheet. The CRM pulls fresh data from it every 30 seconds.</p></div>
 <div>
-<div class="stages"><span class="stg">New</span><span class="arw">→</span><span class="stg">Accepted</span><span class="arw">→</span><span class="stg">Negotiation</span><span class="arw">→</span><span class="stg w1">Won</span><span class="arw">→</span><span class="stg">Paid</span><span class="stg l">Lost</span></div>
+<div class="stages"><span class="stg">1 · Inquiry</span><span class="arw">→</span><span class="stg">2 · Requirement</span><span class="arw">→</span><span class="stg">3 · Quotation</span><span class="arw">→</span><span class="stg">4 · Negotiation</span><span class="arw">→</span><span class="stg w1">5 · PO</span><span class="arw">→</span><span class="stg">6 · Payment</span><span class="arw">→</span><span class="stg">7 · Dispatch</span><span class="arw">→</span><span class="stg">8 · Balance</span><span class="stg l">Lost</span></div>
 <div class="tabs"><span>Customers</span><span>Orders</span><span>Enquiries</span><span>FollowUps</span><span>FormSubmissions</span><span>Deals</span><span>Activity</span></div>
 </div>
 </div></section>

@@ -194,7 +194,7 @@ function sendMail(b) {
   MailApp.sendEmail({ to: to, subject: clean(b.subject, 150), body: clean(b.body, 4000), name: 'Steelco Metal & Alloys (demo)' });
 }
 
-var DEAL_COLS = ['enquiry_id', 'customer_id', 'company', 'material', 'quantity', 'rate', 'deal_value_lakh', 'delivery', 'payment_terms', 'payment_mode', 'received_lakh', 'payment_status', 'due_date', 'invoice_no', 'closed_on', 'note', 'last_payment'];
+var DEAL_COLS = ['enquiry_id', 'customer_id', 'company', 'material', 'quantity', 'rate', 'deal_value_lakh', 'delivery', 'payment_terms', 'payment_mode', 'received_lakh', 'payment_status', 'due_date', 'invoice_no', 'closed_on', 'note', 'last_payment', 'order_stage', 'dispatch_date', 'eway_bill', 'weighment_slip', 'net_weight', 'vehicle_no'];
 var DEAL_NUM = { customer_id: 1, deal_value_lakh: 1, received_lakh: 1 };
 
 function dealsTab() {
@@ -218,7 +218,8 @@ function saveDeal(d) {
   if (!row) row = lastDataRow(s) + 1;
   DEAL_COLS.forEach(function (k) {
     if (!Object.prototype.hasOwnProperty.call(d, k)) return;
-    var ci = h.indexOf(k); if (ci < 0) return;
+    var ci = h.indexOf(k);
+    if (ci < 0) { ci = h.length; h.push(k); s.getRange(1, ci + 1).setValue(k).setFontWeight('bold'); }
     var x = DEAL_NUM[k] ? (Number(d[k]) || 0) : clean(d[k], 500);
     if (typeof x === 'string' && /^[=+\-@]/.test(x)) x = "'" + x;
     s.getRange(row, ci + 1).setValue(x);
