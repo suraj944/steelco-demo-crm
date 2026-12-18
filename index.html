@@ -265,6 +265,7 @@ nav a .ct{background:#3b82f6}nav a .ct.nw{background:#16a34a}
 .qf{border:1px solid var(--ln);border-radius:10px;padding:8px 12px 2px;margin:0 0 14px}.qf legend{font-weight:600;font-size:14px;padding:0 4px}
 .ostp{display:flex;gap:3px;margin:6px 0 4px}.ostp i{flex:1 1 0;height:6px;border-radius:3px;background:var(--ln);min-width:14px}.ostp i.on{background:var(--ok)}
 .osl{list-style:none;margin:4px 0 0;padding:0;font-size:12.5px;color:var(--mut)}.osl li.on{color:var(--ok)}.osl li.cur{color:var(--tx,#111);font-weight:600}
+.dfl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.dfl input[type=date]{min-height:40px;border:1px solid var(--ln);border-radius:8px;padding:0 8px;font:inherit}
 .sth{display:block;font-size:12.5px;font-weight:400;color:var(--mut);margin-top:4px}
 nav a .nl{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav a .ct{flex:none;margin-left:0;font-size:11.5px;padding:0 7px;line-height:18px}
@@ -376,6 +377,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const today=new Date();today.setHours(0,0,0,0);
 const day=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return d};
 const fd=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+const fdy=d=>d.toLocaleDateString('en-IN',d.getFullYear()===today.getFullYear()?{day:'numeric',month:'short'}:{day:'numeric',month:'short',year:'numeric'});
 const rel=n=>n===0?'Today':n===1?'Tomorrow':n===-1?'1 day overdue':n<0?`${-n} days overdue`:`In ${n} days`;
 const L=v=>'₹'+(v>=100?(v/100).toFixed(2)+' Cr':v.toFixed(1)+' L');
 const ini=s=>s.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
@@ -721,14 +723,19 @@ function vWa(){
    ${W.map(w=>`<div class="wt"><div class="t1"><b>${w.name}</b><span class="tag">${w.cat}</span><span class="tag ${w.st==='Approved'?'ok':'amb'}">${w.st}</span></div><p>${esc(w.body)}</p></div>`).join('')}</div>
  </div><p class="foot">Sample conversations. In the live build these connect to the WhatsApp Business Platform; in this demo nothing is sent.</p>`}
 
-let cf='all',pf='';
+let cf='all',pf='',dfb='added',dr='any',dfr='',dto='';
+const addAgo=c=>c.ad!=null?c.ad:c.o.length?Math.max(...c.o.map(o=>o[0]))+30:(c.id*7)%60;
+const DRS=[['any','Any time'],['today','Today'],['yest','Yesterday'],['7','Last 7 days'],['30','Last 30 days'],['90','Last 90 days'],['year','This year'],['custom','Custom range']];
+const inRange=ago=>{if(dr==='any')return true;if(ago==null)return false;if(dr==='today')return ago===0;if(dr==='yest')return ago===1;if(dr==='year')return ago<=Math.floor((new Date()-new Date(new Date().getFullYear(),0,1))/864e5);if(dr==='custom'){const a=dfr?-off(dfr):1e9,b=dto?-off(dto):0;return ago<=a&&ago>=b}return ago<=+dr};
+const custDate=c=>dfb==='added'?addAgo(c):c.o.length?c.o[0][0]:null;
 function vCust(){
  const all=[...new Set(C.flatMap(c=>prods(c).map(p=>p.g)))].sort();
- const l=[...C].filter(c=>cf==='all'||(cf==='key'?c.o.length>=5:cf==='rep'?c.o.length>0:!c.o.length)).filter(c=>!pf||prods(c).some(p=>p.g===pf)).sort((a,b)=>(isNewC(b)-isNewC(a))||ltv(b)-ltv(a));
+ const l=[...C].filter(c=>cf==='all'||(cf==='key'?c.o.length>=5:cf==='rep'?c.o.length>0:!c.o.length)).filter(c=>!pf||prods(c).some(p=>p.g===pf)).filter(c=>inRange(custDate(c))).sort((a,b)=>(isNewC(b)-isNewC(a))||ltv(b)-ltv(a));
  return`<div class="head"><div><h1>Customers</h1><p>${C.filter(c=>c.o.length).length} of ${C.length} accounts are previous buyers and ${C.filter(c=>!c.o.length).length} are new. Each card shows how many times they bought and which Steelco products they buy.</p></div><div class="act"><button class="btn" data-a="impc">Import Excel / CSV</button><button class="btn p" data-a="addc">Add customer</button></div></div>
  <div class="tools"><div class="seg">${[['all','All'],['rep','Previous buyers'],['key','Key accounts'],['new','New customers']].map(([k,n])=>`<button data-a="cf" data-k="${k}" class="${cf===k?'on':''}">${n}</button>`).join('')}</div>
- <label class="sw">Bought product <select id="pf" class="st sel" style="min-height:40px"><option value="">Any product</option>${all.map(g=>`<option ${g===pf?'selected':''}>${esc(g)}</option>`).join('')}</select></label></div>
- <div class="cg">${l.map(c=>`<button class="cc" data-a="cust" data-id="${c.id}"><div class="t1"><span class="av ${c.o.length?'rp':''}">${ini(c.co)}</span><div><b>${esc(c.co)}</b><div style="font-size:13px;color:var(--mut)">${esc(c.city)}${c.cn?', '+esc(c.cn):''} · ${esc(c.ind)}</div></div></div><div>${tierTag(c)}<span class="tag">Owner ${esc(c.own)}</span>${isNewC(c)?'<span class="tag ok">New arrival</span>':''}${c.added?'<span class="tag amb">Added by you</span>':''}</div><div class="ltv"><span><b>${c.o.length}×</b>Times bought</span><span><b>${c.o.length?L(ltv(c)):'–'}</b>Lifetime value</span><span><b>${c.o.length?c.o[0][0]+'d':'–'}</b>Since last order</span></div><div>${prods(c).length?prods(c).map(p=>`<span class="tag ${p.g===pf?'rep':''}">${esc(p.g)} ×${p.n}</span>`).join(''):'<span style="font-size:13px;color:var(--mut)">No purchases yet</span>'}</div></button>`).join('')||'<p>No customers match.</p>'}</div>`}
+ <label class="sw">Bought product <select id="pf" class="st sel" style="min-height:40px"><option value="">Any product</option>${all.map(g=>`<option ${g===pf?'selected':''}>${esc(g)}</option>`).join('')}</select></label>
+ <div class="dfl"><select id="dfb" class="st sel" aria-label="Date type"><option value="added" ${dfb==='added'?'selected':''}>Added on</option><option value="order" ${dfb==='order'?'selected':''}>Last order</option></select><select id="dr" class="st sel" aria-label="Date range">${DRS.map(([k,n])=>`<option value="${k}" ${dr===k?'selected':''}>${n}</option>`).join('')}</select>${dr==='custom'?`<input type="date" id="dfr" value="${esc(dfr)}" aria-label="From date" max="${ds(0)}"><span class="sm">to</span><input type="date" id="dto" value="${esc(dto)}" aria-label="To date" max="${ds(0)}">`:''}${dr!=='any'?'<button class="btn s" data-a="dclr">Clear date</button>':''}</div><span class="fufn">${l.length} shown</span></div>
+ <div class="cg">${l.map(c=>`<button class="cc" data-a="cust" data-id="${c.id}"><div class="t1"><span class="av ${c.o.length?'rp':''}">${ini(c.co)}</span><div><b>${esc(c.co)}</b><div style="font-size:13px;color:var(--mut)">${esc(c.city)}${c.cn?', '+esc(c.cn):''} · ${esc(c.ind)}</div></div></div><div>${tierTag(c)}<span class="tag">Owner ${esc(c.own)}</span>${isNewC(c)?'<span class="tag ok">New arrival</span>':''}${c.added?'<span class="tag amb">Added by you</span>':''}</div><div class="ltv"><span><b>${c.o.length}×</b>Times bought</span><span><b>${c.o.length?L(ltv(c)):'–'}</b>Lifetime value</span><span><b>${c.o.length?c.o[0][0]+'d':'–'}</b>Since last order</span></div><div class="sm">Added ${fdy(day(-addAgo(c)))}${c.o.length?` · Last order ${fdy(day(-c.o[0][0]))}`:''}</div><div>${prods(c).length?prods(c).map(p=>`<span class="tag ${p.g===pf?'rep':''}">${esc(p.g)} ×${p.n}</span>`).join(''):'<span style="font-size:13px;color:var(--mut)">No purchases yet</span>'}</div></button>`).join('')||'<p>No customers match.</p>'}</div>`}
 
 function custD(id){
  const c=cust(id),en=E.filter(e=>e.c===id),pr=prods(c),mx=Math.max(1,...pr.map(p=>p.n));
@@ -742,7 +749,7 @@ function custD(id){
 /* ---------- add / import customers ---------- */
 const CUSTKEY='scrm-cust';
 const saveCust=c=>{try{const a=JSON.parse(localStorage.getItem(CUSTKEY)||'[]');a.push({co:c.co,ct:c.ct,ph:c.ph,em:c.em,city:c.city,cn:c.cn,ind:c.ind,own:c.own,o:c.o,at:Date.now()});localStorage.setItem(CUSTKEY,JSON.stringify(a))}catch(x){}};
-const newCust=d=>{const c={id:Math.max(...C.map(x=>x.id))+1,co:d.co,ct:d.ct||'Not given',ph:d.ph||'Not given',em:d.em||'Not given',city:d.city||'',cn:d.cn||'',ind:d.ind||'Not set',own:d.own||'Rohan',o:d.o||[],added:true};C.push(c);return c};
+const newCust=d=>{const c={id:Math.max(...C.map(x=>x.id))+1,co:d.co,ct:d.ct||'Not given',ph:d.ph||'Not given',em:d.em||'Not given',city:d.city||'',cn:d.cn||'',ind:d.ind||'Not set',own:d.own||'Rohan',o:d.o||[],added:true,ad:0};C.push(c);return c};
 const ordRow=()=>`<div class="or"><label class="f">Product<select class="og">${GR.slice().sort().map(g=>`<option>${g}</option>`).join('')}</select></label><label class="f">Times bought<input class="on" type="number" min="1" max="99" value="1"></label><label class="f">Value (₹ L)<input class="ov" type="number" min="0" step="0.1" value="10"></label><label class="f">Days since<input class="od" type="number" min="1" max="3650" value="60"></label></div>`;
 function addCD(){openD('Add customer',`<form id="acf">
  <div class="seg" role="group" aria-label="Customer type" style="margin-bottom:14px"><button type="button" class="on" data-a="ctype" data-k="new">New customer</button><button type="button" data-a="ctype" data-k="prev">Previous buyer</button></div>
@@ -876,7 +883,7 @@ const oRows=o=>o.map(x=>({order_date:ds(-x[0]),product:x[1],value_lakh:x[2]}));
 const fRow=d=>({name:d.name,company:d.co,phone:d.ph,email:d.em,city:d.city,when:d.when,certs:d.certs,items:d.items,notes:d.notes||''});
 const applyDb=j=>{
  const ord={};(j.Orders||[]).forEach(o=>{const k=+o.customer_id;if(!k)return;(ord[k]=ord[k]||[]).push([Math.max(1,-off(o.order_date)),String(o.product||''),+o.value_lakh||0])});
- const cs=(j.Customers||[]).filter(r=>+r.id&&r.company).map(r=>({id:+r.id,co:String(r.company),ct:String(r.contact||'Not given'),ph:String(r.phone||'Not given'),em:String(r.email||'Not given'),city:String(r.city||''),cn:String(r.country||''),ind:String(r.industry||'Not set'),own:String(r.owner||'Rohan'),o:(ord[+r.id]||[]).sort((a,b)=>a[0]-b[0])}));
+ const cs=(j.Customers||[]).filter(r=>+r.id&&r.company).map(r=>({id:+r.id,co:String(r.company),ct:String(r.contact||'Not given'),ph:String(r.phone||'Not given'),em:String(r.email||'Not given'),city:String(r.city||''),cn:String(r.country||''),ind:String(r.industry||'Not set'),own:String(r.owner||'Rohan'),ad:r.created_on?Math.max(0,-off(String(r.created_on).slice(0,10))):null,o:(ord[+r.id]||[]).sort((a,b)=>a[0]-b[0])}));
  if(!cs.length)throw new Error('The Customers tab is empty');
  C.splice(0,C.length,...cs);const ids=new Set(cs.map(c=>c.id));
  E.splice(0,E.length,...(j.Enquiries||[]).filter(r=>r.enquiry_id&&ids.has(+r.customer_id)).map(r=>({id:String(r.enquiry_id),c:+r.customer_id,item:String(r.requirement||''),qty:String(r.quantity||''),v:+r.value_lakh||0,st:STG.includes(r.stage)?r.stage:'New RFQ',src:String(r.source||'CRM'),age:Math.max(0,-off(r.created_on)),fu:off(r.next_followup)})));
@@ -1103,6 +1110,7 @@ document.addEventListener('click',ev=>{
   dbSend({action:'update',sheet:'FollowUps',id:fu.id,patch:{status:'Done'}});dbSend({action:'update',sheet:'Enquiries',id:eid,patch:{stage:'Lost'},log:`Request ${eid} from ${co} rejected`},true);
   log(`Request ${eid} from ${co} rejected`);if(dlg.open)dlg.close();toast(`Request from ${co} rejected. ${eid} moved to Lost.`);render()}
  else if(a==='deal'){dealD(b.dataset.e)}
+ else if(a==='dclr'){dr='any';dfr='';dto='';render()}
  else if(a==='dfil'){dfil=b.dataset.k;render()}
  else if(a==='payd'){payD(b.dataset.e)}
  else if(a==='payr'){payR(b.dataset.e)}
@@ -1131,6 +1139,9 @@ document.addEventListener('change',ev=>{const t=ev.target;
  else if(t.classList.contains('ic')){t.closest('.it').querySelector('.ig').innerHTML=CAT[t.value].map(x=>`<option>${x}</option>`).join('')+'<option>Other or not sure</option>'}
  else if(t.id==='ffor'){formFor=+t.value;render()}
  else if(t.id==='pf'){pf=t.value;render()}
+ else if(t.id==='dfb'){dfb=t.value;render()}
+ else if(t.id==='dr'){dr=t.value;render()}
+ else if(t.id==='dfr'||t.id==='dto'){if(t.id==='dfr')dfr=t.value;else dto=t.value;render()}
  else if(t.id==='csvf'){const f=t.files[0];if(!f)return;if(f.size>2*1024*1024){$('#csvr').innerHTML='<p class="fe2">File is over 2 MB. Split it and try again.</p>';return}
   f.text().then(txt=>{const r=importCSV(txt);if(r.err){$('#csvr').innerHTML=`<p class="fe2">${esc(r.err)}</p>`;return}
    log(`Imported ${r.add} new customers from CSV`);dlg.close();toast(`Imported ${r.add} new customer${r.add===1?'':'s'}${r.upd?`, updated ${r.upd}`:''}${r.bad.length?`. Skipped rows without a company: ${r.bad.join(', ')}`:''}.`);cf='all';pf='';go('customers')})}
